@@ -35,6 +35,12 @@ int main(void) {
     // Initialisation du générateur de nombres aléatoires
     srand(time(NULL));
 
+    printf("====================================================\n");
+    printf(" Cain : Bonjour, je m'appelle Cain.\n");
+    printf(" Cain : Je suis un jeune réseau de neurones.\n");
+    printf(" Cain : Aujourd'hui, vous allez m'apprendre la logique XOR.\n");
+    printf("====================================================\n\n");
+
     // ---------------------------------------------------------
     // 1. Définition des données d'entraînement (Porte XOR)
     // ---------------------------------------------------------
@@ -89,10 +95,15 @@ int main(void) {
     // ---------------------------------------------------------
     // 3. Boucle d'entraînement (Propagation et Rétropropagation)
     // ---------------------------------------------------------
-    printf("Début de l'entraînement de l'IA...\n\n");
+    printf("Cain : Je commence à étudier les données que vous m'avez fournies...\n");
     
     for (int epoch = 0; epoch < epochs; epoch++) {
         
+        // Cain exprime ce qu'il ressent pendant l'entraînement
+        if (epoch == epochs / 4) printf("Cain : Hmm, c'est un peu difficile, mais je m'accroche.\n");
+        if (epoch == epochs / 2) printf("Cain : Je crois que je commence à voir le schéma !\n");
+        if (epoch == (epochs * 3) / 4) printf("Cain : Presque ça, mes connexions neuronales se renforcent.\n");
+
         // Mélanger les données d'entraînement (optionnel mais recommandé en vrai ML)
         // Pour simplifier, nous parcourons dans l'ordre ici
         for (int i = 0; i < NUM_DONNEES_ENTRAINEMENT; i++) {
@@ -157,17 +168,34 @@ int main(void) {
     }
 
     // ---------------------------------------------------------
-    // 4. Test de l'IA après entraînement
+    // 4. Test de l'IA après entraînement (Interactif)
     // ---------------------------------------------------------
-    printf("Entraînement terminé (%d epochs).\n", epochs);
-    printf("Test du réseau de neurones sur la porte XOR :\n\n");
+    printf("Cain : Pfiou ! J'ai terminé mon apprentissage (%d répétitions).\n\n", epochs);
+    printf("====================================================\n");
+    printf(" Cain : Discutez avec moi ! Donnez-moi deux nombres (0 ou 1)\n");
+    printf(" Cain : et je vous dirai ce que j'en déduis.\n");
+    printf(" Cain : (Entrez -1 pour me dire au revoir)\n");
+    printf("====================================================\n\n");
     
-    for (int i = 0; i < NUM_DONNEES_ENTRAINEMENT; i++) {
-        // Répéter la propagation avant pour voir le résultat final
+    while (1) {
+        double val1, val2;
+        printf("Vous (Entrée 1) : ");
+        if (scanf("%lf", &val1) != 1 || val1 == -1) break;
+        
+        printf("Vous (Entrée 2) : ");
+        if (scanf("%lf", &val2) != 1 || val2 == -1) break;
+
+        // On force les valeurs à 0 ou 1
+        val1 = (val1 > 0.5) ? 1.0 : 0.0;
+        val2 = (val2 > 0.5) ? 1.0 : 0.0;
+
+        double entrees_test[NUM_ENTREES] = {val1, val2};
+
+        // Cain réfléchit (Propagation avant)
         for (int j = 0; j < NUM_CACHES; j++) {
             double activation = biais_caches[j];
             for (int k = 0; k < NUM_ENTREES; k++) {
-                activation += entrees_entrainement[i][k] * poids_entrees_caches[k][j];
+                activation += entrees_test[k] * poids_entrees_caches[k][j];
             }
             noeuds_caches[j] = sigmoide(activation);
         }
@@ -180,13 +208,15 @@ int main(void) {
             noeuds_sorties[j] = sigmoide(activation);
         }
 
-        // Affichage des résultats
-        printf("Entrée: [%.0f, %.0f]  |  Sortie attendue: %.0f  |  Prédiction de l'IA: %f\n", 
-               entrees_entrainement[i][0], 
-               entrees_entrainement[i][1], 
-               sorties_attendues[i][0], 
-               noeuds_sorties[0]);
+        // Cain donne sa réponse
+        printf("Cain : Laissez-moi réfléchir... Pour [%.0f] et [%.0f], ma réponse est : %f ", val1, val2, noeuds_sorties[0]);
+        if (noeuds_sorties[0] > 0.5) {
+            printf("(Donc c'est un 1 !)\n\n");
+        } else {
+            printf("(Donc c'est un 0 !)\n\n");
+        }
     }
 
+    printf("\nCain : Au revoir ! J'ai beaucoup aimé apprendre avec vous.\n");
     return 0;
 }
