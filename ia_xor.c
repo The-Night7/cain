@@ -174,7 +174,8 @@ int main(void) {
     printf("====================================================\n");
     printf(" Cain : Discutez avec moi ! Donnez-moi deux nombres (0 ou 1)\n");
     printf(" Cain : et je vous dirai ce que j'en déduis.\n");
-    printf(" Cain : (Entrez -1 pour me dire au revoir)\n");
+    printf(" Cain : Ensuite, dites-moi la bonne réponse pour que j'apprenne !\n");
+    printf(" Cain : (Entrez -1 au début pour me dire au revoir)\n");
     printf("====================================================\n\n");
     
     while (1) {
@@ -211,12 +212,60 @@ int main(void) {
         // Cain donne sa réponse
         printf("Cain : Laissez-moi réfléchir... Pour [%.0f] et [%.0f], ma réponse est : %f ", val1, val2, noeuds_sorties[0]);
         if (noeuds_sorties[0] > 0.5) {
-            printf("(Donc c'est un 1 !)\n\n");
+            printf("(Donc c'est un 1 !)\n");
         } else {
-            printf("(Donc c'est un 0 !)\n\n");
+            printf("(Donc c'est un 0 !)\n");
+        }
+
+        // NOUVEAU : Cain demande la correction pour apprendre de l'utilisateur
+        double bonne_reponse;
+        printf("Vous (Quelle était la vraie réponse ? 0, 1 ou -1 pour ignorer) : ");
+        if (scanf("%lf", &bonne_reponse) != 1) break;
+
+        if (bonne_reponse == 0.0 || bonne_reponse == 1.0) {
+            // Rétropropagation (apprentissage) en direct !
+            double delta_sortie[NUM_SORTIES];
+            for (int j = 0; j < NUM_SORTIES; j++) {
+                double erreur = bonne_reponse - noeuds_sorties[j];
+                delta_sortie[j] = erreur * derivee_sigmoide(noeuds_sorties[j]);
+            }
+
+            double delta_cache[NUM_CACHES];
+            for (int j = 0; j < NUM_CACHES; j++) {
+                double erreur_cache = 0.0f;
+                for (int k = 0; k < NUM_SORTIES; k++) {
+                    erreur_cache += delta_sortie[k] * poids_caches_sorties[j][k];
+                }
+                delta_cache[j] = erreur_cache * derivee_sigmoide(noeuds_caches[j]);
+            }
+
+            // Mise à jour des poids (Cain modifie son cerveau)
+            for (int j = 0; j < NUM_SORTIES; j++) {
+                biais_sorties[j] += delta_sortie[j] * taux_apprentissage;
+                for (int k = 0; k < NUM_CACHES; k++) {
+                    poids_caches_sorties[k][j] += noeuds_caches[k] * delta_sortie[j] * taux_apprentissage;
+                }
+            }
+
+            for (int j = 0; j < NUM_CACHES; j++) {
+                biais_caches[j] += delta_cache[j] * taux_apprentissage;
+                for (int k = 0; k < NUM_ENTREES; k++) {
+                    poids_entrees_caches[k][j] += entrees_test[k] * delta_cache[j] * taux_apprentissage;
+                }
+            }
+
+            // Réaction de Cain
+            double erreur_absolue = fabs(bonne_reponse - noeuds_sorties[0]);
+            if (erreur_absolue > 0.5) {
+                printf("Cain : Oh, je me suis trompé ! J'ai ajusté mes synapses pour essayer de m'en souvenir la prochaine fois.\n\n");
+            } else {
+                printf("Cain : J'avais bon ! Ça renforce ce que je savais déjà.\n\n");
+            }
+        } else {
+            printf("Cain : D'accord, je ne modifie pas ma mémoire pour cette fois.\n\n");
         }
     }
 
-    printf("\nCain : Au revoir ! J'ai beaucoup aimé apprendre avec vous.\n");
+    printf("Cain : Au revoir ! J'ai beaucoup aimé apprendre avec vous.\n");
     return 0;
 }
