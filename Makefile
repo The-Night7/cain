@@ -17,7 +17,7 @@ MODELE_3B := https://huggingface.co/bartowski/Qwen2.5-3B-Instruct-GGUF/resolve/m
 CC     ?= gcc
 CFLAGS := -std=c11 -D_DEFAULT_SOURCE -O2 -Wall -Wextra
 
-.PHONY: all modele modele-leger anciens nettoyer
+.PHONY: all modele modele-leger ocr anciens nettoyer
 
 all: cain
 
@@ -43,6 +43,10 @@ modele:
 modele-leger:
 	mkdir -p modeles
 	curl -L --fail -C - -o modeles/cain-leger.gguf $(MODELE_3B)
+
+# Rend lisibles les PDF scannés de livres/ (voir ocr_livres.sh)
+ocr:
+	./ocr_livres.sh livres
 
 # Les anciennes versions de Cain (réseau XOR, chatbot à mots-clés)
 anciens:

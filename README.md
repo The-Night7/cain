@@ -59,7 +59,15 @@ passages exacts.
 
 - Les PDF ont besoin de `pdftotext` (`sudo pacman -S poppler`), les epub de
   `unzip`. Le texte converti est gardé dans `livres/.texte/`.
-- Les PDF scannés (images sans texte) ne sont pas lisibles.
+- Les PDF scannés (images sans texte) : lance `make ocr` (il faut
+  `ocrmypdf`, voir plus bas). Le script repère les PDF sans texte, les passe à
+  la reconnaissance de texte et range le résultat dans `livres/.texte/`. Les PDF
+  d'origine ne sont pas modifiés ; on peut l'interrompre et le relancer.
+
+  ```bash
+  sudo pacman -S --needed tesseract tesseract-data-fra tesseract-data-eng ghostscript python-pipx
+  pipx install ocrmypdf
+  ```
 - Le dossier `livres/` n'est jamais envoyé sur GitHub (`.gitignore`).
 
 ### Performances avec 16 Go de RAM, sans carte graphique
