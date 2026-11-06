@@ -111,13 +111,6 @@ static const char *MOTS_VIDES[] = {
     NULL
 };
 
-static int est_mot_vide(const char *mot) {
-    for (int i = 0; MOTS_VIDES[i] != NULL; i++) {
-        if (strcmp(mot, MOTS_VIDES[i]) == 0) return 1;
-    }
-    return 0;
-}
-
 static uint64_t empreinte(const char *mot) {
     uint64_t h = 1469598103934665603ULL;   // FNV-1a
     for (const unsigned char *p = (const unsigned char *)mot; *p; p++) {
@@ -125,6 +118,26 @@ static uint64_t empreinte(const char *mot) {
         h *= 1099511628211ULL;
     }
     return h;
+}
+
+static int comparer_u64(const void *a, const void *b) {
+    uint64_t x = *(const uint64_t *)a, y = *(const uint64_t *)b;
+    return (x > y) - (x < y);
+}
+
+// Les mots vides sont rangés par empreinte, pour les reconnaître très vite
+// (on teste des millions de mots au chargement des livres)
+static int est_mot_vide(const char *mot) {
+    static uint64_t *vides = NULL;
+    static int nb_vides = 0;
+    if (vides == NULL) {
+        while (MOTS_VIDES[nb_vides] != NULL) nb_vides++;
+        vides = alloc_ok(malloc(nb_vides * sizeof(uint64_t)));
+        for (int i = 0; i < nb_vides; i++) vides[i] = empreinte(MOTS_VIDES[i]);
+        qsort(vides, nb_vides, sizeof(uint64_t), comparer_u64);
+    }
+    uint64_t h = empreinte(mot);
+    return bsearch(&h, vides, nb_vides, sizeof(uint64_t), comparer_u64) != NULL;
 }
 
 // Lit le mot suivant à partir de *pos. Écrit sa forme normalisée dans `mot`.
@@ -337,30 +350,50 @@ static char *convertir(const char *dossier, const char *nom, const char *chemin,
         printf("  (conversion de %s avec pdftotext...)\n", nom);
         snprintf(commande, sizeof(commande), "pdftotext -enc UTF-8 %s %s 2>/dev/null", source_q, cache_q);
         if (system(commande) != 0) {
-            fprintf(stderr, "  ! Impossible de lire %s : installez poppler (sudo pacman -S poppler)\n", nom);
+            if (system("command -v pdftotext >/dev/null 2>&1") != 0) {
+                fprintf(stderr, "  ! Impossible de lire %s : installez poppler (sudo pacman -S poppler)\n", nom);
+            } else {
+                fprintf(stderr, "  ! Impossible de lire %s : pdf abîmé ou protégé\n", nom);
+            }
             return NULL;
         }
         return lire_fichier(cache, NULL);
     }
 
     printf("  (conversion de %s...)\n", nom);
-    snprintf(commande, sizeof(commande),
-             "unzip -p %s '*.xhtml' '*.html' '*.htm' 2>/dev/null", source_q);
-    FILE *f = popen(commande, "r");
-    if (f == NULL) return NULL;
-    size_t cap = 1 << 16, n = 0, lu;
-    char *html = alloc_ok(malloc(cap));
-    while ((lu = fread(html + n, 1, cap - n - 1, f)) > 0) {
-        n += lu;
-        if (cap - n - 1 == 0) {
-            cap *= 2;
-            html = alloc_ok(realloc(html, cap));
+    // un epub est une archive zip de pages (x)html ; on essaie unzip, puis bsdtar
+    // (fourni avec pacman), qui sait lire certains epub qu'unzip refuse
+    const char *outils[] = {
+        "unzip -C -p %s '*.xhtml' '*.html' '*.htm' '*.xml' -x 'META-INF/*' 2>/dev/null",
+        "bsdtar -xOf %s '*.xhtml' '*.html' '*.htm' '*.XHTML' '*.HTML' '*.HTM' 2>/dev/null",
+        NULL
+    };
+    char *html = NULL;
+    size_t n = 0;
+    for (int o = 0; outils[o] != NULL && n == 0; o++) {
+        snprintf(commande, sizeof(commande), outils[o], source_q);
+        FILE *f = popen(commande, "r");
+        if (f == NULL) continue;
+        size_t cap = 1 << 16, lu;
+        free(html);
+        html = alloc_ok(malloc(cap));
+        n = 0;
+        while ((lu = fread(html + n, 1, cap - n - 1, f)) > 0) {
+            n += lu;
+            if (cap - n - 1 == 0) {
+                cap *= 2;
+                html = alloc_ok(realloc(html, cap));
+            }
         }
+        html[n] = '\0';
+        pclose(f);
     }
-    html[n] = '\0';
-    pclose(f);
     if (n == 0) {
-        fprintf(stderr, "  ! Impossible de lire %s : installez unzip (sudo pacman -S unzip)\n", nom);
+        if (system("command -v unzip >/dev/null 2>&1") != 0) {
+            fprintf(stderr, "  ! Impossible de lire %s : installez unzip (sudo pacman -S unzip)\n", nom);
+        } else {
+            fprintf(stderr, "  ! Impossible de lire %s : epub abîmé, protégé (DRM) ou au format inhabituel\n", nom);
+        }
         free(html);
         return NULL;
     }
@@ -592,6 +625,24 @@ static int frequence(const Passage *p, uint64_t mot) {
     return 0;
 }
 
+// Part des mots en commun entre deux passages (1.0 = mêmes mots)
+static double ressemblance(const Passage *a, const Passage *b) {
+    int i = 0, j = 0, communs = 0;
+    while (i < a->nb_termes && j < b->nb_termes) {
+        if (a->termes[i].mot == b->termes[j].mot) { communs++; i++; j++; }
+        else if (a->termes[i].mot < b->termes[j].mot) i++;
+        else j++;
+    }
+    int plus_petit = a->nb_termes < b->nb_termes ? a->nb_termes : b->nb_termes;
+    return plus_petit ? (double)communs / plus_petit : 0;
+}
+
+static const double *scores_a_trier;
+static int comparer_scores(const void *a, const void *b) {
+    double x = scores_a_trier[*(const int *)a], y = scores_a_trier[*(const int *)b];
+    return (x < y) - (x > y);   // du plus grand au plus petit
+}
+
 int biblio_chercher(const Bibliotheque *b, const char *question, int max, int *resultats) {
     if (b->nb_passages == 0 || max <= 0) return 0;
 
@@ -634,21 +685,26 @@ int biblio_chercher(const Bibliotheque *b, const char *question, int max, int *r
     // plus un mot peut être rare, donc plus les scores montent.)
     double score_minimum = fmin(3.0, 0.5 * log(1.0 + b->nb_passages));
 
-    // les `max` meilleurs passages
+    // candidats, du plus pertinent au moins pertinent
+    int *ordre = alloc_ok(malloc(b->nb_passages * sizeof(int)));
+    int nb_candidats = 0;
+    for (int i = 0; i < b->nb_passages; i++) if (scores[i] >= score_minimum) ordre[nb_candidats++] = i;
+    scores_a_trier = scores;
+    qsort(ordre, nb_candidats, sizeof(int), comparer_scores);
+
     int nb = 0;
-    for (int k = 0; k < max; k++) {
-        int meilleur = -1;
-        for (int i = 0; i < b->nb_passages; i++) {
-            int deja = 0;
-            for (int j = 0; j < nb; j++) if (resultats[j] == i) deja = 1;
-            if (deja) continue;
-            if (meilleur < 0 || scores[i] > scores[meilleur]) meilleur = i;
-        }
-        if (meilleur < 0 || scores[meilleur] < score_minimum) break;
+    for (int k = 0; k < nb_candidats && nb < max; k++) {
+        int candidat = ordre[k];
         // on ne garde que les passages au moins à moitié aussi pertinents que le premier
-        if (nb > 0 && scores[meilleur] < scores[resultats[0]] * 0.5) break;
-        resultats[nb++] = meilleur;
+        if (nb > 0 && scores[candidat] < scores[resultats[0]] * 0.5) break;
+        // et pas deux fois le même passage (le même livre en plusieurs exemplaires)
+        int doublon = 0;
+        for (int j = 0; j < nb && !doublon; j++) {
+            if (ressemblance(&b->passages[candidat], &b->passages[resultats[j]]) > 0.6) doublon = 1;
+        }
+        if (!doublon) resultats[nb++] = candidat;
     }
+    free(ordre);
     free(scores);
     return nb;
 }
