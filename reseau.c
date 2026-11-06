@@ -1,0 +1,643 @@
+// =========================================================
+//  Le cerveau de Cain : réseau GPT en C. Voir reseau.h.
+//  Chaque calcul a sa fonction "avant" (forward : on calcule la
+//  prédiction) et sa fonction "arrière" (backward : on calcule
+//  comment chaque poids doit bouger pour réduire l'erreur).
+// =========================================================
+
+#include "reseau.h"
+
+#include <math.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#define MAGIE "CAINRES1"
+#define NB_TENSEURS 16
+
+struct Reseau {
+    Config cfg;
+    size_t tailles[NB_TENSEURS];
+    size_t nb_parametres;
+    float *parametres, *gradients, *m, *v;     // poids, gradients, mémoires d'Adam
+    float *t[NB_TENSEURS];                     // poids, par tenseur
+    float *g[NB_TENSEURS];                     // gradients, par tenseur
+    long   etape;
+    // activations (valeurs intermédiaires) et leurs gradients
+    size_t cap_bt, cap_att;
+    float *act, *dact;
+    size_t taille_act;
+    float *probs_suivant;                      // résultat de reseau_predire
+};
+
+// ordre des tenseurs de poids
+enum { WTE, WPE, LN1W, LN1B, QKVW, QKVB, PROJW, PROJB, LN2W, LN2B, FCW, FCB, FCPW, FCPB, LNFW, LNFB };
+
+static void *alloc_ok(void *p) {
+    if (p == NULL) {
+        fprintf(stderr, "Cain : (erreur critique) plus de mémoire disponible.\n");
+        exit(1);
+    }
+    return p;
+}
+
+// ---------------------------------------------------------
+// Création
+// ---------------------------------------------------------
+static void calculer_tailles(Reseau *r) {
+    size_t V = r->cfg.vocab, T = r->cfg.contexte, L = r->cfg.couches, C = r->cfg.largeur;
+    size_t t[NB_TENSEURS] = {
+        V * C, T * C,                      // plongements des jetons et des positions
+        L * C, L * C,                      // normalisation 1
+        L * 3 * C * C, L * 3 * C,          // attention : requêtes, clés, valeurs
+        L * C * C, L * C,                  // attention : projection
+        L * C, L * C,                      // normalisation 2
+        L * 4 * C * C, L * 4 * C,          // perceptron : couche cachée (4 fois plus large)
+        L * C * 4 * C, L * C,              // perceptron : retour
+        C, C                               // normalisation finale
+    };
+    r->nb_parametres = 0;
+    for (int i = 0; i < NB_TENSEURS; i++) {
+        r->tailles[i] = t[i];
+        r->nb_parametres += t[i];
+    }
+}
+
+static void repartir(Reseau *r) {
+    float *p = r->parametres, *g = r->gradients;
+    for (int i = 0; i < NB_TENSEURS; i++) {
+        r->t[i] = p;
+        r->g[i] = g;
+        p += r->tailles[i];
+        g += r->tailles[i];
+    }
+}
+
+static Reseau *allouer(Config cfg) {
+    Reseau *r = alloc_ok(calloc(1, sizeof(Reseau)));
+    r->cfg = cfg;
+    calculer_tailles(r);
+    r->parametres = alloc_ok(calloc(r->nb_parametres, sizeof(float)));
+    r->gradients = alloc_ok(calloc(r->nb_parametres, sizeof(float)));
+    r->m = alloc_ok(calloc(r->nb_parametres, sizeof(float)));
+    r->v = alloc_ok(calloc(r->nb_parametres, sizeof(float)));
+    r->probs_suivant = alloc_ok(calloc(cfg.vocab, sizeof(float)));
+    repartir(r);
+    return r;
+}
+
+// générateur aléatoire (xorshift) + loi normale (Box-Muller)
+static uint64_t etat_alea;
+static double alea_uniforme(void) {
+    etat_alea ^= etat_alea >> 12;
+    etat_alea ^= etat_alea << 25;
+    etat_alea ^= etat_alea >> 27;
+    return ((etat_alea * 2685821657736338717ULL) >> 11) * (1.0 / 9007199254740992.0);
+}
+static float alea_normal(float ecart) {
+    double u1 = alea_uniforme(), u2 = alea_uniforme();
+    if (u1 < 1e-12) u1 = 1e-12;
+    return (float)(ecart * sqrt(-2.0 * log(u1)) * cos(6.283185307179586 * u2));
+}
+
+Reseau *reseau_creer(Config cfg, uint64_t graine) {
+    if (cfg.vocab <= 0 || cfg.contexte <= 0 || cfg.couches <= 0 || cfg.tetes <= 0 ||
+        cfg.largeur <= 0 || cfg.largeur % cfg.tetes != 0) return NULL;
+    Reseau *r = allouer(cfg);
+    etat_alea = graine ? graine : 0x9E3779B97F4A7C15ULL;
+    // poids au hasard, petits ; les projections qui reviennent dans le "courant
+    // résiduel" sont encore réduites, pour que le réseau profond reste stable
+    float ecart_residuel = 0.02f / sqrtf(2.0f * cfg.couches);
+    int aleatoires[] = {WTE, WPE, QKVW, PROJW, FCW, FCPW};
+    for (int k = 0; k < 6; k++) {
+        int i = aleatoires[k];
+        float ecart = (i == PROJW || i == FCPW) ? ecart_residuel : 0.02f;
+        for (size_t j = 0; j < r->tailles[i]; j++) r->t[i][j] = alea_normal(ecart);
+    }
+    int uns[] = {LN1W, LN2W, LNFW};   // normalisations : gain de 1 au départ
+    for (int k = 0; k < 3; k++)
+        for (size_t j = 0; j < r->tailles[uns[k]]; j++) r->t[uns[k]][j] = 1.0f;
+    return r;
+}
+
+void reseau_liberer(Reseau *r) {
+    if (r == NULL) return;
+    free(r->parametres);
+    free(r->gradients);
+    free(r->m);
+    free(r->v);
+    free(r->act);
+    free(r->dact);
+    free(r->probs_suivant);
+    free(r);
+}
+
+Config reseau_config(const Reseau *r) { return r->cfg; }
+size_t reseau_nb_parametres(const Reseau *r) { return r->nb_parametres; }
+long   reseau_etape(const Reseau *r) { return r->etape; }
+float *reseau_parametres(Reseau *r) { return r->parametres; }
+float  reseau_gradient(const Reseau *r, size_t i) { return r->gradients[i]; }
+
+// ---------------------------------------------------------
+// Sauvegarde (poids + mémoires d'Adam, pour reprendre l'apprentissage)
+// ---------------------------------------------------------
+int reseau_sauver(const Reseau *r, const char *chemin) {
+    char tmp[4096];
+    snprintf(tmp, sizeof(tmp), "%s.tmp", chemin);
+    FILE *f = fopen(tmp, "wb");
+    if (f == NULL) return -1;
+    int32_t cfg[5] = {r->cfg.vocab, r->cfg.contexte, r->cfg.couches, r->cfg.tetes, r->cfg.largeur};
+    int64_t etape = r->etape;
+    size_t n = r->nb_parametres;
+    int ok = fwrite(MAGIE, 1, 8, f) == 8 && fwrite(cfg, sizeof(int32_t), 5, f) == 5 &&
+             fwrite(&etape, sizeof(etape), 1, f) == 1 &&
+             fwrite(r->parametres, sizeof(float), n, f) == n &&
+             fwrite(r->m, sizeof(float), n, f) == n && fwrite(r->v, sizeof(float), n, f) == n;
+    if (fclose(f) != 0) ok = 0;
+    // on remplace l'ancien fichier seulement quand le nouveau est complet
+    if (!ok || rename(tmp, chemin) != 0) {
+        remove(tmp);
+        return -1;
+    }
+    return 0;
+}
+
+Reseau *reseau_charger(const char *chemin) {
+    FILE *f = fopen(chemin, "rb");
+    if (f == NULL) return NULL;
+    char magie[8];
+    int32_t c[5];
+    int64_t etape;
+    if (fread(magie, 1, 8, f) != 8 || memcmp(magie, MAGIE, 8) != 0 || fread(c, sizeof(int32_t), 5, f) != 5 ||
+        fread(&etape, sizeof(etape), 1, f) != 1) {
+        fclose(f);
+        return NULL;
+    }
+    Config cfg = {c[0], c[1], c[2], c[3], c[4]};
+    if (cfg.vocab <= 0 || cfg.vocab > 65536 || cfg.contexte <= 0 || cfg.contexte > 8192 || cfg.couches <= 0 ||
+        cfg.couches > 64 || cfg.tetes <= 0 || cfg.largeur <= 0 || cfg.largeur > 4096 || cfg.largeur % cfg.tetes) {
+        fclose(f);
+        return NULL;
+    }
+    Reseau *r = allouer(cfg);
+    size_t n = r->nb_parametres;
+    if (fread(r->parametres, sizeof(float), n, f) != n || fread(r->m, sizeof(float), n, f) != n ||
+        fread(r->v, sizeof(float), n, f) != n) {
+        fclose(f);
+        reseau_liberer(r);
+        return NULL;
+    }
+    fclose(f);
+    r->etape = etape;
+    return r;
+}
+
+// ---------------------------------------------------------
+// Activations : toutes les valeurs intermédiaires d'un passage
+// ---------------------------------------------------------
+typedef struct {
+    float *encode;                        // B*T*C
+    float *ln1, *ln1_moy, *ln1_rstd;      // L*B*T*C, L*B*T, L*B*T
+    float *qkv;                           // L*B*T*3C
+    float *atty;                          // L*B*T*C
+    float *preatt, *att;                  // L*B*NH*T*T
+    float *attproj, *res2;                // L*B*T*C
+    float *ln2, *ln2_moy, *ln2_rstd;
+    float *fch, *fch_gelu;                // L*B*T*4C
+    float *fcproj, *res3;                 // L*B*T*C
+    float *lnf, *lnf_moy, *lnf_rstd;      // B*T*C, B*T, B*T
+    float *logits, *probs;                // B*T*V
+    float *pertes;                        // B*T
+} Acts;
+
+static size_t decouper_acts(Acts *a, float *base, Config c, size_t bt, size_t att) {
+    size_t L = c.couches, C = c.largeur, V = c.vocab;
+    size_t tailles[] = {bt * C, L * bt * C, L * bt, L * bt, L * bt * 3 * C, L * bt * C, L * att, L * att,
+                        L * bt * C, L * bt * C, L * bt * C, L * bt, L * bt, L * bt * 4 * C, L * bt * 4 * C,
+                        L * bt * C, L * bt * C, bt * C, bt, bt, bt * V, bt * V, bt};
+    float **ptrs[] = {&a->encode, &a->ln1, &a->ln1_moy, &a->ln1_rstd, &a->qkv, &a->atty, &a->preatt, &a->att,
+                      &a->attproj, &a->res2, &a->ln2, &a->ln2_moy, &a->ln2_rstd, &a->fch, &a->fch_gelu,
+                      &a->fcproj, &a->res3, &a->lnf, &a->lnf_moy, &a->lnf_rstd, &a->logits, &a->probs,
+                      &a->pertes};
+    size_t total = 0;
+    for (size_t i = 0; i < sizeof(tailles) / sizeof(tailles[0]); i++) {
+        if (base) *ptrs[i] = base + total;
+        total += tailles[i];
+    }
+    return total;
+}
+
+static void preparer_acts(Reseau *r, int B, int T, Acts *a, Acts *da) {
+    size_t bt = (size_t)B * T, att = (size_t)B * r->cfg.tetes * T * T;
+    if (bt > r->cap_bt || att > r->cap_att) {
+        r->cap_bt = bt > r->cap_bt ? bt : r->cap_bt;
+        r->cap_att = att > r->cap_att ? att : r->cap_att;
+        Acts tmp;
+        r->taille_act = decouper_acts(&tmp, NULL, r->cfg, r->cap_bt, r->cap_att);
+        free(r->act);
+        free(r->dact);
+        r->act = alloc_ok(calloc(r->taille_act, sizeof(float)));
+        r->dact = NULL;
+    }
+    decouper_acts(a, r->act, r->cfg, bt, att);
+    if (da != NULL) {
+        if (r->dact == NULL) r->dact = alloc_ok(calloc(r->taille_act, sizeof(float)));
+        decouper_acts(da, r->dact, r->cfg, bt, att);
+    }
+}
+
+// ---------------------------------------------------------
+// Les briques de calcul
+// ---------------------------------------------------------
+
+// plongement : vecteur du jeton + vecteur de sa position
+static void plongement_avant(float *out, const uint16_t *inp, const float *wte, const float *wpe, int B, int T, int C) {
+    for (int b = 0; b < B; b++)
+        for (int t = 0; t < T; t++) {
+            float *o = out + ((size_t)b * T + t) * C;
+            const float *we = wte + (size_t)inp[b * T + t] * C, *wp = wpe + (size_t)t * C;
+            for (int i = 0; i < C; i++) o[i] = we[i] + wp[i];
+        }
+}
+static void plongement_arriere(float *dwte, float *dwpe, const float *dout, const uint16_t *inp, int B, int T, int C) {
+    for (int b = 0; b < B; b++)
+        for (int t = 0; t < T; t++) {
+            const float *d = dout + ((size_t)b * T + t) * C;
+            float *dwe = dwte + (size_t)inp[b * T + t] * C, *dwp = dwpe + (size_t)t * C;
+            for (int i = 0; i < C; i++) {
+                dwe[i] += d[i];
+                dwp[i] += d[i];
+            }
+        }
+}
+
+// normalisation : chaque vecteur est recentré (moyenne 0, écart 1), puis ajusté
+static void norme_avant(float *out, float *moy, float *rstd, const float *inp, const float *w, const float *b,
+                        int BT, int C) {
+#pragma omp parallel for
+    for (int i = 0; i < BT; i++) {
+        const float *x = inp + (size_t)i * C;
+        float m = 0, var = 0;
+        for (int k = 0; k < C; k++) m += x[k];
+        m /= C;
+        for (int k = 0; k < C; k++) var += (x[k] - m) * (x[k] - m);
+        var /= C;
+        float s = 1.0f / sqrtf(var + 1e-5f);
+        float *o = out + (size_t)i * C;
+        for (int k = 0; k < C; k++) o[k] = (x[k] - m) * s * w[k] + b[k];
+        moy[i] = m;
+        rstd[i] = s;
+    }
+}
+static void norme_arriere(float *dinp, float *dw, float *db, const float *dout, const float *inp, const float *w,
+                          const float *moy, const float *rstd, int BT, int C) {
+    for (int i = 0; i < BT; i++) {
+        const float *d = dout + (size_t)i * C, *x = inp + (size_t)i * C;
+        float *di = dinp + (size_t)i * C;
+        float m = moy[i], s = rstd[i];
+        float moy_dnorm = 0, moy_dnorm_norm = 0;
+        for (int k = 0; k < C; k++) {
+            float norm = (x[k] - m) * s, dnorm = w[k] * d[k];
+            moy_dnorm += dnorm;
+            moy_dnorm_norm += dnorm * norm;
+        }
+        moy_dnorm /= C;
+        moy_dnorm_norm /= C;
+        for (int k = 0; k < C; k++) {
+            float norm = (x[k] - m) * s, dnorm = w[k] * d[k];
+            db[k] += d[k];
+            dw[k] += norm * d[k];
+            di[k] += (dnorm - moy_dnorm - norm * moy_dnorm_norm) * s;
+        }
+    }
+}
+
+// produit matriciel : out[i][o] = biais[o] + somme_c inp[i][c] * w[o][c]
+static void matmul_avant(float *out, const float *inp, const float *w, const float *biais, int BT, int C, int OC) {
+#pragma omp parallel for
+    for (int i = 0; i < BT; i++) {
+        const float *x = inp + (size_t)i * C;
+        float *o = out + (size_t)i * OC;
+        for (int j = 0; j < OC; j++) {
+            const float *wr = w + (size_t)j * C;
+            float s = biais ? biais[j] : 0.0f;
+#pragma omp simd reduction(+ : s)
+            for (int k = 0; k < C; k++) s += x[k] * wr[k];
+            o[j] = s;
+        }
+    }
+}
+static void matmul_arriere(float *dinp, float *dw, float *dbiais, const float *dout, const float *inp,
+                           const float *w, int BT, int C, int OC) {
+    // gradient des entrées
+#pragma omp parallel for
+    for (int i = 0; i < BT; i++) {
+        const float *d = dout + (size_t)i * OC;
+        float *di = dinp + (size_t)i * C;
+        for (int j = 0; j < OC; j++) {
+            const float *wr = w + (size_t)j * C;
+            float dj = d[j];
+#pragma omp simd
+            for (int k = 0; k < C; k++) di[k] += dj * wr[k];
+        }
+    }
+    // gradient des poids et des biais
+#pragma omp parallel for
+    for (int j = 0; j < OC; j++) {
+        float *dwr = dw + (size_t)j * C;
+        float sb = 0;
+        for (int i = 0; i < BT; i++) {
+            const float *x = inp + (size_t)i * C;
+            float dj = dout[(size_t)i * OC + j];
+            sb += dj;
+#pragma omp simd
+            for (int k = 0; k < C; k++) dwr[k] += dj * x[k];
+        }
+        if (dbiais) dbiais[j] += sb;
+    }
+}
+
+// attention : chaque position regarde les positions précédentes et y puise l'information utile
+static void attention_avant(float *out, float *preatt, float *att, const float *inp, int B, int T, int C, int NH) {
+    int hs = C / NH;
+    float echelle = 1.0f / sqrtf((float)hs);
+#pragma omp parallel for collapse(3)
+    for (int b = 0; b < B; b++)
+        for (int t = 0; t < T; t++)
+            for (int h = 0; h < NH; h++) {
+                const float *q = inp + ((size_t)b * T + t) * 3 * C + h * hs;
+                float *pre = preatt + (((size_t)b * NH + h) * T + t) * T;
+                float *a = att + (((size_t)b * NH + h) * T + t) * T;
+                float maxi = -1e30f;
+                for (int t2 = 0; t2 <= t; t2++) {
+                    const float *k = inp + ((size_t)b * T + t2) * 3 * C + C + h * hs;
+                    float s = 0;
+                    for (int i = 0; i < hs; i++) s += q[i] * k[i];
+                    s *= echelle;
+                    pre[t2] = s;
+                    if (s > maxi) maxi = s;
+                }
+                float somme = 0;
+                for (int t2 = 0; t2 <= t; t2++) {
+                    float e = expf(pre[t2] - maxi);
+                    a[t2] = e;
+                    somme += e;
+                }
+                float inv = 1.0f / somme;
+                for (int t2 = 0; t2 < T; t2++) a[t2] = t2 <= t ? a[t2] * inv : 0.0f;
+                float *o = out + ((size_t)b * T + t) * C + h * hs;
+                for (int i = 0; i < hs; i++) o[i] = 0;
+                for (int t2 = 0; t2 <= t; t2++) {
+                    const float *vv = inp + ((size_t)b * T + t2) * 3 * C + 2 * C + h * hs;
+                    for (int i = 0; i < hs; i++) o[i] += a[t2] * vv[i];
+                }
+            }
+}
+static void attention_arriere(float *dinp, float *dpreatt, float *datt, const float *dout, const float *inp,
+                              const float *att, int B, int T, int C, int NH) {
+    int hs = C / NH;
+    float echelle = 1.0f / sqrtf((float)hs);
+#pragma omp parallel for collapse(2)
+    for (int b = 0; b < B; b++)
+        for (int h = 0; h < NH; h++)
+            for (int t = 0; t < T; t++) {
+                const float *a = att + (((size_t)b * NH + h) * T + t) * T;
+                float *da = datt + (((size_t)b * NH + h) * T + t) * T;
+                float *dpre = dpreatt + (((size_t)b * NH + h) * T + t) * T;
+                const float *q = inp + ((size_t)b * T + t) * 3 * C + h * hs;
+                float *dq = dinp + ((size_t)b * T + t) * 3 * C + h * hs;
+                const float *d = dout + ((size_t)b * T + t) * C + h * hs;
+                // à travers la moyenne pondérée des valeurs
+                for (int t2 = 0; t2 <= t; t2++) {
+                    const float *vv = inp + ((size_t)b * T + t2) * 3 * C + 2 * C + h * hs;
+                    float *dv = dinp + ((size_t)b * T + t2) * 3 * C + 2 * C + h * hs;
+                    float s = 0;
+                    for (int i = 0; i < hs; i++) {
+                        s += vv[i] * d[i];
+                        dv[i] += a[t2] * d[i];
+                    }
+                    da[t2] = s;
+                }
+                // à travers le softmax
+                float somme = 0;
+                for (int t2 = 0; t2 <= t; t2++) somme += a[t2] * da[t2];
+                for (int t2 = 0; t2 <= t; t2++) dpre[t2] = a[t2] * (da[t2] - somme);
+                // à travers le produit requête · clé
+                for (int t2 = 0; t2 <= t; t2++) {
+                    const float *k = inp + ((size_t)b * T + t2) * 3 * C + C + h * hs;
+                    float *dk = dinp + ((size_t)b * T + t2) * 3 * C + C + h * hs;
+                    float g = dpre[t2] * echelle;
+                    for (int i = 0; i < hs; i++) {
+                        dq[i] += k[i] * g;
+                        dk[i] += q[i] * g;
+                    }
+                }
+            }
+}
+
+// GELU : la "fonction d'activation" (le rôle de ta sigmoïde dans le réseau XOR)
+#define RAC_2_SUR_PI 0.7978845608028654f
+static void gelu_avant(float *out, const float *inp, size_t n) {
+#pragma omp parallel for
+    for (size_t i = 0; i < n; i++) {
+        float x = inp[i];
+        out[i] = 0.5f * x * (1.0f + tanhf(RAC_2_SUR_PI * (x + 0.044715f * x * x * x)));
+    }
+}
+static void gelu_arriere(float *dinp, const float *inp, const float *dout, size_t n) {
+#pragma omp parallel for
+    for (size_t i = 0; i < n; i++) {
+        float x = inp[i];
+        float u = RAC_2_SUR_PI * (x + 0.044715f * x * x * x);
+        float th = tanhf(u);
+        float sech2 = 1.0f - th * th;
+        float derivee = 0.5f * (1.0f + th) + 0.5f * x * sech2 * RAC_2_SUR_PI * (1.0f + 3.0f * 0.044715f * x * x);
+        dinp[i] += derivee * dout[i];
+    }
+}
+
+static void addition(float *out, const float *a, const float *b, size_t n) {
+    for (size_t i = 0; i < n; i++) out[i] = a[i] + b[i];
+}
+
+// softmax : transforme les scores en probabilités
+static void softmax(float *probs, const float *logits, int BT, int V) {
+#pragma omp parallel for
+    for (int i = 0; i < BT; i++) {
+        const float *l = logits + (size_t)i * V;
+        float *p = probs + (size_t)i * V;
+        float maxi = -1e30f;
+        for (int j = 0; j < V; j++) if (l[j] > maxi) maxi = l[j];
+        float somme = 0;
+        for (int j = 0; j < V; j++) {
+            p[j] = expf(l[j] - maxi);
+            somme += p[j];
+        }
+        for (int j = 0; j < V; j++) p[j] /= somme;
+    }
+}
+
+// ---------------------------------------------------------
+// Passage complet
+// ---------------------------------------------------------
+#define L_(x, l, n) ((x) + (size_t)(l) * (n))
+
+// Calcule tout jusqu'aux probabilités. Si cibles != NULL, calcule la perte.
+static float avant(Reseau *r, Acts *a, const uint16_t *entrees, const uint16_t *cibles, int B, int T) {
+    Config c = r->cfg;
+    int C = c.largeur, NH = c.tetes, V = c.vocab, BT = B * T;
+    size_t btc = (size_t)BT * C, att = (size_t)B * NH * T * T;
+
+    plongement_avant(a->encode, entrees, r->t[WTE], r->t[WPE], B, T, C);
+    float *courant = a->encode;   // le "courant résiduel" qui traverse les couches
+    for (int l = 0; l < c.couches; l++) {
+        float *ln1 = L_(a->ln1, l, btc), *qkv = L_(a->qkv, l, btc * 3), *atty = L_(a->atty, l, btc);
+        float *preatt = L_(a->preatt, l, att), *at = L_(a->att, l, att), *proj = L_(a->attproj, l, btc);
+        float *res2 = L_(a->res2, l, btc), *ln2 = L_(a->ln2, l, btc), *fch = L_(a->fch, l, btc * 4);
+        float *gel = L_(a->fch_gelu, l, btc * 4), *fcp = L_(a->fcproj, l, btc), *res3 = L_(a->res3, l, btc);
+
+        norme_avant(ln1, L_(a->ln1_moy, l, BT), L_(a->ln1_rstd, l, BT), courant,
+                    L_(r->t[LN1W], l, C), L_(r->t[LN1B], l, C), BT, C);
+        matmul_avant(qkv, ln1, L_(r->t[QKVW], l, (size_t)3 * C * C), L_(r->t[QKVB], l, 3 * C), BT, C, 3 * C);
+        attention_avant(atty, preatt, at, qkv, B, T, C, NH);
+        matmul_avant(proj, atty, L_(r->t[PROJW], l, (size_t)C * C), L_(r->t[PROJB], l, C), BT, C, C);
+        addition(res2, courant, proj, btc);
+        norme_avant(ln2, L_(a->ln2_moy, l, BT), L_(a->ln2_rstd, l, BT), res2,
+                    L_(r->t[LN2W], l, C), L_(r->t[LN2B], l, C), BT, C);
+        matmul_avant(fch, ln2, L_(r->t[FCW], l, (size_t)4 * C * C), L_(r->t[FCB], l, 4 * C), BT, C, 4 * C);
+        gelu_avant(gel, fch, btc * 4);
+        matmul_avant(fcp, gel, L_(r->t[FCPW], l, (size_t)C * 4 * C), L_(r->t[FCPB], l, C), BT, 4 * C, C);
+        addition(res3, res2, fcp, btc);
+        courant = res3;
+    }
+    norme_avant(a->lnf, a->lnf_moy, a->lnf_rstd, courant, r->t[LNFW], r->t[LNFB], BT, C);
+    // la sortie réutilise les vecteurs des jetons ("poids liés")
+    matmul_avant(a->logits, a->lnf, r->t[WTE], NULL, BT, C, V);
+    softmax(a->probs, a->logits, BT, V);
+    if (cibles == NULL) return 0.0f;
+    float somme = 0;
+    for (int i = 0; i < BT; i++) {
+        float p = a->probs[(size_t)i * V + cibles[i]];
+        a->pertes[i] = -logf(p > 1e-30f ? p : 1e-30f);
+        somme += a->pertes[i];
+    }
+    return somme / BT;
+}
+
+static void arriere(Reseau *r, Acts *a, Acts *da, const uint16_t *entrees, const uint16_t *cibles, int B, int T) {
+    Config c = r->cfg;
+    int C = c.largeur, NH = c.tetes, V = c.vocab, BT = B * T;
+    size_t btc = (size_t)BT * C, att = (size_t)B * NH * T * T;
+    memset(r->dact, 0, r->taille_act * sizeof(float));
+
+    // perte -> scores : (probabilités - 1 sur le bon jeton) / nombre de positions
+    float inv = 1.0f / BT;
+    for (int i = 0; i < BT; i++) {
+        const float *p = a->probs + (size_t)i * V;
+        float *dl = da->logits + (size_t)i * V;
+        for (int j = 0; j < V; j++) dl[j] = p[j] * inv;
+        dl[cibles[i]] -= inv;
+    }
+    matmul_arriere(da->lnf, r->g[WTE], NULL, da->logits, a->lnf, r->t[WTE], BT, C, V);
+    float *dernier = c.couches > 0 ? L_(a->res3, c.couches - 1, btc) : a->encode;
+    float *ddernier = c.couches > 0 ? L_(da->res3, c.couches - 1, btc) : da->encode;
+    norme_arriere(ddernier, r->g[LNFW], r->g[LNFB], da->lnf, dernier, r->t[LNFW], a->lnf_moy, a->lnf_rstd, BT, C);
+
+    for (int l = c.couches - 1; l >= 0; l--) {
+        float *courant = l == 0 ? a->encode : L_(a->res3, l - 1, btc);
+        float *dcourant = l == 0 ? da->encode : L_(da->res3, l - 1, btc);
+        float *dres3 = L_(da->res3, l, btc);
+        // res3 = res2 + fcproj
+        float *dres2 = L_(da->res2, l, btc), *dfcp = L_(da->fcproj, l, btc);
+        for (size_t i = 0; i < btc; i++) {
+            dres2[i] += dres3[i];
+            dfcp[i] += dres3[i];
+        }
+        matmul_arriere(L_(da->fch_gelu, l, btc * 4), L_(r->g[FCPW], l, (size_t)C * 4 * C), L_(r->g[FCPB], l, C),
+                       dfcp, L_(a->fch_gelu, l, btc * 4), L_(r->t[FCPW], l, (size_t)C * 4 * C), BT, 4 * C, C);
+        gelu_arriere(L_(da->fch, l, btc * 4), L_(a->fch, l, btc * 4), L_(da->fch_gelu, l, btc * 4), btc * 4);
+        matmul_arriere(L_(da->ln2, l, btc), L_(r->g[FCW], l, (size_t)4 * C * C), L_(r->g[FCB], l, 4 * C),
+                       L_(da->fch, l, btc * 4), L_(a->ln2, l, btc), L_(r->t[FCW], l, (size_t)4 * C * C), BT, C, 4 * C);
+        norme_arriere(dres2, L_(r->g[LN2W], l, C), L_(r->g[LN2B], l, C), L_(da->ln2, l, btc), L_(a->res2, l, btc),
+                      L_(r->t[LN2W], l, C), L_(a->ln2_moy, l, BT), L_(a->ln2_rstd, l, BT), BT, C);
+        // res2 = courant + attproj
+        float *dproj = L_(da->attproj, l, btc);
+        for (size_t i = 0; i < btc; i++) {
+            dcourant[i] += dres2[i];
+            dproj[i] += dres2[i];
+        }
+        matmul_arriere(L_(da->atty, l, btc), L_(r->g[PROJW], l, (size_t)C * C), L_(r->g[PROJB], l, C), dproj,
+                       L_(a->atty, l, btc), L_(r->t[PROJW], l, (size_t)C * C), BT, C, C);
+        attention_arriere(L_(da->qkv, l, btc * 3), L_(da->preatt, l, att), L_(da->att, l, att), L_(da->atty, l, btc),
+                          L_(a->qkv, l, btc * 3), L_(a->att, l, att), B, T, C, NH);
+        matmul_arriere(L_(da->ln1, l, btc), L_(r->g[QKVW], l, (size_t)3 * C * C), L_(r->g[QKVB], l, 3 * C),
+                       L_(da->qkv, l, btc * 3), L_(a->ln1, l, btc), L_(r->t[QKVW], l, (size_t)3 * C * C), BT, C, 3 * C);
+        norme_arriere(dcourant, L_(r->g[LN1W], l, C), L_(r->g[LN1B], l, C), L_(da->ln1, l, btc), courant,
+                      L_(r->t[LN1W], l, C), L_(a->ln1_moy, l, BT), L_(a->ln1_rstd, l, BT), BT, C);
+    }
+    plongement_arriere(r->g[WTE], r->g[WPE], da->encode, entrees, B, T, C);
+}
+
+float reseau_perte_et_gradients(Reseau *r, const uint16_t *entrees, const uint16_t *cibles, int B, int T) {
+    Acts a, da;
+    preparer_acts(r, B, T, &a, &da);
+    float perte = avant(r, &a, entrees, cibles, B, T);
+    memset(r->gradients, 0, r->nb_parametres * sizeof(float));
+    arriere(r, &a, &da, entrees, cibles, B, T);
+    return perte;
+}
+
+// ---------------------------------------------------------
+// Apprentissage : AdamW (la descente de gradient de ton réseau XOR,
+// avec une "inertie" par poids qui la rend bien plus efficace)
+// ---------------------------------------------------------
+float reseau_apprendre(Reseau *r, const uint16_t *entrees, const uint16_t *cibles, int B, int T,
+                       float taux, float decroissance) {
+    float perte = reseau_perte_et_gradients(r, entrees, cibles, B, T);
+
+    // on limite la taille totale du gradient (évite les sauts brutaux)
+    double norme2 = 0;
+    for (size_t i = 0; i < r->nb_parametres; i++) norme2 += (double)r->gradients[i] * r->gradients[i];
+    float norme = (float)sqrt(norme2);
+    float facteur = norme > 1.0f ? 1.0f / norme : 1.0f;
+
+    r->etape++;
+    const float b1 = 0.9f, b2 = 0.95f, eps = 1e-8f;
+    float corr1 = 1.0f - powf(b1, (float)r->etape), corr2 = 1.0f - powf(b2, (float)r->etape);
+    size_t debut = 0;
+    for (int ti = 0; ti < NB_TENSEURS; ti++) {
+        // pas de décroissance des poids pour les biais et les normalisations
+        int avec_decroissance = ti == WTE || ti == WPE || ti == QKVW || ti == PROJW || ti == FCW || ti == FCPW;
+        float wd = avec_decroissance ? decroissance : 0.0f;
+        size_t n = r->tailles[ti];
+#pragma omp parallel for
+        for (size_t i = debut; i < debut + n; i++) {
+            float g = r->gradients[i] * facteur;
+            r->m[i] = b1 * r->m[i] + (1 - b1) * g;
+            r->v[i] = b2 * r->v[i] + (1 - b2) * g * g;
+            float mh = r->m[i] / corr1, vh = r->v[i] / corr2;
+            r->parametres[i] -= taux * (mh / (sqrtf(vh) + eps) + wd * r->parametres[i]);
+        }
+        debut += n;
+    }
+    return perte;
+}
+
+float reseau_evaluer(Reseau *r, const uint16_t *entrees, const uint16_t *cibles, int B, int T) {
+    Acts a;
+    preparer_acts(r, B, T, &a, NULL);
+    return avant(r, &a, entrees, cibles, B, T);
+}
+
+const float *reseau_predire(Reseau *r, const uint16_t *jetons, int n) {
+    if (n <= 0) return NULL;
+    if (n > r->cfg.contexte) {
+        jetons += n - r->cfg.contexte;
+        n = r->cfg.contexte;
+    }
+    Acts a;
+    preparer_acts(r, 1, n, &a, NULL);
+    avant(r, &a, jetons, NULL, 1, n);
+    memcpy(r->probs_suivant, a.probs + (size_t)(n - 1) * r->cfg.vocab, r->cfg.vocab * sizeof(float));
+    return r->probs_suivant;
+}

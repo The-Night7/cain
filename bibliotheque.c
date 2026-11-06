@@ -550,7 +550,7 @@ static int comparer_noms(const void *a, const void *b) {
 
 // Liste les fichiers du dossier et de ses sous-dossiers (chemins relatifs)
 static void lister(const char *racine, const char *relatif, char ***noms, int *nb, int profondeur) {
-    char dossier[4096];
+    char dossier[8448];
     if (relatif[0]) snprintf(dossier, sizeof(dossier), "%s/%s", racine, relatif);
     else snprintf(dossier, sizeof(dossier), "%s", racine);
     DIR *d = opendir(dossier);
@@ -558,8 +558,9 @@ static void lister(const char *racine, const char *relatif, char ***noms, int *n
     struct dirent *e;
     while ((e = readdir(d)) != NULL) {
         if (e->d_name[0] == '.') continue;   // fichiers cachés, et le cache .texte
-        char rel[4096], complet[8192];
-        if (relatif[0]) snprintf(rel, sizeof(rel), "%s/%s", relatif, e->d_name);
+        char rel[4096], complet[8448];
+        if (strlen(relatif) + strlen(e->d_name) + 2 > sizeof(rel)) continue;   // chemin trop long
+        if (relatif[0]) snprintf(rel, sizeof(rel), "%.3800s/%.255s", relatif, e->d_name);
         else snprintf(rel, sizeof(rel), "%s", e->d_name);
         snprintf(complet, sizeof(complet), "%s/%s", racine, rel);
         struct stat st;
