@@ -342,6 +342,12 @@ static char *convertir(const char *dossier, const char *nom, const char *chemin,
         if (texte != NULL) return texte;
     }
 
+    struct stat st;
+    if (stat(chemin, &st) == 0 && st.st_size == 0) {
+        fprintf(stderr, "  ! %s est un fichier vide (téléchargement raté ?) : ignoré\n", nom);
+        return NULL;
+    }
+
     char source_q[4200], cache_q[4200], commande[9000];
     citer_shell(chemin, source_q, sizeof(source_q));
     citer_shell(cache, cache_q, sizeof(cache_q));
