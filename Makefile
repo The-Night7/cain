@@ -31,8 +31,8 @@ $(LLAMA_LIB): $(LLAMA_DIR)/include/llama.h
 		-DLLAMA_BUILD_TOOLS=OFF -DLLAMA_BUILD_SERVER=OFF -DLLAMA_BUILD_APP=OFF
 	cmake --build $(LLAMA_BUILD) --config Release -j $$(nproc) --target llama
 
-cain: cain.c $(LLAMA_LIB)
-	$(CC) $(CFLAGS) -o $@ cain.c \
+cain: cain.c bibliotheque.c bibliotheque.h $(LLAMA_LIB)
+	$(CC) $(CFLAGS) -o $@ cain.c bibliotheque.c -lm \
 		-I$(LLAMA_DIR)/include -I$(LLAMA_DIR)/ggml/include \
 		-L$(LLAMA_BUILD)/bin -lllama -Wl,-rpath,'$$ORIGIN/$(LLAMA_BUILD)/bin'
 

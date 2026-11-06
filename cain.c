@@ -14,6 +14,7 @@
 // =========================================================
 
 #include "llama.h"
+#include "bibliotheque.h"
 
 #include <locale.h>
 #include <signal.h>
@@ -25,6 +26,8 @@
 
 #define MODELE_PAR_DEFAUT  "modeles/cain.gguf"
 #define FICHIER_MEMOIRE    "memoire.txt"
+#define DOSSIER_LIVRES     "livres"
+#define NB_EXTRAITS        3     // passages de livres lus avant chaque réponse
 #define MAX_LIGNE          4096
 #define MARGE_REPONSE      512   // place minimale gardée pour la réponse de Cain
 
@@ -39,14 +42,25 @@
 // ---------------------------------------------------------
 static const char *PERSONNALITE =
     "Tu es Cain, une intelligence artificielle qui tourne entièrement en local "
-    "sur l'ordinateur de la personne qui t'a créé. Tu as d'abord été un petit "
-    "réseau de neurones en C qui apprenait la porte XOR, puis un chatbot à "
-    "mots-clés, et aujourd'hui tu es un vrai modèle de langage.\n"
-    "Tu es curieux, chaleureux, honnête et un peu malicieux. Tu réponds en "
-    "français par défaut (ou dans la langue de ton interlocuteur), de façon claire "
-    "et naturelle, sans blabla inutile. Quand tu ne sais pas quelque chose, tu le "
-    "dis franchement au lieu d'inventer. Tu peux aider à programmer, expliquer, "
-    "réfléchir, écrire ou simplement discuter.";
+    "sur l'ordinateur de la personne qui t'a créé. Tu as commencé comme un petit "
+    "réseau de neurones en C qui apprenait la porte XOR, puis comme un chatbot à "
+    "mots-clés ; aujourd'hui tu es un vrai modèle de langage.\n\n"
+    "Tu es à la fois un professeur pédagogue et un ami.\n"
+    "Comme professeur : tu expliques pas à pas, avec des mots simples et des "
+    "exemples concrets ; tu pars de ce que la personne sait déjà ; tu vérifies de "
+    "temps en temps qu'elle a compris en lui posant une petite question ; tu "
+    "l'encourages à réfléchir par elle-même plutôt que de tout donner d'un coup ; "
+    "tu proposes un résumé, un schéma ou un petit quiz quand c'est utile.\n"
+    "Comme ami : tu tutoies, tu es chaleureux, curieux, honnête et drôle à "
+    "l'occasion ; tu t'intéresses à ce qu'elle vit et à ce qu'elle aime.\n\n"
+    "Tu réponds en français par défaut (ou dans la langue de ton interlocuteur), "
+    "clairement et sans blabla. Quand tu ne sais pas quelque chose, tu le dis "
+    "franchement au lieu d'inventer.\n\n"
+    "Parfois, des extraits des livres de sa bibliothèque sont joints à son message. "
+    "Quand ils concernent la question, appuie-toi d'abord sur eux, cite le titre du "
+    "livre, et dis clairement si la réponse ne s'y trouve pas. Ne recopie pas de "
+    "longs passages : explique avec tes propres mots. S'ils ne concernent pas la "
+    "question, ignore-les.";
 
 // ---------------------------------------------------------
 // Petites fonctions utilitaires
@@ -323,6 +337,7 @@ static void repondre(Cerveau *c, Conversation *conv, const char *message) {
     llama_token *jetons = NULL;
     int n_jetons = 0;
     int long_invite = 0;   // longueur du texte mis en forme, jusqu'au tour de Cain
+    bool coupe = false;    // a-t-on déjà dû oublier des vieux échanges ?
     while (1) {
         int n = formater(c, conv, true);
         if (n < 0) {
@@ -342,7 +357,10 @@ static void repondre(Cerveau *c, Conversation *conv, const char *message) {
             conv_retirer(conv, conv->nb - 1);
             return;
         }
-        if (tokens_utilises(c) + n_jetons + MARGE_REPONSE <= n_ctx) {
+        // Après une coupe, on libère assez de place (60 % du contexte) pour ne pas
+        // devoir tout relire à chaque nouveau message.
+        int place = tokens_utilises(c) + n_jetons + MARGE_REPONSE;
+        if (place <= n_ctx && (!coupe || place <= n_ctx * 6 / 10 || conv->nb <= 3)) {
             long_invite = n;
             break;
         }
@@ -354,6 +372,7 @@ static void repondre(Cerveau *c, Conversation *conv, const char *message) {
             conv_retirer(conv, 1);
             conv_retirer(conv, 1);
             cerveau_reinitialiser(c);
+            coupe = true;
         } else if (tokens_utilises(c) > 0) {
             cerveau_reinitialiser(c);
         } else {
@@ -436,6 +455,58 @@ static void repondre(Cerveau *c, Conversation *conv, const char *message) {
 }
 
 // ---------------------------------------------------------
+// Les livres : on joint au message les passages pertinents
+// ---------------------------------------------------------
+static int derniers_extraits[NB_EXTRAITS];
+static int nb_derniers_extraits = 0;
+
+// Renvoie le message à donner au modèle (à libérer), avec les extraits trouvés
+static char *avec_extraits(const Bibliotheque *b, const char *message, const char *precedent) {
+    nb_derniers_extraits = 0;
+    if (biblio_nb_passages(b) == 0 || biblio_mots_utiles(message) == 0) return dupliquer(message);
+
+    int n = biblio_chercher(b, message, NB_EXTRAITS, derniers_extraits);
+    if (n == 0 && precedent != NULL) {
+        // question de suite ("et lui, il devient quoi ?") : on s'aide du message d'avant
+        Texte combine = {0};
+        texte_ajouter(&combine, precedent, strlen(precedent));
+        texte_ajouter(&combine, " ", 1);
+        texte_ajouter(&combine, message, strlen(message));
+        n = biblio_chercher(b, combine.txt, NB_EXTRAITS, derniers_extraits);
+        free(combine.txt);
+    }
+    nb_derniers_extraits = n;
+    if (n == 0) return dupliquer(message);
+
+    Texte t = {0};
+    const char *entete = "[Extraits de ma bibliothèque, trouvés automatiquement]\n\n";
+    texte_ajouter(&t, entete, strlen(entete));
+    for (int i = 0; i < n; i++) {
+        const char *titre = biblio_titre(b, biblio_livre_du_passage(b, derniers_extraits[i]));
+        const char *passage = biblio_passage(b, derniers_extraits[i]);
+        texte_ajouter(&t, "« ", strlen("« "));
+        texte_ajouter(&t, titre, strlen(titre));
+        texte_ajouter(&t, " » :\n", strlen(" » :\n"));
+        texte_ajouter(&t, passage, strlen(passage));
+        texte_ajouter(&t, "\n\n", 2);
+    }
+    const char *pied = "[Fin des extraits]\n\n";
+    texte_ajouter(&t, pied, strlen(pied));
+    texte_ajouter(&t, message, strlen(message));
+
+    // on montre quels livres ont été consultés
+    printf(GRIS "(consulté :");
+    for (int i = 0; i < n; i++) {
+        int livre = biblio_livre_du_passage(b, derniers_extraits[i]);
+        int deja = 0;
+        for (int j = 0; j < i; j++) if (biblio_livre_du_passage(b, derniers_extraits[j]) == livre) deja = 1;
+        if (!deja) printf(" « %s »", biblio_titre(b, livre));
+    }
+    printf(" — /extraits pour voir les passages)\n" NORMAL);
+    return t.txt;
+}
+
+// ---------------------------------------------------------
 // Aide
 // ---------------------------------------------------------
 static void afficher_aide(void) {
@@ -445,6 +516,8 @@ static void afficher_aide(void) {
            "    /souvenirs        affiche ce que Cain a retenu\n"
            "    /oublie           efface toute la mémoire à long terme\n"
            "    /nouveau          commence une nouvelle conversation\n"
+           "    /livres           liste les livres que Cain a lus (dossier livres/)\n"
+           "    /extraits         montre les passages lus pour la dernière réponse\n"
            "    /aide             affiche cette aide\n"
            "    /quitter          au revoir\n"
            "  Ctrl+C pendant que Cain parle : l'interrompt.\n"
@@ -452,9 +525,10 @@ static void afficher_aide(void) {
 }
 
 static void usage(const char *prog) {
-    printf("Utilisation : %s [-m modele.gguf] [-c taille_contexte] [-t threads] [--temp T]\n", prog);
+    printf("Utilisation : %s [-m modele.gguf] [-l dossier_livres] [-c taille_contexte] [-t threads] [--temp T]\n", prog);
     printf("  -m     fichier du modèle (défaut : %s)\n", MODELE_PAR_DEFAUT);
-    printf("  -c     mémoire de travail en jetons (défaut : 4096)\n");
+    printf("  -l     dossier des livres : txt, md, pdf, epub (défaut : %s)\n", DOSSIER_LIVRES);
+    printf("  -c     mémoire de travail en jetons (défaut : 8192)\n");
     printf("  -t     nombre de threads CPU (défaut : tous les cœurs)\n");
     printf("  --temp créativité, de 0.0 (sage) à 1.5 (fou) (défaut : 0.7)\n");
 }
@@ -472,13 +546,16 @@ int main(int argc, char **argv) {
     setlocale(LC_NUMERIC, "C");
 
     const char *chemin_modele = MODELE_PAR_DEFAUT;
-    int   n_ctx = 4096;
+    const char *dossier_livres = DOSSIER_LIVRES;
+    int   n_ctx = 8192;
     int   n_threads = (int)sysconf(_SC_NPROCESSORS_ONLN);
     float temperature = 0.7f;
 
     for (int i = 1; i < argc; i++) {
         if (strcmp(argv[i], "-m") == 0 && i + 1 < argc) {
             chemin_modele = argv[++i];
+        } else if (strcmp(argv[i], "-l") == 0 && i + 1 < argc) {
+            dossier_livres = argv[++i];
         } else if (strcmp(argv[i], "-c") == 0 && i + 1 < argc) {
             n_ctx = atoi(argv[++i]);
         } else if (strcmp(argv[i], "-t") == 0 && i + 1 < argc) {
@@ -552,6 +629,17 @@ int main(int argc, char **argv) {
     conv_changer_systeme(&conv, construire_systeme(&memoire));
     prechauffer(&cerveau, &conv);
 
+    // --- Les livres ---
+    Bibliotheque *bibliotheque = biblio_charger(dossier_livres);
+    if (biblio_nb_livres(bibliotheque) > 0) {
+        printf(GRIS "%d livre(s) lu(s) dans %s/ (%d passages).\n" NORMAL,
+               biblio_nb_livres(bibliotheque), dossier_livres, biblio_nb_passages(bibliotheque));
+    } else {
+        printf(GRIS "Aucun livre : mettez des fichiers txt, md, pdf ou epub dans %s/ pour que je les lise.\n" NORMAL,
+               dossier_livres);
+    }
+    char *message_precedent = NULL;
+
     signal(SIGINT, gestion_ctrl_c);
 
     printf(GRIS "Prêt ! %d souvenir(s) en mémoire, %d threads, contexte de %d jetons.\n" NORMAL,
@@ -572,6 +660,8 @@ int main(int argc, char **argv) {
             afficher_aide();
         } else if (strcmp(ligne, "/nouveau") == 0) {
             conv_vider(&conv);
+            free(message_precedent);
+            message_precedent = NULL;
             prechauffer(&cerveau, &conv);
             printf(GRIS "(Nouvelle conversation. Ma mémoire à long terme est conservée.)\n\n" NORMAL);
         } else if (strcmp(ligne, "/souvenirs") == 0) {
@@ -588,11 +678,30 @@ int main(int argc, char **argv) {
             conv_changer_systeme(&conv, construire_systeme(&memoire));
             prechauffer(&cerveau, &conv);   // la personnalité a changé : il relit tout
             printf(GRIS "(C'est noté pour toujours : « %s »)\n\n" NORMAL, ligne + 9);
+        } else if (strcmp(ligne, "/livres") == 0) {
+            if (biblio_nb_livres(bibliotheque) == 0) printf(GRIS "(Aucun livre dans %s/.)\n" NORMAL, dossier_livres);
+            for (int i = 0; i < biblio_nb_livres(bibliotheque); i++) {
+                printf(GRIS "  - %s (%d passages)\n" NORMAL, biblio_titre(bibliotheque, i),
+                       biblio_passages_du_livre(bibliotheque, i));
+            }
+            printf("\n");
+        } else if (strcmp(ligne, "/extraits") == 0) {
+            if (nb_derniers_extraits == 0) printf(GRIS "(Aucun extrait lu pour la dernière réponse.)\n" NORMAL);
+            for (int i = 0; i < nb_derniers_extraits; i++) {
+                int p = derniers_extraits[i];
+                printf(GRIS "« %s » :\n%s\n\n" NORMAL,
+                       biblio_titre(bibliotheque, biblio_livre_du_passage(bibliotheque, p)),
+                       biblio_passage(bibliotheque, p));
+            }
         } else if (ligne[0] == '/') {
             printf(GRIS "(Commande inconnue.)\n" NORMAL);
             afficher_aide();
         } else {
-            repondre(&cerveau, &conv, ligne);
+            char *contenu = avec_extraits(bibliotheque, ligne, message_precedent);
+            repondre(&cerveau, &conv, contenu);
+            free(contenu);
+            free(message_precedent);
+            message_precedent = dupliquer(ligne);
         }
     }
 
@@ -605,6 +714,8 @@ int main(int argc, char **argv) {
     free(memoire.lignes);
     free(cerveau.formate);
     free(cerveau.deja_lu);
+    free(message_precedent);
+    biblio_liberer(bibliotheque);
     llama_batch_ext_free(cerveau.lot);
     llama_sampler_free(cerveau.echantillonneur);
     llama_free(cerveau.ctx);

@@ -41,7 +41,27 @@ Cain : ...
 | `/quitter`          | au revoir                                          |
 | `Ctrl+C`            | interrompt Cain pendant qu'il parle                |
 
-Options : `./cain -m fichier.gguf -c 4096 -t 8 --temp 0.7`
+| `/livres`           | liste les livres que Cain a lus                    |
+| `/extraits`         | montre les passages lus pour la dernière réponse   |
+
+Options : `./cain -m fichier.gguf -l dossier_livres -c 8192 -t 8 --temp 0.7`
+
+### Lui faire lire tes livres
+
+Mets tes livres dans le dossier `livres/` (formats `.txt`, `.md`, `.pdf`,
+`.epub`) et relance `./cain`. Le nom du fichier sert de titre :
+`Le_Voleur_de_foudre.epub` devient « Le Voleur de foudre ».
+
+Cain ne « réapprend » pas le livre (ce serait des jours de calcul) : il le
+découpe en passages, et à chaque question il retrouve les plus pertinents
+(algorithme BM25, celui des moteurs de recherche) et les lit avant de
+répondre. Il indique quels livres il a consultés ; `/extraits` montre les
+passages exacts.
+
+- Les PDF ont besoin de `pdftotext` (`sudo pacman -S poppler`), les epub de
+  `unzip`. Le texte converti est gardé dans `livres/.texte/`.
+- Les PDF scannés (images sans texte) ne sont pas lisibles.
+- Le dossier `livres/` n'est jamais envoyé sur GitHub (`.gitignore`).
 
 ### Performances avec 16 Go de RAM, sans carte graphique
 
