@@ -8,17 +8,25 @@
 #  Les PDF d'origine ne sont PAS modifiés.
 #
 #  Utilisation :  ./ocr_livres.sh [dossier]      (défaut : livres)
+#  Estimation :   ./ocr_livres.sh --estimer      (compte, ne modifie rien)
 #  Langues :      LANGUES=fra ./ocr_livres.sh    (défaut : fra+eng)
 #  On peut l'interrompre (Ctrl+C) et le relancer : il reprend.
 # =========================================================
 set -u
 
+ESTIMER=0
+if [ "${1:-}" = "--estimer" ]; then
+    ESTIMER=1
+    shift
+fi
 DOSSIER="${1:-livres}"
 DOSSIER="${DOSSIER%/}"
 LANGUES="${LANGUES:-fra+eng}"
 SEUIL=100   # caractères par page en dessous desquels on considère le PDF scanné
 
-for outil in ocrmypdf pdftotext pdfinfo; do
+outils="ocrmypdf pdftotext pdfinfo"
+[ "$ESTIMER" = 1 ] && outils="pdftotext pdfinfo"
+for outil in $outils; do
     if ! command -v "$outil" >/dev/null 2>&1; then
         echo "Il manque $outil."
         [ "$outil" = ocrmypdf ] && echo "  -> pipx install ocrmypdf" || echo "  -> sudo pacman -S poppler"
@@ -38,11 +46,13 @@ densite() {   # densite fichier_texte pages
     echo $(( n / $2 ))
 }
 
-traites=0; deja=0; echecs=0
+traites=0; deja=0; echecs=0; pages_a_faire=0; vus=0
 while IFS= read -r -d '' pdf; do
     rel="${pdf#"$DOSSIER"/}"
     cache="$DOSSIER/.texte/${rel//\//__}.txt"   # même nom que celui utilisé par Cain
     [ -s "$pdf" ] || continue
+    vus=$((vus + 1))
+    [ "$ESTIMER" = 1 ] && [ $((vus % 50)) = 0 ] && echo "  ... $vus PDF examinés" >&2
 
     pages=$(pdfinfo "$pdf" 2>/dev/null | awk '/^Pages:/ {print $2}')
     if [ -z "$pages" ] || [ "$pages" -le 0 ]; then
@@ -62,6 +72,13 @@ while IFS= read -r -d '' pdf; do
         continue
     fi
 
+    if [ "$ESTIMER" = 1 ]; then
+        traites=$((traites + 1))
+        pages_a_faire=$((pages_a_faire + pages))
+        echo "  $rel : $pages pages"
+        continue
+    fi
+
     echo ">> $rel ($pages pages) : reconnaissance du texte..."
     if ocrmypdf -q --skip-text --rotate-pages --output-type pdf -l "$LANGUES" "$pdf" "$tmp/ocr.pdf" \
         && pdftotext -enc UTF-8 "$tmp/ocr.pdf" "$tmp/ocr.txt"; then
@@ -76,6 +93,12 @@ while IFS= read -r -d '' pdf; do
 done < <(find "$DOSSIER" -path "$DOSSIER/.texte" -prune -o -type f -iname '*.pdf' -print0 | sort -z)
 
 echo
+if [ "$ESTIMER" = 1 ]; then
+    echo "$traites PDF scanné(s) à traiter, $pages_a_faire pages au total ($deja PDF ont déjà du texte)."
+    echo "Durée probable : entre $((pages_a_faire / 120)) et $((pages_a_faire * 2 / 60)) minutes (0,5 à 2 s par page)."
+    echo "Pour lancer la reconnaissance : make ocr"
+    exit 0
+fi
 echo "Terminé : $traites PDF scanné(s) rendu(s) lisible(s), $deja PDF avaient déjà du texte, $echecs échec(s)."
 [ "$traites" -gt 0 ] && echo "Relance ./cain pour qu'il les lise."
 exit 0
