@@ -102,6 +102,9 @@ static const char *MOTS_VIDES[] = {
     "savoir", "connais", "penses", "pense", "crois", "estce", "qu", "avez", "ont", "suis", "es",
     "etes", "sommes", "mais", "encore", "deja", "ici", "la", "y", "deux", "trois", "livre",
     "livres", "histoire", "raconte", "resume", "personnage", "personnages",
+    "compris", "comprend", "comprendre", "rien", "exemple", "exemples", "simple", "simplement",
+    "cherche", "recherche", "trouve", "internet", "web", "wikipedia", "info", "infos",
+    "avais", "etais", "fais", "faut", "dois", "doit", "peut-etre", "vraiment", "stp", "svp",
     // anglais
     "the", "of", "and", "to", "in", "is", "it", "that", "was", "he", "she", "for", "on", "with",
     "his", "her", "at", "by", "an", "be", "this", "which", "from", "you", "are", "not", "but",
@@ -183,6 +186,34 @@ static int mot_suivant(const char **pos, char *mot) {
         if (n > 3 && mot[n - 1] == 's') mot[n - 1] = '\0';   // pluriel simple : "dieux" reste, "dieus" -> "dieu"
         *pos = (const char *)p;
         return 1;
+    }
+}
+
+// Copie dans dest les mots de `texte` qui ne sont pas des mots vides, tels quels
+// (avec leurs accents), séparés par des espaces. Sert à interroger le web.
+void biblio_mots_cles(const char *texte, char *dest, size_t taille) {
+    const unsigned char *p = (const unsigned char *)texte;
+    size_t n = 0;
+    dest[0] = '\0';
+    while (*p) {
+        int s;
+        while (*p && (s = separateur(p)) > 0) p += s;
+        if (*p == '\0') break;
+        const unsigned char *debut = p;
+        while (*p && separateur(p) == 0) p++;
+        size_t longueur = (size_t)(p - debut);
+        // forme normalisée, pour reconnaître les mots vides
+        char copie[MOT_MAX * 2], mot[MOT_MAX];
+        size_t l = longueur < sizeof(copie) - 1 ? longueur : sizeof(copie) - 1;
+        memcpy(copie, debut, l);
+        copie[l] = '\0';
+        const char *q = copie;
+        if (!mot_suivant(&q, mot)) continue;   // mot vide ou trop court
+        if (n + longueur + 2 >= taille) break;
+        if (n > 0) dest[n++] = ' ';
+        memcpy(dest + n, debut, longueur);
+        n += longueur;
+        dest[n] = '\0';
     }
 }
 
@@ -544,7 +575,7 @@ static void lister(const char *racine, const char *relatif, char ***noms, int *n
 }
 
 Bibliotheque *biblio_charger(const char *dossier) {
-    Bibliotheque *b = alloc_ok(calloc(1, sizeof(Bibliotheque)));
+    Bibliotheque *b = biblio_creer();
 
     // liste triée des fichiers, pour un ordre stable
     char **noms = NULL;
@@ -580,21 +611,33 @@ Bibliotheque *biblio_charger(const char *dossier) {
             else titre[t++] = (ch == '_') ? ' ' : ch;
         }
         titre[t] = '\0';
-        int livre = b->nb_livres++;
-        b->titres = alloc_ok(realloc(b->titres, b->nb_livres * sizeof(char *)));
-        b->passages_par_livre = alloc_ok(realloc(b->passages_par_livre, b->nb_livres * sizeof(int)));
-        b->titres[livre] = titre;
-        b->passages_par_livre[livre] = 0;
-        decouper(b, livre, texte);
+        biblio_ajouter_texte(b, titre, texte);
+        free(titre);
         free(texte);
     }
     for (int i = 0; i < nb_noms; i++) free(noms[i]);
     free(noms);
+    biblio_finaliser(b);
+    return b;
+}
 
+Bibliotheque *biblio_creer(void) {
+    return alloc_ok(calloc(1, sizeof(Bibliotheque)));
+}
+
+void biblio_ajouter_texte(Bibliotheque *b, const char *titre, const char *texte) {
+    int livre = b->nb_livres++;
+    b->titres = alloc_ok(realloc(b->titres, b->nb_livres * sizeof(char *)));
+    b->passages_par_livre = alloc_ok(realloc(b->passages_par_livre, b->nb_livres * sizeof(int)));
+    b->titres[livre] = alloc_ok(strdup(titre));
+    b->passages_par_livre[livre] = 0;
+    decouper(b, livre, texte);
+}
+
+void biblio_finaliser(Bibliotheque *b) {
     double somme = 0;
     for (int i = 0; i < b->nb_passages; i++) somme += b->passages[i].longueur;
     b->longueur_moyenne = b->nb_passages ? somme / b->nb_passages : 1;
-    return b;
 }
 
 void biblio_liberer(Bibliotheque *b) {

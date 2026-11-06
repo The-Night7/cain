@@ -9,11 +9,18 @@
 #ifndef BIBLIOTHEQUE_H
 #define BIBLIOTHEQUE_H
 
+#include <stddef.h>
+
 typedef struct Bibliotheque Bibliotheque;
 
 // Charge tous les livres du dossier (renvoie une bibliothèque vide s'il n'existe pas)
 Bibliotheque *biblio_charger(const char *dossier);
 void          biblio_liberer(Bibliotheque *b);
+
+// Bibliothèque construite à la main (ex. : articles trouvés sur le web)
+Bibliotheque *biblio_creer(void);
+void          biblio_ajouter_texte(Bibliotheque *b, const char *titre, const char *texte);
+void          biblio_finaliser(Bibliotheque *b);   // à appeler après les ajouts
 
 int           biblio_nb_livres(const Bibliotheque *b);
 int           biblio_nb_passages(const Bibliotheque *b);
@@ -22,6 +29,9 @@ int           biblio_passages_du_livre(const Bibliotheque *b, int livre);
 
 // Nombre de mots "utiles" d'une question (hors mots vides comme "le", "est"...)
 int           biblio_mots_utiles(const char *texte);
+
+// Mots-clés d'une question, tels quels (accents compris), sans les mots vides
+void          biblio_mots_cles(const char *texte, char *dest, size_t taille);
 
 // Cherche les passages les plus pertinents pour la question.
 // Remplit `resultats` (indices de passages) et renvoie leur nombre (0 si rien de pertinent).

@@ -1,8 +1,9 @@
 # =========================================================
 #  Cain v5 - compilation
 #    make              -> télécharge et compile llama.cpp, puis Cain
-#    make modele       -> télécharge le cerveau de Cain (Qwen2.5 7B, ~4,7 Go)
-#    make modele-leger -> plus rapide mais moins malin (Qwen2.5 3B, ~1,9 Go)
+#    make modele       -> télécharge le cerveau de Cain (Qwen 3.5 9B, ~5,7 Go)
+#    make modele-leger -> plus rapide mais moins malin (Qwen 3.5 4B, ~2,7 Go)
+#    make ocr          -> rend lisibles les PDF scannés de livres/
 #    ./cain            -> discuter avec Cain
 # =========================================================
 
@@ -11,13 +12,14 @@ LLAMA_TAG   := v0.9.0
 LLAMA_BUILD := $(LLAMA_DIR)/build
 LLAMA_LIB   := $(LLAMA_BUILD)/bin/libllama.so
 
-MODELE_7B := https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-Q4_K_M.gguf
-MODELE_3B := https://huggingface.co/bartowski/Qwen2.5-3B-Instruct-GGUF/resolve/main/Qwen2.5-3B-Instruct-Q4_K_M.gguf
+MODELE_9B := https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/resolve/main/Qwen3.5-9B-Q4_K_M.gguf
+MODELE_4B := https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/main/Qwen3.5-4B-Q4_K_M.gguf
+MODELE_ANCIEN := https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-Q4_K_M.gguf
 
 CC     ?= gcc
 CFLAGS := -std=c11 -D_DEFAULT_SOURCE -O2 -Wall -Wextra
 
-.PHONY: all modele modele-leger ocr ocr-estimer anciens nettoyer
+.PHONY: all modele modele-leger modele-ancien ocr ocr-estimer anciens nettoyer
 
 all: cain
 
@@ -31,18 +33,23 @@ $(LLAMA_LIB): $(LLAMA_DIR)/include/llama.h
 		-DLLAMA_BUILD_TOOLS=OFF -DLLAMA_BUILD_SERVER=OFF -DLLAMA_BUILD_APP=OFF
 	cmake --build $(LLAMA_BUILD) --config Release -j $$(nproc) --target llama
 
-cain: cain.c bibliotheque.c bibliotheque.h $(LLAMA_LIB)
-	$(CC) $(CFLAGS) -o $@ cain.c bibliotheque.c -lm \
+cain: cain.c bibliotheque.c bibliotheque.h web.c web.h $(LLAMA_LIB)
+	$(CC) $(CFLAGS) -o $@ cain.c bibliotheque.c web.c -lm \
 		-I$(LLAMA_DIR)/include -I$(LLAMA_DIR)/ggml/include \
 		-L$(LLAMA_BUILD)/bin -lllama -Wl,-rpath,'$$ORIGIN/$(LLAMA_BUILD)/bin'
 
+# (chaque modèle a son propre fichier : -C - reprend un téléchargement coupé)
 modele:
 	mkdir -p modeles
-	curl -L --fail -C - -o modeles/cain.gguf $(MODELE_7B)
+	curl -L --fail -C - -o modeles/qwen3.5-9b.gguf $(MODELE_9B)
 
 modele-leger:
 	mkdir -p modeles
-	curl -L --fail -C - -o modeles/cain-leger.gguf $(MODELE_3B)
+	curl -L --fail -C - -o modeles/qwen3.5-4b.gguf $(MODELE_4B)
+
+modele-ancien:
+	mkdir -p modeles
+	curl -L --fail -C - -o modeles/cain.gguf $(MODELE_ANCIEN)
 
 # Rend lisibles les PDF scannés de livres/ (voir ocr_livres.sh)
 ocr:

@@ -15,6 +15,7 @@
 
 #include "llama.h"
 #include "bibliotheque.h"
+#include "web.h"
 
 #include <locale.h>
 #include <signal.h>
@@ -24,7 +25,14 @@
 #include <termios.h>
 #include <unistd.h>
 
-#define MODELE_PAR_DEFAUT  "modeles/cain.gguf"
+// Modèles cherchés par défaut, du meilleur au plus léger (voir le Makefile)
+static const char *MODELES_PAR_DEFAUT[] = {
+    "modeles/qwen3.5-9b.gguf",    // make modele
+    "modeles/cain.gguf",          // ancien modèle (Qwen 2.5 7B)
+    "modeles/qwen3.5-4b.gguf",    // make modele-leger
+    "modeles/cain-leger.gguf",
+    NULL
+};
 #define FICHIER_MEMOIRE    "memoire.txt"
 #define DOSSIER_LIVRES     "livres"
 #define NB_EXTRAITS        3     // passages de livres lus avant chaque réponse
@@ -60,7 +68,8 @@ static const char *PERSONNALITE =
     "Quand ils concernent la question, appuie-toi d'abord sur eux, cite le titre du "
     "livre, et dis clairement si la réponse ne s'y trouve pas. Ne recopie pas de "
     "longs passages : explique avec tes propres mots. S'ils ne concernent pas la "
-    "question, ignore-les.";
+    "question, ignore-les. Quand les extraits viennent de Wikipédia, donne "
+    "l'adresse de l'article comme source.";
 
 // ---------------------------------------------------------
 // Petites fonctions utilitaires
@@ -239,7 +248,125 @@ typedef struct {
     int                        taille_formate;
     int                        long_precedente; // partie déjà "lue" par le modèle
     char                      *deja_lu;        // copie de cette partie, pour vérifier
+    bool                       modele_pensant; // modèle capable de réfléchir avant de répondre (Qwen 3/3.5)
+    bool                       reflexion;      // mode réflexion activé (/reflexion)
+    float                      temperature;    // choisie avec --temp
 } Cerveau;
+
+// Comment Cain choisit le mot suivant. Réglages recommandés par Qwen pour ses
+// modèles 3.x (avec ou sans réflexion), réglages classiques sinon.
+static struct llama_sampler *creer_echantillonneur(const Cerveau *c) {
+    struct llama_sampler *e = llama_sampler_chain_init(llama_sampler_chain_default_params());
+    int n_vocab = llama_vocab_n_tokens(c->vocab);
+    if (c->modele_pensant) {
+        llama_sampler_chain_add(e, llama_sampler_init_penalties(n_vocab, 256, 1.0f, 0.0f, 1.5f));
+        llama_sampler_chain_add(e, llama_sampler_init_top_k(20));
+        llama_sampler_chain_add(e, llama_sampler_init_top_p(c->reflexion ? 0.95f : 0.8f, 1));
+        llama_sampler_chain_add(e, llama_sampler_init_temp(c->reflexion ? 1.0f : c->temperature));
+    } else {
+        llama_sampler_chain_add(e, llama_sampler_init_penalties(n_vocab, 64, 1.1f, 0.0f, 0.0f));
+        llama_sampler_chain_add(e, llama_sampler_init_top_k(40));
+        llama_sampler_chain_add(e, llama_sampler_init_top_p(0.9f, 1));
+        llama_sampler_chain_add(e, llama_sampler_init_min_p(0.05f, 1));
+        llama_sampler_chain_add(e, llama_sampler_init_temp(c->temperature));
+    }
+    llama_sampler_chain_add(e, llama_sampler_init_dist(LLAMA_DEFAULT_SEED));
+    return e;
+}
+
+// Début imposé de la réponse : pour les modèles Qwen 3.x, "<think>" ouvre la
+// réflexion ; une réflexion vide "<think></think>" la désactive (réponse directe).
+static const char *amorce_reponse(const Cerveau *c) {
+    if (!c->modele_pensant) return "";
+    return c->reflexion ? "<think>\n" : "<think>\n\n</think>\n\n";
+}
+
+// Ajoute l'amorce à la fin de la conversation mise en forme
+static int ajouter_amorce(Cerveau *c, int n, const char *amorce) {
+    int l = (int)strlen(amorce);
+    if (l == 0) return n;
+    if (n + l + 1 > c->taille_formate) {
+        c->taille_formate = (n + l + 1) * 2;
+        c->formate = verifier_alloc(realloc(c->formate, c->taille_formate));
+    }
+    memcpy(c->formate + n, amorce, l + 1);
+    return n + l;
+}
+
+// ---------------------------------------------------------
+// Affichage de la réponse : ce qui est entre <think> et </think> est la
+// réflexion du modèle, affichée en gris ; le reste est la réponse.
+// ---------------------------------------------------------
+typedef struct {
+    bool  dans_reflexion;
+    bool  etiquette;       // afficher "(réflexion)" avant le prochain texte gris
+    bool  gris_affiche;    // du texte de réflexion a été affiché
+    bool  premier;         // rien n'a encore été affiché
+    bool  sauter_blancs;   // sauts de ligne juste après la réflexion : ignorés
+    Texte attente;         // texte pas encore affiché (une balise peut arriver en morceaux)
+} Affichage;
+
+static void affichage_debut(Affichage *a) {
+    if (a->premier) {
+        printf("\r\033[K" JAUNE "Cain : " NORMAL);   // efface "réfléchit..."
+        a->premier = false;
+    }
+}
+
+static void affichage_texte(Affichage *a, const char *s, size_t n) {
+    if (n == 0) return;
+    if (a->dans_reflexion) {
+        if (a->etiquette) {   // une réflexion vide ou faite d'espaces n'est pas affichée
+            while (n > 0 && (*s == '\n' || *s == ' ' || *s == '\r')) { s++; n--; }
+            if (n == 0) return;
+        }
+        affichage_debut(a);
+        a->gris_affiche = true;
+        if (a->etiquette) {
+            printf(GRIS "(réflexion) " NORMAL);
+            a->etiquette = false;
+        }
+        printf(GRIS);
+        fwrite(s, 1, n, stdout);
+        printf(NORMAL);
+    } else {
+        if (a->sauter_blancs) {
+            while (n > 0 && (*s == '\n' || *s == ' ' || *s == '\r')) { s++; n--; }
+            if (n == 0) return;
+            a->sauter_blancs = false;
+        }
+        affichage_debut(a);
+        fwrite(s, 1, n, stdout);
+    }
+    fflush(stdout);
+}
+
+static void affichage_ajouter(Affichage *a, const char *s, size_t n, bool fin) {
+    texte_ajouter(&a->attente, s, n);
+    while (1) {
+        const char *balise = a->dans_reflexion ? "</think>" : "<think>";
+        size_t lb = strlen(balise);
+        char *trouve = strstr(a->attente.txt, balise);
+        size_t pret;
+        if (trouve != NULL) pret = (size_t)(trouve - a->attente.txt);
+        else if (fin) pret = a->attente.len;
+        else pret = a->attente.len > lb - 1 ? a->attente.len - (lb - 1) : 0;   // la fin peut être un début de balise
+        affichage_texte(a, a->attente.txt, pret);
+        size_t retire = pret + (trouve ? lb : 0);
+        memmove(a->attente.txt, a->attente.txt + retire, a->attente.len - retire + 1);
+        a->attente.len -= retire;
+        if (trouve == NULL) break;
+        if (a->dans_reflexion) {
+            a->dans_reflexion = false;
+            a->sauter_blancs = true;
+            if (a->gris_affiche) printf("\n\n");
+            a->gris_affiche = false;
+        } else {
+            a->dans_reflexion = true;
+            a->etiquette = true;
+        }
+    }
+}
 
 static int tokens_utilises(Cerveau *c) {
     return llama_memory_seq_pos_max(llama_get_memory(c->ctx), 0) + 1;
@@ -336,6 +463,7 @@ static void repondre(Cerveau *c, Conversation *conv, const char *message) {
     //    longue pour sa mémoire de travail, on oublie les plus vieux échanges.
     llama_token *jetons = NULL;
     int n_jetons = 0;
+    const char *amorce = amorce_reponse(c);
     int long_invite = 0;   // longueur du texte mis en forme, jusqu'au tour de Cain
     bool coupe = false;    // a-t-on déjà dû oublier des vieux échanges ?
     while (1) {
@@ -345,6 +473,7 @@ static void repondre(Cerveau *c, Conversation *conv, const char *message) {
             conv_retirer(conv, conv->nb - 1);
             return;
         }
+        n = ajouter_amorce(c, n, amorce);
         // Le début de la conversation doit être exactement ce que le modèle
         // a déjà lu ; sinon, il relit tout depuis le début.
         if (c->long_precedente > 0 &&
@@ -402,9 +531,12 @@ static void repondre(Cerveau *c, Conversation *conv, const char *message) {
 
     // 3. Cain génère sa réponse, un jeton à la fois
     Texte reponse = {0};
-    texte_ajouter(&reponse, "", 0);
+    texte_ajouter(&reponse, amorce, strlen(amorce));   // l'historique garde l'amorce
     bool fin_normale = false;
-    bool premier_mot = true;
+    Affichage aff = {0};
+    aff.premier = true;
+    aff.dans_reflexion = (strstr(amorce, "<think>") != NULL && strstr(amorce, "</think>") == NULL);
+    aff.etiquette = aff.dans_reflexion;
     while (!interrompu) {
         if (tokens_utilises(c) + 1 > n_ctx) break;   // mémoire de travail pleine
 
@@ -415,23 +547,20 @@ static void repondre(Cerveau *c, Conversation *conv, const char *message) {
         }
 
         char morceau[256];
-        int n = llama_token_to_piece(c->vocab, jeton, morceau, sizeof(morceau), 0, false);
+        // (special = true : on voit les balises <think> pour séparer la réflexion)
+        int n = llama_token_to_piece(c->vocab, jeton, morceau, sizeof(morceau), 0, true);
         if (n > 0) {
-            if (premier_mot) {
-                // on efface "réfléchit..." dès que la réponse commence
-                printf("\r\033[K" JAUNE "Cain : " NORMAL);
-                premier_mot = false;
-            }
-            fwrite(morceau, 1, n, stdout);
-            fflush(stdout);
+            affichage_ajouter(&aff, morceau, n, false);
             texte_ajouter(&reponse, morceau, n);
         }
 
         if (lire_jetons(c, &jeton, 1) != 0) break;
     }
     en_train_de_parler = 0;
+    affichage_ajouter(&aff, "", 0, true);
+    free(aff.attente.txt);
     clavier_reprise();
-    if (premier_mot) printf("\r\033[K" JAUNE "Cain : " NORMAL);
+    if (aff.premier) printf("\r\033[K" JAUNE "Cain : " NORMAL);
     if (interrompu) printf(GRIS " [interrompu]" NORMAL);
     printf("\n\n");
 
@@ -457,49 +586,62 @@ static void repondre(Cerveau *c, Conversation *conv, const char *message) {
 // ---------------------------------------------------------
 // Les livres : on joint au message les passages pertinents
 // ---------------------------------------------------------
-static int derniers_extraits[NB_EXTRAITS];
-static int nb_derniers_extraits = 0;
+static Texte derniers_extraits = {0};   // pour /extraits
 
 // Renvoie le message à donner au modèle (à libérer), avec les extraits trouvés
-static char *avec_extraits(const Bibliotheque *b, const char *message, const char *precedent) {
-    nb_derniers_extraits = 0;
-    if (biblio_nb_passages(b) == 0 || biblio_mots_utiles(message) == 0) return dupliquer(message);
+// dans `b`. `source` : "ma bibliothèque", "Wikipédia"... Si `forcer`, et que rien
+// n'est assez pertinent, on prend quand même le début du premier texte.
+static char *avec_extraits(const Bibliotheque *b, const char *message, const char *precedent,
+                           const char *source, bool forcer) {
+    derniers_extraits.len = 0;
+    if (derniers_extraits.txt) derniers_extraits.txt[0] = '\0';
+    if (biblio_nb_passages(b) == 0) return dupliquer(message);
 
-    int n = biblio_chercher(b, message, NB_EXTRAITS, derniers_extraits);
-    if (n == 0 && precedent != NULL) {
-        // question de suite ("et lui, il devient quoi ?") : on s'aide du message d'avant
-        Texte combine = {0};
-        texte_ajouter(&combine, precedent, strlen(precedent));
-        texte_ajouter(&combine, " ", 1);
-        texte_ajouter(&combine, message, strlen(message));
-        n = biblio_chercher(b, combine.txt, NB_EXTRAITS, derniers_extraits);
-        free(combine.txt);
+    int trouves[NB_EXTRAITS];
+    int n = 0;
+    if (biblio_mots_utiles(message) > 0) {
+        n = biblio_chercher(b, message, NB_EXTRAITS, trouves);
+        if (n == 0 && precedent != NULL) {
+            // question de suite ("et lui, il devient quoi ?") : on s'aide du message d'avant
+            Texte combine = {0};
+            texte_ajouter(&combine, precedent, strlen(precedent));
+            texte_ajouter(&combine, " ", 1);
+            texte_ajouter(&combine, message, strlen(message));
+            n = biblio_chercher(b, combine.txt, NB_EXTRAITS, trouves);
+            free(combine.txt);
+        }
     }
-    nb_derniers_extraits = n;
+    if (n == 0 && forcer) {
+        for (int i = 0; i < biblio_nb_passages(b) && i < NB_EXTRAITS; i++) trouves[n++] = i;
+    }
     if (n == 0) return dupliquer(message);
 
     Texte t = {0};
-    const char *entete = "[Extraits de ma bibliothèque, trouvés automatiquement]\n\n";
+    char entete[256];
+    snprintf(entete, sizeof(entete), "[Extraits de %s, trouvés automatiquement]\n\n", source);
     texte_ajouter(&t, entete, strlen(entete));
     for (int i = 0; i < n; i++) {
-        const char *titre = biblio_titre(b, biblio_livre_du_passage(b, derniers_extraits[i]));
-        const char *passage = biblio_passage(b, derniers_extraits[i]);
-        texte_ajouter(&t, "« ", strlen("« "));
-        texte_ajouter(&t, titre, strlen(titre));
-        texte_ajouter(&t, " » :\n", strlen(" » :\n"));
-        texte_ajouter(&t, passage, strlen(passage));
-        texte_ajouter(&t, "\n\n", 2);
+        const char *titre = biblio_titre(b, biblio_livre_du_passage(b, trouves[i]));
+        const char *passage = biblio_passage(b, trouves[i]);
+        Texte *cibles[2] = {&t, &derniers_extraits};
+        for (int k = 0; k < 2; k++) {
+            texte_ajouter(cibles[k], "« ", strlen("« "));
+            texte_ajouter(cibles[k], titre, strlen(titre));
+            texte_ajouter(cibles[k], " » :\n", strlen(" » :\n"));
+            texte_ajouter(cibles[k], passage, strlen(passage));
+            texte_ajouter(cibles[k], "\n\n", 2);
+        }
     }
     const char *pied = "[Fin des extraits]\n\n";
     texte_ajouter(&t, pied, strlen(pied));
     texte_ajouter(&t, message, strlen(message));
 
-    // on montre quels livres ont été consultés
+    // on montre quels textes ont été consultés
     printf(GRIS "(consulté :");
     for (int i = 0; i < n; i++) {
-        int livre = biblio_livre_du_passage(b, derniers_extraits[i]);
+        int livre = biblio_livre_du_passage(b, trouves[i]);
         int deja = 0;
-        for (int j = 0; j < i; j++) if (biblio_livre_du_passage(b, derniers_extraits[j]) == livre) deja = 1;
+        for (int j = 0; j < i; j++) if (biblio_livre_du_passage(b, trouves[j]) == livre) deja = 1;
         if (!deja) printf(" « %s »", biblio_titre(b, livre));
     }
     printf(" — /extraits pour voir les passages)\n" NORMAL);
@@ -518,6 +660,8 @@ static void afficher_aide(void) {
            "    /nouveau          commence une nouvelle conversation\n"
            "    /livres           liste les livres que Cain a lus (dossier livres/)\n"
            "    /extraits         montre les passages lus pour la dernière réponse\n"
+           "    /web <question>   cherche la réponse sur Wikipédia (internet)\n"
+           "    /reflexion        Cain réfléchit avant de répondre (plus lent, plus juste)\n"
            "    /aide             affiche cette aide\n"
            "    /quitter          au revoir\n"
            "  Ctrl+C pendant que Cain parle : l'interrompt.\n"
@@ -526,7 +670,9 @@ static void afficher_aide(void) {
 
 static void usage(const char *prog) {
     printf("Utilisation : %s [-m modele.gguf] [-l dossier_livres] [-c taille_contexte] [-t threads] [--temp T]\n", prog);
-    printf("  -m     fichier du modèle (défaut : %s)\n", MODELE_PAR_DEFAUT);
+    printf("  -m     fichier du modèle (défaut : le premier trouvé parmi");
+    for (int i = 0; MODELES_PAR_DEFAUT[i]; i++) printf(" %s", MODELES_PAR_DEFAUT[i]);
+    printf(")\n");
     printf("  -l     dossier des livres : txt, md, pdf, epub (défaut : %s)\n", DOSSIER_LIVRES);
     printf("  -c     mémoire de travail en jetons (défaut : 8192)\n");
     printf("  -t     nombre de threads CPU (défaut : tous les cœurs)\n");
@@ -545,7 +691,7 @@ static void journal(enum ggml_log_level niveau, const char *texte, void *donnees
 int main(int argc, char **argv) {
     setlocale(LC_NUMERIC, "C");
 
-    const char *chemin_modele = MODELE_PAR_DEFAUT;
+    const char *chemin_modele = NULL;
     const char *dossier_livres = DOSSIER_LIVRES;
     int   n_ctx = 8192;
     int   n_threads = (int)sysconf(_SC_NPROCESSORS_ONLN);
@@ -570,6 +716,10 @@ int main(int argc, char **argv) {
     if (n_ctx < 1024) n_ctx = 1024;
     if (n_threads < 1) n_threads = 4;
 
+    for (int i = 0; chemin_modele == NULL && MODELES_PAR_DEFAUT[i]; i++) {
+        if (access(MODELES_PAR_DEFAUT[i], R_OK) == 0) chemin_modele = MODELES_PAR_DEFAUT[i];
+    }
+    if (chemin_modele == NULL) chemin_modele = MODELES_PAR_DEFAUT[0];
     if (access(chemin_modele, R_OK) != 0) {
         fprintf(stderr, "Cain : Je ne trouve pas mon cerveau (%s).\n", chemin_modele);
         fprintf(stderr, "       Téléchargez-le avec :  make modele\n");
@@ -596,6 +746,11 @@ int main(int argc, char **argv) {
     cerveau.vocab = llama_model_get_vocab(cerveau.modele);
     cerveau.modele_chat = llama_model_chat_template(cerveau.modele, NULL);
     if (cerveau.modele_chat == NULL) cerveau.modele_chat = "chatml";
+    char architecture[64] = "";
+    llama_model_meta_val_str(cerveau.modele, "general.architecture", architecture, sizeof(architecture));
+    cerveau.modele_pensant = strcmp(architecture, "qwen35") == 0 || strcmp(architecture, "qwen35moe") == 0 ||
+                             strcmp(architecture, "qwen3") == 0 || strcmp(architecture, "qwen3moe") == 0;
+    cerveau.temperature = temperature;
 
     // --- Le contexte (la mémoire de travail) ---
     struct llama_context_params params_ctx = llama_context_default_params();
@@ -612,14 +767,7 @@ int main(int argc, char **argv) {
     cerveau.lot = llama_batch_ext_init(cerveau.ctx);
 
     // --- L'échantillonneur : comment Cain choisit le mot suivant ---
-    cerveau.echantillonneur = llama_sampler_chain_init(llama_sampler_chain_default_params());
-    llama_sampler_chain_add(cerveau.echantillonneur,
-                            llama_sampler_init_penalties(llama_vocab_n_tokens(cerveau.vocab), 64, 1.1f, 0.0f, 0.0f));
-    llama_sampler_chain_add(cerveau.echantillonneur, llama_sampler_init_top_k(40));
-    llama_sampler_chain_add(cerveau.echantillonneur, llama_sampler_init_top_p(0.9f, 1));
-    llama_sampler_chain_add(cerveau.echantillonneur, llama_sampler_init_min_p(0.05f, 1));
-    llama_sampler_chain_add(cerveau.echantillonneur, llama_sampler_init_temp(temperature));
-    llama_sampler_chain_add(cerveau.echantillonneur, llama_sampler_init_dist(LLAMA_DEFAULT_SEED));
+    cerveau.echantillonneur = creer_echantillonneur(&cerveau);
 
     // --- La mémoire à long terme et la conversation ---
     Memoire memoire = {0};
@@ -686,18 +834,42 @@ int main(int argc, char **argv) {
             }
             printf("\n");
         } else if (strcmp(ligne, "/extraits") == 0) {
-            if (nb_derniers_extraits == 0) printf(GRIS "(Aucun extrait lu pour la dernière réponse.)\n" NORMAL);
-            for (int i = 0; i < nb_derniers_extraits; i++) {
-                int p = derniers_extraits[i];
-                printf(GRIS "« %s » :\n%s\n\n" NORMAL,
-                       biblio_titre(bibliotheque, biblio_livre_du_passage(bibliotheque, p)),
-                       biblio_passage(bibliotheque, p));
+            if (derniers_extraits.len == 0) printf(GRIS "(Aucun extrait lu pour la dernière réponse.)\n" NORMAL);
+            else printf(GRIS "%s" NORMAL, derniers_extraits.txt);
+        } else if (strcmp(ligne, "/reflexion") == 0) {
+            if (!cerveau.modele_pensant) {
+                printf(GRIS "(Ce modèle n'a pas de mode réflexion : il faut Qwen 3 ou 3.5, voir make modele.)\n\n" NORMAL);
+            } else {
+                cerveau.reflexion = !cerveau.reflexion;
+                llama_sampler_free(cerveau.echantillonneur);
+                cerveau.echantillonneur = creer_echantillonneur(&cerveau);
+                printf(GRIS "%s\n\n" NORMAL, cerveau.reflexion
+                       ? "(Mode réflexion activé : je réfléchis avant de répondre. Plus lent, mais plus juste.)"
+                       : "(Mode réflexion désactivé : réponses directes.)");
             }
+        } else if (strncmp(ligne, "/web ", 5) == 0 && ligne[5] != '\0') {
+            const char *question = ligne + 5;
+            printf(GRIS "(recherche sur Wikipédia...)\n" NORMAL);
+            fflush(stdout);
+            Bibliotheque *web = biblio_creer();
+            int n = web_wikipedia(question, web);
+            if (n < 0) {
+                printf(GRIS "(Internet injoignable : vérifie ta connexion.)\n\n" NORMAL);
+            } else if (n == 0) {
+                printf(GRIS "(Rien trouvé sur Wikipédia. Essaie avec d'autres mots-clés.)\n\n" NORMAL);
+            } else {
+                char *contenu = avec_extraits(web, question, NULL, "Wikipédia", true);
+                repondre(&cerveau, &conv, contenu);
+                free(contenu);
+                free(message_precedent);
+                message_precedent = dupliquer(question);
+            }
+            biblio_liberer(web);
         } else if (ligne[0] == '/') {
             printf(GRIS "(Commande inconnue.)\n" NORMAL);
             afficher_aide();
         } else {
-            char *contenu = avec_extraits(bibliotheque, ligne, message_precedent);
+            char *contenu = avec_extraits(bibliotheque, ligne, message_precedent, "ma bibliothèque", false);
             repondre(&cerveau, &conv, contenu);
             free(contenu);
             free(message_precedent);
@@ -715,6 +887,7 @@ int main(int argc, char **argv) {
     free(cerveau.formate);
     free(cerveau.deja_lu);
     free(message_precedent);
+    free(derniers_extraits.txt);
     biblio_liberer(bibliotheque);
     llama_batch_ext_free(cerveau.lot);
     llama_sampler_free(cerveau.echantillonneur);
