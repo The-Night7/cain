@@ -39,10 +39,9 @@ Cain : ...
 | `/oublie`           | efface la mémoire à long terme                     |
 | `/nouveau`          | nouvelle conversation                              |
 | `/quitter`          | au revoir                                          |
-| `Ctrl+C`            | interrompt Cain pendant qu'il parle                |
-
 | `/livres`           | liste les livres que Cain a lus                    |
 | `/extraits`         | montre les passages lus pour la dernière réponse   |
+| `Ctrl+C`            | interrompt Cain pendant qu'il parle                |
 
 Options : `./cain -m fichier.gguf -l dossier_livres -c 8192 -t 8 --temp 0.7`
 
