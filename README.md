@@ -48,9 +48,9 @@ Options : `./cain -m fichier.gguf -l dossier_livres -c 8192 -t 8 --temp 0.7`
 
 ### Lui faire lire tes livres
 
-Mets tes livres dans le dossier `livres/` (formats `.txt`, `.md`, `.pdf`,
+Mets tes livres dans le dossier `livres/`, rangés en sous-dossiers si tu veux (formats `.txt`, `.md`, `.pdf`,
 `.epub`) et relance `./cain`. Le nom du fichier sert de titre :
-`Le_Voleur_de_foudre.epub` devient « Le Voleur de foudre ».
+`Percy_Jackson/Le_Voleur_de_foudre.epub` devient « Percy Jackson / Le Voleur de foudre ».
 
 Cain ne « réapprend » pas le livre (ce serait des jours de calcul) : il le
 découpe en passages, et à chaque question il retrouve les plus pertinents

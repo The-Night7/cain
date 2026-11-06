@@ -314,7 +314,15 @@ static char *convertir(const char *dossier, const char *nom, const char *chemin,
     char cache[4096];
     snprintf(cache, sizeof(cache), "%s/.texte", dossier);
     mkdir(cache, 0755);
-    snprintf(cache, sizeof(cache), "%s/.texte/%s.txt", dossier, nom);
+    // "Série/Tome 1.epub" -> ".texte/Série__Tome 1.epub.txt"
+    char nom_cache[2048];
+    size_t k = 0;
+    for (const char *c = nom; *c && k + 3 < sizeof(nom_cache); c++) {
+        if (*c == '/') { nom_cache[k++] = '_'; nom_cache[k++] = '_'; }
+        else nom_cache[k++] = *c;
+    }
+    nom_cache[k] = '\0';
+    snprintf(cache, sizeof(cache), "%s/.texte/%s.txt", dossier, nom_cache);
 
     if (!plus_recent(chemin, cache)) {
         char *texte = lire_fichier(cache, NULL);
@@ -470,31 +478,47 @@ static int comparer_noms(const void *a, const void *b) {
     return strcmp(*(char *const *)a, *(char *const *)b);
 }
 
+// Liste les fichiers du dossier et de ses sous-dossiers (chemins relatifs)
+static void lister(const char *racine, const char *relatif, char ***noms, int *nb, int profondeur) {
+    char dossier[4096];
+    if (relatif[0]) snprintf(dossier, sizeof(dossier), "%s/%s", racine, relatif);
+    else snprintf(dossier, sizeof(dossier), "%s", racine);
+    DIR *d = opendir(dossier);
+    if (d == NULL) return;
+    struct dirent *e;
+    while ((e = readdir(d)) != NULL) {
+        if (e->d_name[0] == '.') continue;   // fichiers cachés, et le cache .texte
+        char rel[4096], complet[8192];
+        if (relatif[0]) snprintf(rel, sizeof(rel), "%s/%s", relatif, e->d_name);
+        else snprintf(rel, sizeof(rel), "%s", e->d_name);
+        snprintf(complet, sizeof(complet), "%s/%s", racine, rel);
+        struct stat st;
+        if (lstat(complet, &st) != 0) continue;
+        if (S_ISDIR(st.st_mode)) {
+            if (profondeur < 8) lister(racine, rel, noms, nb, profondeur + 1);
+        } else if (S_ISREG(st.st_mode) || (S_ISLNK(st.st_mode) && stat(complet, &st) == 0 && S_ISREG(st.st_mode))) {
+            *noms = alloc_ok(realloc(*noms, (*nb + 1) * sizeof(char *)));
+            (*noms)[(*nb)++] = alloc_ok(strdup(rel));
+        }
+    }
+    closedir(d);
+}
+
 Bibliotheque *biblio_charger(const char *dossier) {
     Bibliotheque *b = alloc_ok(calloc(1, sizeof(Bibliotheque)));
-    DIR *d = opendir(dossier);
-    if (d == NULL) return b;
 
     // liste triée des fichiers, pour un ordre stable
     char **noms = NULL;
     int nb_noms = 0;
-    struct dirent *e;
-    while ((e = readdir(d)) != NULL) {
-        if (e->d_name[0] == '.') continue;
-        noms = alloc_ok(realloc(noms, (nb_noms + 1) * sizeof(char *)));
-        noms[nb_noms++] = alloc_ok(strdup(e->d_name));
-    }
-    closedir(d);
+    lister(dossier, "", &noms, &nb_noms, 0);
+    if (nb_noms == 0) return b;
     qsort(noms, nb_noms, sizeof(char *), comparer_noms);
 
     for (int i = 0; i < nb_noms; i++) {
         char chemin[4096];
         snprintf(chemin, sizeof(chemin), "%s/%s", dossier, noms[i]);
-        struct stat st;
-        if (stat(chemin, &st) != 0 || !S_ISREG(st.st_mode)) continue;
-
         const char *ext = strrchr(noms[i], '.');
-        if (ext == NULL) continue;
+        if (ext == NULL || strchr(ext, '/') != NULL) continue;
         char *texte = NULL;
         if (strcasecmp(ext, ".txt") == 0 || strcasecmp(ext, ".md") == 0) {
             texte = lire_fichier(chemin, NULL);
@@ -507,9 +531,16 @@ Bibliotheque *biblio_charger(const char *dossier) {
         }
         if (texte == NULL) continue;
 
-        // titre = nom du fichier sans extension, "_" -> espace
-        char *titre = alloc_ok(strndup(noms[i], ext - noms[i]));
-        for (char *t = titre; *t; t++) if (*t == '_') *t = ' ';
+        // titre = chemin sans extension : "_" -> espace, "/" -> " / "
+        size_t long_nom = ext - noms[i];
+        char *titre = alloc_ok(malloc(long_nom * 3 + 1));
+        size_t t = 0;
+        for (size_t j = 0; j < long_nom; j++) {
+            char ch = noms[i][j];
+            if (ch == '/') { titre[t++] = ' '; titre[t++] = '/'; titre[t++] = ' '; }
+            else titre[t++] = (ch == '_') ? ' ' : ch;
+        }
+        titre[t] = '\0';
         int livre = b->nb_livres++;
         b->titres = alloc_ok(realloc(b->titres, b->nb_livres * sizeof(char *)));
         b->passages_par_livre = alloc_ok(realloc(b->passages_par_livre, b->nb_livres * sizeof(int)));
