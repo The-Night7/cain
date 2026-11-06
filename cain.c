@@ -20,6 +20,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <termios.h>
 #include <unistd.h>
 
 #define MODELE_PAR_DEFAUT  "modeles/cain.gguf"
@@ -99,6 +100,27 @@ static void gestion_ctrl_c(int sig) {
         _exit(0);
     }
     interrompu = 1;
+}
+
+// ---------------------------------------------------------
+// Clavier : pendant que Cain parle, ce que vous tapez n'est ni
+// affiché ni envoyé (sinon ça deviendrait le message suivant)
+// ---------------------------------------------------------
+static struct termios terminal_normal;
+static bool terminal_modifie = false;
+
+static void clavier_en_pause(void) {
+    if (!isatty(STDIN_FILENO) || tcgetattr(STDIN_FILENO, &terminal_normal) != 0) return;
+    struct termios muet = terminal_normal;
+    muet.c_lflag &= ~(ECHO);
+    if (tcsetattr(STDIN_FILENO, TCSANOW, &muet) == 0) terminal_modifie = true;
+}
+
+static void clavier_reprise(void) {
+    if (!terminal_modifie) return;
+    tcflush(STDIN_FILENO, TCIFLUSH);   // on jette ce qui a été tapé entre-temps
+    tcsetattr(STDIN_FILENO, TCSANOW, &terminal_normal);
+    terminal_modifie = false;
 }
 
 // ---------------------------------------------------------
@@ -202,6 +224,7 @@ typedef struct {
     char                      *formate;        // conversation mise en forme
     int                        taille_formate;
     int                        long_precedente; // partie déjà "lue" par le modèle
+    char                      *deja_lu;        // copie de cette partie, pour vérifier
 } Cerveau;
 
 static int tokens_utilises(Cerveau *c) {
@@ -212,6 +235,17 @@ static int tokens_utilises(Cerveau *c) {
 static void cerveau_reinitialiser(Cerveau *c) {
     llama_memory_clear(llama_get_memory(c->ctx), true);
     c->long_precedente = 0;
+    free(c->deja_lu);
+    c->deja_lu = NULL;
+}
+
+// Retient quelle partie de la conversation le modèle a déjà lue
+static void memoriser_deja_lu(Cerveau *c, int longueur) {
+    free(c->deja_lu);
+    c->deja_lu = verifier_alloc(malloc(longueur + 1));
+    memcpy(c->deja_lu, c->formate, longueur);
+    c->deja_lu[longueur] = '\0';
+    c->long_precedente = longueur;
 }
 
 // Met la conversation au format attendu par le modèle
@@ -259,6 +293,24 @@ static llama_token *tokeniser(Cerveau *c, const char *texte, int longueur, int *
     return jetons;
 }
 
+// Fait lire la personnalité (le prompt système) au modèle à l'avance,
+// pour que la première réponse arrive plus vite
+static void prechauffer(Cerveau *c, const Conversation *conv) {
+    cerveau_reinitialiser(c);
+    Conversation systeme_seul = { conv->msg, 1 };
+    int n = formater(c, &systeme_seul, false);
+    if (n <= 0) return;
+    int n_jetons = 0;
+    llama_token *jetons = tokeniser(c, c->formate, n, &n_jetons);
+    if (jetons == NULL) return;
+    if (n_jetons > 0 && n_jetons < (int)llama_n_ctx(c->ctx) / 2 && lire_jetons(c, jetons, n_jetons) == 0) {
+        memoriser_deja_lu(c, n);
+    } else {
+        cerveau_reinitialiser(c);
+    }
+    free(jetons);
+}
+
 // ---------------------------------------------------------
 // Un tour de parole : l'utilisateur parle, Cain répond
 // ---------------------------------------------------------
@@ -270,6 +322,7 @@ static void repondre(Cerveau *c, Conversation *conv, const char *message) {
     //    longue pour sa mémoire de travail, on oublie les plus vieux échanges.
     llama_token *jetons = NULL;
     int n_jetons = 0;
+    int long_invite = 0;   // longueur du texte mis en forme, jusqu'au tour de Cain
     while (1) {
         int n = formater(c, conv, true);
         if (n < 0) {
@@ -277,13 +330,22 @@ static void repondre(Cerveau *c, Conversation *conv, const char *message) {
             conv_retirer(conv, conv->nb - 1);
             return;
         }
+        // Le début de la conversation doit être exactement ce que le modèle
+        // a déjà lu ; sinon, il relit tout depuis le début.
+        if (c->long_precedente > 0 &&
+            (n < c->long_precedente || memcmp(c->formate, c->deja_lu, c->long_precedente) != 0)) {
+            cerveau_reinitialiser(c);
+        }
         jetons = tokeniser(c, c->formate + c->long_precedente, n - c->long_precedente, &n_jetons);
         if (jetons == NULL) {
             fprintf(stderr, "Cain : (erreur) impossible de découper le texte en jetons.\n");
             conv_retirer(conv, conv->nb - 1);
             return;
         }
-        if (tokens_utilises(c) + n_jetons + MARGE_REPONSE <= n_ctx) break;
+        if (tokens_utilises(c) + n_jetons + MARGE_REPONSE <= n_ctx) {
+            long_invite = n;
+            break;
+        }
 
         free(jetons);
         jetons = NULL;
@@ -303,13 +365,15 @@ static void repondre(Cerveau *c, Conversation *conv, const char *message) {
     }
 
     // 2. Le modèle lit la nouvelle partie de la conversation
-    printf(JAUNE "Cain : " NORMAL);
+    printf(JAUNE "Cain : " NORMAL GRIS "réfléchit..." NORMAL);
     fflush(stdout);
     interrompu = 0;
     en_train_de_parler = 1;
+    clavier_en_pause();
     if (lire_jetons(c, jetons, n_jetons) != 0) {
         free(jetons);
         en_train_de_parler = 0;
+        clavier_reprise();
         fprintf(stderr, "\nCain : (erreur) le modèle n'a pas réussi à lire le message.\n");
         conv_retirer(conv, conv->nb - 1);
         cerveau_reinitialiser(c);
@@ -321,6 +385,7 @@ static void repondre(Cerveau *c, Conversation *conv, const char *message) {
     Texte reponse = {0};
     texte_ajouter(&reponse, "", 0);
     bool fin_normale = false;
+    bool premier_mot = true;
     while (!interrompu) {
         if (tokens_utilises(c) + 1 > n_ctx) break;   // mémoire de travail pleine
 
@@ -333,6 +398,11 @@ static void repondre(Cerveau *c, Conversation *conv, const char *message) {
         char morceau[256];
         int n = llama_token_to_piece(c->vocab, jeton, morceau, sizeof(morceau), 0, false);
         if (n > 0) {
+            if (premier_mot) {
+                // on efface "réfléchit..." dès que la réponse commence
+                printf("\r\033[K" JAUNE "Cain : " NORMAL);
+                premier_mot = false;
+            }
             fwrite(morceau, 1, n, stdout);
             fflush(stdout);
             texte_ajouter(&reponse, morceau, n);
@@ -341,6 +411,8 @@ static void repondre(Cerveau *c, Conversation *conv, const char *message) {
         if (lire_jetons(c, &jeton, 1) != 0) break;
     }
     en_train_de_parler = 0;
+    clavier_reprise();
+    if (premier_mot) printf("\r\033[K" JAUNE "Cain : " NORMAL);
     if (interrompu) printf(GRIS " [interrompu]" NORMAL);
     printf("\n\n");
 
@@ -349,8 +421,14 @@ static void repondre(Cerveau *c, Conversation *conv, const char *message) {
     free(reponse.txt);
 
     if (fin_normale) {
-        c->long_precedente = formater(c, conv, false);
-        if (c->long_precedente < 0) cerveau_reinitialiser(c);
+        // Le modèle a lu : tout jusqu'au début de son tour, puis sa propre réponse.
+        // (La fin de son tour sera lue avec le prochain message.)
+        const char *dit = conv->msg[conv->nb - 1].content;
+        size_t long_dit = strlen(dit);
+        memoriser_deja_lu(c, long_invite);
+        c->deja_lu = verifier_alloc(realloc(c->deja_lu, long_invite + long_dit + 1));
+        memcpy(c->deja_lu + long_invite, dit, long_dit + 1);
+        c->long_precedente = long_invite + (int)long_dit;
     } else {
         // Réponse coupée : au prochain tour, le modèle relit tout proprement
         cerveau_reinitialiser(c);
@@ -472,6 +550,7 @@ int main(int argc, char **argv) {
     Conversation conv = {0};
     conv_ajouter(&conv, "system", "");
     conv_changer_systeme(&conv, construire_systeme(&memoire));
+    prechauffer(&cerveau, &conv);
 
     signal(SIGINT, gestion_ctrl_c);
 
@@ -493,7 +572,7 @@ int main(int argc, char **argv) {
             afficher_aide();
         } else if (strcmp(ligne, "/nouveau") == 0) {
             conv_vider(&conv);
-            cerveau_reinitialiser(&cerveau);
+            prechauffer(&cerveau, &conv);
             printf(GRIS "(Nouvelle conversation. Ma mémoire à long terme est conservée.)\n\n" NORMAL);
         } else if (strcmp(ligne, "/souvenirs") == 0) {
             if (memoire.nb == 0) printf(GRIS "(Aucun souvenir pour l'instant.)\n" NORMAL);
@@ -502,12 +581,12 @@ int main(int argc, char **argv) {
         } else if (strcmp(ligne, "/oublie") == 0) {
             memoire_effacer(&memoire);
             conv_changer_systeme(&conv, construire_systeme(&memoire));
-            cerveau_reinitialiser(&cerveau);
+            prechauffer(&cerveau, &conv);
             printf(GRIS "(Mémoire à long terme effacée.)\n\n" NORMAL);
         } else if (strncmp(ligne, "/retiens ", 9) == 0 && ligne[9] != '\0') {
             memoire_ajouter(&memoire, ligne + 9);
             conv_changer_systeme(&conv, construire_systeme(&memoire));
-            cerveau_reinitialiser(&cerveau);   // la personnalité a changé : il relira tout
+            prechauffer(&cerveau, &conv);   // la personnalité a changé : il relit tout
             printf(GRIS "(C'est noté pour toujours : « %s »)\n\n" NORMAL, ligne + 9);
         } else if (ligne[0] == '/') {
             printf(GRIS "(Commande inconnue.)\n" NORMAL);
@@ -525,6 +604,7 @@ int main(int argc, char **argv) {
     for (int i = 0; i < memoire.nb; i++) free(memoire.lignes[i]);
     free(memoire.lignes);
     free(cerveau.formate);
+    free(cerveau.deja_lu);
     llama_batch_ext_free(cerveau.lot);
     llama_sampler_free(cerveau.echantillonneur);
     llama_free(cerveau.ctx);
