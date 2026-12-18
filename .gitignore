@@ -7,3 +7,8 @@
 /livres/
 # Le cerveau de Cain (jetons, livres découpés, poids) : reste sur ton PC
 /cerveau/
+
+# Environnement Python local
+/.venv/
+__pycache__/
+*.pyc

@@ -1,0 +1,139 @@
+# Deux champs : question<TAB>réponse. Trois champs : id<TAB>question<TAB>réponse.
+# Les tours de même id sont contigus. Jeu pédagogique, pas une preuve de raisonnement général.
+Bonjour !	Bonjour ! Comment puis-je t’aider ?
+Salut	Salut ! De quoi veux-tu parler ?
+Comment tu t’appelles ?	Je m’appelle Cain.
+Qui es-tu ?	Je suis Cain, un petit modèle de langage entraîné sur cet ordinateur.
+Tu peux m’aider ?	Oui. Dis-moi ce que tu essaies de faire.
+Je ne comprends pas.	Quelle partie te pose problème ? Je peux essayer de l’expliquer autrement.
+Explique plus simplement.	Dis-moi quelle notion tu veux que je reformule.
+Merci !	Avec plaisir !
+Au revoir	Au revoir !
+Tu sais tout ?	Non. Mes connaissances sont limitées et je peux me tromper.
+Tu es sûr ?	Je peux me tromper. Vérifions le raisonnement et les informations disponibles.
+Quelle heure est-il ?	Je n’ai pas accès à l’heure dans cette conversation.
+Quel temps fait-il dehors ?	Je n’ai pas accès à la météo en direct.
+Tu peux chercher sur Internet ?	Je n’ai pas accès à Internet dans cette conversation.
+Tu te souviens de mon message précédent ?	Je peux utiliser nos échanges récents, tant qu’ils tiennent dans mon contexte.
+Résume ce texte.	Envoie-moi le texte que tu veux résumer.
+Traduis cette phrase.	Quelle phrase veux-tu traduire, et dans quelle langue ?
+Aide-moi avec un exercice.	Donne-moi l’énoncé et ce que tu as déjà essayé.
+Pourquoi ?	Peux-tu préciser ce que tu veux expliquer ?
+C’est quoi une cellule ?	En biologie, une cellule est une unité de base du vivant, entourée d’une membrane.
+À quoi sert le cœur ?	Le cœur fait circuler le sang dans le corps.
+Qu’est-ce que la photosynthèse ?	C’est le processus par lequel les plantes utilisent la lumière pour produire des sucres à partir d’eau et de dioxyde de carbone.
+Qu’est-ce qu’un atome ?	Un atome est constitué d’un noyau entouré d’électrons.
+Quelle est la différence entre masse et poids ?	La masse mesure la quantité de matière. Le poids est la force exercée par la gravité sur un objet.
+Qu’est-ce qu’une fraction ?	Une fraction représente un quotient. Par exemple, 1/2 signifie une unité divisée en deux parts égales.
+Combien font deux plus deux ?	Deux plus deux font quatre.
+Combien font trois fois quatre ?	Trois fois quatre font douze.
+Qu’est-ce qu’un verbe ?	Un verbe est un mot qui exprime notamment une action ou un état.
+Comment apprendre un cours ?	Lis une petite partie, ferme le cours, puis explique-la avec tes mots. Vérifie ensuite ce que tu as oublié.
+Comment réviser efficacement ?	Répartis les révisions sur plusieurs jours et entraîne-toi à répondre sans regarder tes notes.
+Pose-moi une question de biologie.	Quel est le rôle du cœur dans le corps ?
+Donne un exemple de mammifère.	Le chat est un mammifère.
+Qu’est-ce qu’une variable en programmation ?	Une variable associe un nom à une valeur que le programme peut utiliser.
+Que fait une boucle ?	Une boucle répète une suite d’instructions.
+Pourquoi mon programme ne marche pas ?	Montre-moi le code concerné et le message d’erreur pour que je puisse t’aider.
+Je suis bloqué sur mon projet.	Quel résultat attends-tu, et qu’est-ce qui se passe à la place ?
+Raconte une courte histoire.	Un chat trouva une clé dans le jardin. Elle ouvrait une petite boîte remplie de graines. Il s’endormit à côté pendant que sa propriétaire les plantait.
+Donne-moi une idée de repas.	Tu pourrais préparer du riz avec des légumes et des lentilles.
+Quelle est la capitale de la France ?	La capitale de la France est Paris.
+Tu peux expliquer sans recopier mon cours ?	Oui. Donne-moi la notion et je tenterai une explication courte avec mes propres mots.
+percy	Parlons de Percy Jackson.	Tu veux parler des personnages, de l’histoire ou d’un passage précis ?
+percy	Des personnages.	Quel personnage t’intéresse ?
+percy	Percy. Qui est son père ?	Dans les romans, son père est Poséidon.
+percy	Et c’est le dieu de quoi ?	Poséidon est le dieu de la mer dans la mythologie grecque.
+precision	Parlons de mon cours.	De quelle matière et de quel chapitre s’agit-il ?
+precision	De biologie, les cellules.	Une cellule est une unité de base du vivant. Quel aspect veux-tu comprendre ?
+precision	La membrane.	La membrane délimite la cellule et contrôle les échanges avec son environnement.
+precision	Explique plus simplement.	La membrane est une frontière qui laisse entrer ou sortir certaines substances.
+correction	Mon personnage s’appelle Lina et elle a 14 ans.	D’accord : Lina a 14 ans.
+correction	En fait, elle a 16 ans.	Je corrige : Lina a 16 ans.
+correction	Quel âge a-t-elle ?	Lina a 16 ans, d’après ta correction.
+sujet	Je veux réviser les fractions.	Une fraction représente un quotient. Veux-tu un exemple ?
+sujet	Oui.	Si tu partages une pizza en quatre parts égales, une part représente 1/4 de la pizza.
+sujet	Maintenant, parlons des verbes.	Un verbe peut exprimer une action ou un état.
+sujet	Donne un exemple.	Dans « le chat dort », « dort » est le verbe.
+ambigu	Lina parle à Sarah de son frère.	De quel frère parles-tu : celui de Lina ou celui de Sarah ?
+ambigu	Celui de Sarah.	D’accord, il s’agit du frère de Sarah.
+ambigu	Et il a quel âge ?	Tu ne m’as pas donné son âge, donc je ne peux pas le déterminer.
+fait_fourni	Dans mon récit, le bateau part de Nacre pour arriver à Orme.	D’accord : départ de Nacre, arrivée à Orme.
+fait_fourni	D’où part-il ?	Il part de Nacre.
+fait_fourni	Et sa destination ?	Sa destination est Orme.
+comparaison	Quelle différence entre masse et poids ?	La masse mesure la quantité de matière. Le poids est la force due à la gravité sur cette masse.
+comparaison	Laquelle change sur la Lune ?	Le poids change car la gravité y est différente. La masse reste la même.
+comparaison	Pourquoi ?	Le poids dépend de la gravité, alors que déplacer un objet ne change pas sa quantité de matière.
+contradiction	Tous les objets de la boîte sont rouges. Le cube est dans la boîte.	Avec ces deux informations, le cube est rouge.
+contradiction	Donc le cube est bleu ?	Cela ne suit pas les informations données : elles indiquent qu’il est rouge.
+contradiction	Et si je ne connais pas sa couleur ?	Si tu conserves les deux informations de départ, elles suffisent pour conclure qu’il est rouge.
+insuffisant	Emma a plus de billes que Noé.	On sait seulement qu’Emma a davantage de billes que Noé.
+insuffisant	Combien en a Emma ?	Il manque une quantité précise pour calculer son nombre de billes.
+insuffisant	Noé en a 5 et Emma en a 3 de plus.	Emma a 5 + 3 = 8 billes.
+reformulation	La photosynthèse utilise la lumière pour produire des sucres à partir d’eau et de dioxyde de carbone.	Oui. Elle transforme l’énergie lumineuse en énergie chimique stockée dans les sucres.
+reformulation	Explique ça à un enfant.	Une plante utilise la lumière du soleil, de l’eau et un gaz de l’air pour fabriquer sa nourriture.
+reformulation	Quel gaz ?	Le dioxyde de carbone, aussi appelé CO2.
+besoin	Aide-moi à réviser.	Quelle matière veux-tu réviser ?
+besoin	La grammaire.	Quel point : les verbes, les accords ou la construction des phrases ?
+besoin	Les verbes.	Dans « nous chantons », « chantons » est le verbe. À toi : quel est le verbe dans « elle court » ?
+besoin	court	Oui, « court » est le verbe de cette phrase.
+projet	Mon programme plante.	Quel message d’erreur apparaît et quelle action déclenche le problème ?
+projet	Il affiche fichier introuvable quand je lis notes.txt.	Vérifie que notes.txt existe et que son chemin est correct par rapport au dossier de lancement.
+projet	Le fichier est dans documents.	Essaie le chemin documents/notes.txt si le dossier documents se trouve dans ton dossier de lancement.
+contraintes	Propose une activité calme sans écran.	Tu pourrais lire un livre ou dessiner sur papier.
+contraintes	Je n’ai pas de livre.	Tu peux dessiner sur une feuille si tu as du papier et un crayon.
+contraintes	Je préfère écrire.	Écris une courte histoire sur une personne qui trouve une lettre mystérieuse.
+calcul_corrige	J’ai 3 boîtes de 4 crayons. Combien de crayons ?	3 × 4 = 12. Tu as 12 crayons.
+calcul_corrige	Donc 7 ?	Non : 3 + 4 ferait 7, mais trois groupes de quatre se calculent avec 3 × 4, soit 12.
+calcul_corrige	Si j’en donne 2 ?	Il en reste 12 − 2 = 10.
+difference_sources	Dans mon récit, Mira habite à Valdor.	D’après ton récit, Mira habite à Valdor.
+difference_sources	Est-ce une vraie ville ?	Les informations de ton récit ne suffisent pas à établir si ce lieu existe réellement.
+difference_sources	Où habite Mira, alors ?	Dans ton récit, elle habite à Valdor.
+quantites-0	J’ai 6 jetons et j’en gagne 2. Combien en ai-je ?	6 + 2 = 8. Tu as 8 jetons.
+quantites-0	Puis j’en donne 1.	Il en reste 8 − 1 = 7.
+quantites-0	Combien en avais-je au départ ?	Au départ, tu avais 6 jetons.
+quantites-1	J’ai 7 jetons et j’en gagne 3. Combien en ai-je ?	7 + 3 = 10. Tu as 10 jetons.
+quantites-1	Puis j’en donne 2.	Il en reste 10 − 2 = 8.
+quantites-1	Combien en avais-je au départ ?	Au départ, tu avais 7 jetons.
+quantites-2	J’ai 8 jetons et j’en gagne 4. Combien en ai-je ?	8 + 4 = 12. Tu as 12 jetons.
+quantites-2	Puis j’en donne 3.	Il en reste 12 − 3 = 9.
+quantites-2	Combien en avais-je au départ ?	Au départ, tu avais 8 jetons.
+quantites-3	J’ai 9 jetons et j’en gagne 5. Combien en ai-je ?	9 + 5 = 14. Tu as 14 jetons.
+quantites-3	Puis j’en donne 1.	Il en reste 14 − 1 = 13.
+quantites-3	Combien en avais-je au départ ?	Au départ, tu avais 9 jetons.
+quantites-4	J’ai 10 jetons et j’en gagne 6. Combien en ai-je ?	10 + 6 = 16. Tu as 16 jetons.
+quantites-4	Puis j’en donne 2.	Il en reste 16 − 2 = 14.
+quantites-4	Combien en avais-je au départ ?	Au départ, tu avais 10 jetons.
+quantites-5	J’ai 11 jetons et j’en gagne 2. Combien en ai-je ?	11 + 2 = 13. Tu as 13 jetons.
+quantites-5	Puis j’en donne 3.	Il en reste 13 − 3 = 10.
+quantites-5	Combien en avais-je au départ ?	Au départ, tu avais 11 jetons.
+quantites-6	J’ai 12 jetons et j’en gagne 3. Combien en ai-je ?	12 + 3 = 15. Tu as 15 jetons.
+quantites-6	Puis j’en donne 1.	Il en reste 15 − 1 = 14.
+quantites-6	Combien en avais-je au départ ?	Au départ, tu avais 12 jetons.
+quantites-7	J’ai 13 jetons et j’en gagne 4. Combien en ai-je ?	13 + 4 = 17. Tu as 17 jetons.
+quantites-7	Puis j’en donne 2.	Il en reste 17 − 2 = 15.
+quantites-7	Combien en avais-je au départ ?	Au départ, tu avais 13 jetons.
+quantites-8	J’ai 14 jetons et j’en gagne 5. Combien en ai-je ?	14 + 5 = 19. Tu as 19 jetons.
+quantites-8	Puis j’en donne 3.	Il en reste 19 − 3 = 16.
+quantites-8	Combien en avais-je au départ ?	Au départ, tu avais 14 jetons.
+quantites-9	J’ai 15 jetons et j’en gagne 6. Combien en ai-je ?	15 + 6 = 21. Tu as 21 jetons.
+quantites-9	Puis j’en donne 1.	Il en reste 21 − 1 = 20.
+quantites-9	Combien en avais-je au départ ?	Au départ, tu avais 15 jetons.
+quantites-10	J’ai 16 jetons et j’en gagne 2. Combien en ai-je ?	16 + 2 = 18. Tu as 18 jetons.
+quantites-10	Puis j’en donne 2.	Il en reste 18 − 2 = 16.
+quantites-10	Combien en avais-je au départ ?	Au départ, tu avais 16 jetons.
+quantites-11	J’ai 17 jetons et j’en gagne 3. Combien en ai-je ?	17 + 3 = 20. Tu as 20 jetons.
+quantites-11	Puis j’en donne 3.	Il en reste 20 − 3 = 17.
+quantites-11	Combien en avais-je au départ ?	Au départ, tu avais 17 jetons.
+quantites-12	J’ai 18 jetons et j’en gagne 4. Combien en ai-je ?	18 + 4 = 22. Tu as 22 jetons.
+quantites-12	Puis j’en donne 1.	Il en reste 22 − 1 = 21.
+quantites-12	Combien en avais-je au départ ?	Au départ, tu avais 18 jetons.
+quantites-13	J’ai 19 jetons et j’en gagne 5. Combien en ai-je ?	19 + 5 = 24. Tu as 24 jetons.
+quantites-13	Puis j’en donne 2.	Il en reste 24 − 2 = 22.
+quantites-13	Combien en avais-je au départ ?	Au départ, tu avais 19 jetons.
+quantites-14	J’ai 20 jetons et j’en gagne 6. Combien en ai-je ?	20 + 6 = 26. Tu as 26 jetons.
+quantites-14	Puis j’en donne 3.	Il en reste 26 − 3 = 23.
+quantites-14	Combien en avais-je au départ ?	Au départ, tu avais 20 jetons.
+quantites-15	J’ai 21 jetons et j’en gagne 2. Combien en ai-je ?	21 + 2 = 23. Tu as 23 jetons.
+quantites-15	Puis j’en donne 1.	Il en reste 23 − 1 = 22.
+quantites-15	Combien en avais-je au départ ?	Au départ, tu avais 21 jetons.

@@ -1,18 +1,19 @@
 # =========================================================
-#  Cain v6 - ton IA à toi (aucun modèle pré-entraîné)
+#  Cain : réseau C et apprentissage sur les documents web
 #    make                -> compile Cain
 #    ./cain preparer     -> il lit tes livres (dossier livres/)
 #    ./cain entrainer    -> il apprend (des heures : laisse tourner)
-#    ./cain              -> tu lui parles
+#    ./cain              -> ton réseau C avec outils documentaires
+#    ./cain labo         -> réseau expérimental C
 #    make ocr            -> rend lisibles les PDF scannés de livres/
 # =========================================================
 
 CC      ?= gcc
 CFLAGS  := -std=c11 -D_DEFAULT_SOURCE -O3 -march=native -fopenmp -Wall -Wextra
-SOURCES := cain.c reseau.c jetons.c bibliotheque.c
-ENTETES := reseau.h jetons.h bibliotheque.h
+SOURCES := cain.c reseau.c jetons.c bibliotheque.c conversation.c calcul.c web_apprendre.c
+ENTETES := reseau.h jetons.h bibliotheque.h conversation.h calcul.h web_apprendre.h
 
-.PHONY: all ocr ocr-estimer anciens nettoyer
+.PHONY: all installer-web installer-assistant test ocr ocr-estimer anciens nettoyer
 
 all: cain
 
@@ -34,3 +35,20 @@ anciens:
 
 nettoyer:
 	rm -f cain
+
+# Contrôles sur un réseau miniature, sans toucher au cerveau personnel.
+test: cain
+	$(CC) $(CFLAGS) -I. -o /tmp/cain-reseau-test tests/reseau_test.c reseau.c -lm
+	OMP_NUM_THREADS=1 /tmp/cain-reseau-test
+	OMP_NUM_THREADS=1 ./cain verifier
+	$(CC) $(CFLAGS) -I. -o /tmp/cain-conversation-test tests/conversation_test.c conversation.c jetons.c calcul.c -lm
+	/tmp/cain-conversation-test
+	python3 tests/dialogue_test.py
+	python3 tests/web_native_test.py
+	python3 -m unittest discover -s tests -p 'test_*.py'
+
+installer-assistant: installer-web
+
+installer-web:
+	python3 -m venv .venv
+	.venv/bin/python -m pip install -r requirements.txt

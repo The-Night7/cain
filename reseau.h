@@ -41,7 +41,8 @@ size_t  reseau_nb_parametres(const Reseau *r);
 long    reseau_etape(const Reseau *r);                   // nombre d'étapes d'apprentissage déjà faites
 
 // Une étape d'apprentissage sur un lot de B séquences de T jetons.
-// entrees[B*T], cibles[B*T] (= les jetons suivants). Renvoie la perte moyenne.
+// entrees[B*T], cibles[B*T] (= les jetons suivants). UINT16_MAX masque une cible.
+// Renvoie la perte moyenne sur les cibles non masquées (vocab < 65536).
 float   reseau_apprendre(Reseau *r, const uint16_t *entrees, const uint16_t *cibles, int B, int T,
                          float taux, float decroissance);
 

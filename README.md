@@ -1,83 +1,163 @@
-# cain
-une intelligenge artificielle hopefully
+# Cain — ton réseau, avec accès Internet
 
-## Cain v6 : ton IA à toi
+`./cain` utilise **le réseau écrit en C dans ce projet**, entraîné de zéro.
+Il n'appelle ni Ollama, ni Qwen, ni une API d'intelligence artificielle.
+Python sert à rechercher et extraire des documents publics ; les mises à
+jour des poids sont calculées dans `reseau.c`.
 
-Aucun modèle pré-entraîné, aucune bibliothèque d'IA, aucune API : le cerveau
-de Cain est un réseau de neurones de type **GPT** (un « transformer », la même
-famille que les grands modèles de langage) écrit entièrement en C, qui
-apprend **tout seul, sur ton PC, en lisant tes livres**.
-
-| Fichier          | Rôle                                                              |
-|------------------|-------------------------------------------------------------------|
-| `jetons.c`       | Cain apprend son propre vocabulaire de jetons (algorithme BPE)    |
-| `reseau.c`       | le réseau GPT : attention, perceptrons, rétropropagation, AdamW   |
-| `bibliotheque.c` | lit tes livres (txt, md, pdf, epub, sous-dossiers)                |
-| `cain.c`         | le programme : préparer, entraîner, parler                        |
-
-### Installation (Arch Linux)
+## Installation
 
 ```bash
-sudo pacman -S --needed git base-devel poppler unzip
 make
+make installer-web
+./cain
 ```
 
-### Faire naître Cain
+Il faut un compilateur C avec OpenMP et Python 3. La recherche utilise DDGS,
+sans clé API. La lecture PDF utilise `pdftotext` (paquet `poppler`). Les
+cerveaux et les livres existants sont conservés.
 
-1. Mets tes livres dans `livres/` (sous-dossiers acceptés). Pour les PDF
-   scannés : `make ocr` (voir plus bas).
-2. Il lit tes livres et apprend son vocabulaire :
-   ```bash
-   ./cain preparer
-   ```
-3. Il apprend. C'est long : laisse tourner (la nuit par exemple). Ctrl+C
-   l'arrête proprement ; relancer la même commande reprend où il en était.
-   ```bash
-   systemd-inhibit --what=sleep:idle ./cain entrainer --heures 8
-   ```
-   Toutes les 15 minutes, il montre ce qu'il sait écrire : du charabia au
-   début, puis des mots, puis des phrases.
-4. Tu lui parles : tu commences une phrase, il la continue.
-   ```bash
-   ./cain
-   ```
+## Lire et apprendre depuis Internet
 
-`./cain verifier` contrôle que la rétropropagation calcule juste (elle compare
-chaque gradient à une mesure directe).
-
-### Tailles de cerveau
-
-`./cain entrainer --taille X` (seulement à la naissance ; pour changer, supprime
-`cerveau/cain.bin`) :
-
-| Taille  | Paramètres | Pour quoi                                      |
-|---------|------------|------------------------------------------------|
-| `mini`  | ~1 M       | tester en quelques minutes                     |
-| `petit` | ~7 M       | défaut : une nuit donne déjà des phrases       |
-| `moyen` | ~17 M      | plusieurs nuits                                |
-| `grand` | ~29 M      | plusieurs jours                                |
-
-### Ce qu'il faut savoir
-
-- Cain apprend uniquement de tes livres : il écrira dans leur style, avec
-  leurs personnages, mais il ne « comprend » pas comme un grand modèle
-  entraîné sur des milliers de GPU. Plus il s'entraîne, mieux il écrit.
-- Tout reste dans `cerveau/` (jetons, livres découpés, cerveau) : ce dossier
-  et `livres/` ne sont jamais envoyés sur GitHub.
-
-### PDF scannés : `make ocr`
-
-`make ocr-estimer` compte les PDF scannés ; `make ocr` les passe à la
-reconnaissance de texte (texte rangé dans `livres/.texte/`, originaux non
-modifiés, reprise possible).
+Pour rechercher un sujet, lire des pages puis entraîner Cain sur les textes :
 
 ```bash
-sudo pacman -S --needed tesseract tesseract-data-fra tesseract-data-eng ghostscript python-pipx
-pipx install ocrmypdf
+./cain apprendre-web "la photosynthèse" --pages 3 --etapes 20
 ```
 
-### Les anciennes versions
+Pour apprendre une page précise :
 
-- `ia_xor.c` : réseau de neurones qui apprend la porte XOR
-- `ia_conv.c` + `cain_train.c` : chatbot à mots-clés (`make anciens`)
-- `ancien/` : la version qui utilisait un modèle pré-entraîné (abandonnée)
+```bash
+./cain apprendre-web https://www.python.org/doc/essays/blurb/ --pages 1 --etapes 20
+```
+
+Pour lire, stocker et explorer sans encore modifier ses poids :
+
+```bash
+./cain web chercher "la photosynthèse" --pages 3
+./cain web lire https://www.python.org/doc/essays/blurb/
+./cain web explorer https://www.python.org/doc/ --pages 5 --profondeur 1
+./cain web sources
+```
+
+Puis entraîner sur les documents déjà enregistrés :
+
+```bash
+./cain entrainer-web --etapes 20
+./cain
+```
+
+Depuis une conversation :
+
+| Commande | Effet |
+|----------|-------|
+| `/web sujet` | Recherche et collecte des pages sur le sujet |
+| `/lire URL` | Lit et stocke un document public |
+| `/explorer URL` | Suit les liens du même site, dans les limites de collecte |
+| `/sources` | Affiche les URL, dates de collecte et empreintes des textes |
+| `/apprendre-web 20` | Entraîne ton réseau, puis charge le cerveau retenu |
+| `/historique` | Affiche l'historique récent de la session |
+| `/nouveau` | Efface cet historique |
+| `/calcul (12 + 3) * 4` | Effectue un calcul numérique vérifiable |
+| `/quitter` | Termine la conversation |
+
+Les extraits affichés par la collecte viennent réellement des documents ;
+ils ne constituent pas une réponse rédigée par le réseau. La recherche ne
+se lance pas toute seule à partir d'une phrase ordinaire : utilise `/web`
+ou les commandes ci-dessus. L'apprentissage modifie les poids ; lire et
+stocker un texte n'est pas à lui seul un apprentissage.
+
+## Ce qui est lu et conservé
+
+Formats : HTML, texte, PDF textuels (100 premières pages au maximum), EPUB,
+DOCX, JSON, XML et flux lisibles. Les PDF scannés nécessitent un OCR. Les
+sites nécessitant JavaScript, un compte, un abonnement ou un CAPTCHA ne
+sont pas toujours lisibles. Cain ne contourne pas ces restrictions.
+
+La collecte respecte `robots.txt`, vérifie les adresses publiques, refuse
+les réseaux locaux et suit les liens du même domaine. Elle est bornée à
+20 documents par commande, une profondeur de 2 et 8 Mo par téléchargement.
+Le texte nettoyé est limité à 180 000 octets par document. Les archives
+EPUB/DOCX sont lues sans extraire de fichiers sur le disque, avec des
+limites sur les tailles décompressées. Les menus sont écartés quand un
+corps éditorial identifiable est disponible.
+
+Le dossier `cerveau/web/` contient :
+
+- `documents/` : les textes nettoyés ; les contenus identiques ne comptent qu'une fois ;
+- `sources.json` : URL, date de collecte, format, empreinte SHA-256 et taille ;
+- `index.txt` : les textes actifs utilisés pour entraîner le réseau.
+
+Le corpus actif est limité à 1000 textes et 20 Mo. Il reste sur ton PC et
+est ignoré par Git. Une page actualisée remplace sa référence dans l'index ;
+les anciens fichiers de texte peuvent rester sur le disque. Les requêtes
+partent vers les moteurs et les sites consultés, pas vers un modèle d'IA.
+
+## Comment il apprend
+
+Le vocabulaire existant est réutilisé : aucun appel à `preparer` n'est
+nécessaire pour les pages web. L'apprentissage part de `cain-web.bin` s'il
+existe, sinon de `dialogue.bin`, sinon de `cain.bin`, tous dans `cerveau/`.
+Il entraîne la prédiction du jeton suivant avec un taux faible, sur les
+textes collectés. Les lots ne traversent pas les frontières de documents.
+
+À partir de trois textes, des documents entiers sont réservés à une mesure
+séparée pour cette exécution. Si le corpus des livres existe, quatre
+extraits servent au rappel : un pas sur quatre les réutilise et leur
+perte est contrôlée avant/après. Une mise à jour est écartée si l'erreur
+sur les textes d'entraînement augmente, si la mesure séparée se dégrade,
+ou si le contrôle des livres se dégrade de plus de 0,05. Ce sont des
+contrôles limités, pas une garantie de conservation de toutes ses capacités.
+
+Les mises à jour retenues sont enregistrées dans `cerveau/cain-web.bin`,
+chargé en priorité par `./cain`. `cain.bin` et `dialogue.bin` restent intacts
+pendant l'apprentissage web. Une erreur ou une mise à jour rejetée laisse
+la sauvegarde précédente intacte. L'entraînement de dialogue ultérieur
+reprend le cerveau web lorsqu'il existe.
+
+**Ce mécanisme ne lui donne pas la compréhension de tout Internet.** Une
+baisse de perte signifie qu'il prédit mieux les textes mesurés ; elle ne
+prouve pas qu'il saura répondre juste à une question nouvelle. Ce réseau
+reste petit, et les pages peuvent contenir des erreurs, du bruit ou des
+contradictions. Quelques étapes web ne suffisent pas à former un assistant
+généraliste ni à garantir la mémorisation d'un fait précis.
+
+## Livres et dialogues
+
+```bash
+./cain preparer
+./cain entrainer --taille petit --heures 8
+./cain entrainer --dialogues conversations.tsv --epoques 5 --heures 1
+./cain continuer
+```
+
+`preparer` reconstruit le vocabulaire depuis `livres/` et archive les
+cerveaux incompatibles, y compris celui du web : ne l'utilise pas pour
+ajouter de simples pages. Les formats locaux txt, md, PDF et EPUB sont
+acceptés. Les tailles disponibles sont `mini`, `petit`, `moyen` et `grand`.
+
+Les fichiers TSV acceptent `question<TAB>réponse`, ou
+`id<TAB>question<TAB>réponse` pour les tours contigus d'une conversation.
+`conversations.tsv` contient 137 tours pédagogiques. L'entraînement de
+dialogue conserve le meilleur état mesuré et limite le surapprentissage ;
+ces exemples restent insuffisants pour un assistant généraliste.
+L'historique du réseau C est limité au contexte et reste en RAM pendant la
+session. `/candidats 1` à `4` règle le nombre de propositions comparées ;
+ce classement ne vérifie pas les faits.
+
+## Vérification
+
+```bash
+make test
+```
+
+Les tests vérifient les gradients, les questions masquées, les échanges
+multiples, les limites de collecte, la déduplication et la provenance,
+ainsi qu'une **vraie modification des poids du réseau C** à partir d'un
+corpus web de test. Ils n'utilisent ni Internet ni modèle externe.
+
+`make ocr-estimer` compte les PDF scannés ; `make ocr` lance l'OCR via
+Tesseract, Ghostscript et OCRmyPDF. Les anciens programmes restent dans
+`ancien/`, `ia_xor.c`, `ia_conv.c`, `cain_train.c` ; `make anciens` les compile.
+Les fichiers de l'ancien assistant Ollama restent archivés dans le dépôt,
+mais `./cain` ne les lance plus.

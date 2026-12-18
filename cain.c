@@ -1,19 +1,23 @@
 // =========================================================
-//  Cain v6 : ton IA à toi
+//  Cain : ton réseau C, avec lecture et apprentissage du web
 // ---------------------------------------------------------
-//  Aucun modèle pré-entraîné, aucune bibliothèque d'IA : le
-//  cerveau de Cain est un réseau GPT écrit en C (reseau.c), qui
-//  apprend tout seul, sur ton PC, en lisant tes livres.
+//  Le réseau reste celui entraîné de zéro dans reseau.c.
+//  Python assure uniquement le transport et l'extraction des
+//  documents publics. Aucun modèle externe n'est appelé.
 //
 //    ./cain preparer    lit tes livres, apprend ses jetons
 //    ./cain entrainer   il apprend (des heures : laisse tourner)
-//    ./cain             tu lui parles
+//    ./cain labo        parler au réseau expérimental
+//    ./cain             ton réseau avec ses commandes web
 //    ./cain verifier    vérifie les calculs du réseau
 // =========================================================
 
 #include "bibliotheque.h"
 #include "jetons.h"
 #include "reseau.h"
+#include "conversation.h"
+#include "calcul.h"
+#include "web_apprendre.h"
 
 #include <math.h>
 #include <signal.h>
@@ -22,6 +26,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
+#include <sys/wait.h>
+#include <errno.h>
 #include <time.h>
 #include <unistd.h>
 
@@ -30,6 +36,8 @@
 #define FICHIER_JETONS   "cerveau/jetons.bin"
 #define FICHIER_CORPUS   "cerveau/corpus.bin"
 #define FICHIER_RESEAU   "cerveau/cain.bin"
+#define FICHIER_DIALOGUE "cerveau/dialogue.bin"
+#define FICHIER_WEB "cerveau/cain-web.bin"
 #define MAGIE_CORPUS     "CAINCOR1"
 #define ECHANTILLON_BPE  (40u << 20)   // les jetons sont appris sur 40 Mo de texte au plus
 
@@ -174,6 +182,15 @@ static int preparer(const char *dossier, int vocab) {
     if (access(FICHIER_RESEAU, F_OK) == 0) {
         rename(FICHIER_RESEAU, DOSSIER_CERVEAU "/cain.ancien.bin");
         printf("   (L'ancien cerveau ne correspond plus à ces jetons : gardé sous cerveau/cain.ancien.bin.)\n");
+    }
+    if (access(FICHIER_DIALOGUE, F_OK) == 0) {
+        if (rename(FICHIER_DIALOGUE, DOSSIER_CERVEAU "/dialogue.ancien.bin")) {
+            perror(FICHIER_DIALOGUE); return 1;
+        }
+        printf("   (Ancien cerveau de dialogue conservé sous dialogue.ancien.bin.)\n");
+    }
+    if (access(FICHIER_WEB, F_OK) == 0 && rename(FICHIER_WEB, DOSSIER_CERVEAU "/cain-web.ancien.bin")) {
+        perror(FICHIER_WEB); return 1;
     }
     free(jetons);
     jetons_liberer(j);
@@ -380,7 +397,7 @@ static int entrainer(double heures, const char *nom_taille) {
         fprintf(stderr, "Impossible d'écrire %s\n", FICHIER_RESEAU);
         return 1;
     }
-    printf("Fait : %ld étapes au total. Relance ./cain entrainer pour continuer, ou ./cain pour lui parler.\n",
+    printf("Fait : %ld étapes au total. Relance ./cain entrainer pour continuer, ou ./cain continuer pour compléter un texte.\n",
            reseau_etape(r));
     free(entrees);
     free(cibles);
@@ -388,6 +405,194 @@ static int entrainer(double heures, const char *nom_taille) {
     reseau_liberer(r);
     jetons_liberer(j);
     return 0;
+}
+
+// Un échange par ligne : question<TAB>réponse. Les livres et les jetons restent intacts.
+typedef struct {
+    uint16_t *entrees, *cibles;
+    int n;
+    size_t groupe;
+} Dialogue;
+
+static void liberer_dialogues(Dialogue *d, size_t n) {
+    for (size_t i = 0; i < n; i++) { free(d[i].entrees); free(d[i].cibles); }
+    free(d);
+}
+
+static int entrainer_dialogue(const char *chemin, double heures, int epoques) {
+    const char *cible = access(FICHIER_WEB, F_OK) == 0 ? FICHIER_WEB : FICHIER_DIALOGUE;
+    Jetons *j = jetons_charger(FICHIER_JETONS);
+    Reseau *r = reseau_charger(cible);
+    if (!r && access(cible, F_OK) == 0) {
+        fprintf(stderr, "Le cerveau de dialogue est illisible.\n");
+        jetons_liberer(j);
+        return 1;
+    }
+    if (!r) r = reseau_charger(FICHIER_RESEAU);
+    if (!j || !r) {
+        fprintf(stderr, "Prépare et entraîne d'abord le cerveau sur tes livres.\n");
+        jetons_liberer(j); reseau_liberer(r); return 1;
+    }
+    Config c = reseau_config(r);
+    if (c.vocab != jetons_taille(j) || c.vocab >= 65536) {
+        fprintf(stderr, "Vocabulaire incompatible avec l'entraînement au dialogue.\n");
+        jetons_liberer(j); reseau_liberer(r); return 1;
+    }
+    FILE *f = fopen(chemin, "r");
+    if (!f) { perror(chemin); jetons_liberer(j); reseau_liberer(r); return 1; }
+    Dialogue *d = NULL;
+    size_t nb = 0, cap = 0, ligne_no = 0;
+    char *ligne = NULL;
+    bool invalide = false;
+    Historique historique = {0};
+    char **groupes = NULL;
+    size_t nb_groupes = 0, groupe = 0;
+    char *dernier_id = NULL;
+    while (getline(&ligne, &cap, f) >= 0) {
+        ligne_no++;
+        ligne[strcspn(ligne, "\r\n")] = 0;
+        if (!ligne[0] || ligne[0] == '#') continue;
+        char *question = ligne, *rep = strchr(ligne, '\t');
+        if (!rep) {
+            fprintf(stderr, "%s:%zu : attendu question<TAB>réponse ou id<TAB>question<TAB>réponse.\n", chemin, ligne_no);
+            invalide = true; break;
+        }
+        *rep++ = 0;
+        char *troisieme = strchr(rep, '\t'), *id = NULL;
+        if (troisieme) {
+            *troisieme++ = 0;
+            id = ligne; question = rep; rep = troisieme;
+        }
+        if (!*question || !*rep || (id && !*id) || strchr(rep, '\t')) {
+            fprintf(stderr, "%s:%zu : champs vides ou tabulation supplémentaire.\n", chemin, ligne_no);
+            invalide = true; break;
+        }
+        if (!id || !dernier_id || strcmp(id, dernier_id)) {
+            // Les conversations restent contiguës et ne traversent jamais la validation.
+            if (id) for (size_t k = 0; k < nb_groupes; k++) {
+                if (groupes[k] && !strcmp(id, groupes[k])) {
+                    fprintf(stderr, "%s:%zu : conversation %s non contiguë.\n", chemin, ligne_no, id);
+                    invalide = true; break;
+                }
+            }
+            if (invalide) break;
+            historique_vider(&historique);
+            groupes = alloc_ok(realloc(groupes, (nb_groupes + 1) * sizeof(*groupes)));
+            groupes[nb_groupes] = id ? alloc_ok(strdup(id)) : NULL;
+            groupe = nb_groupes++;
+            dernier_id = groupes[groupe];
+        }
+        size_t longueur = strlen(rep) + 4;
+        char *texte = alloc_ok(malloc(longueur));
+        snprintf(texte, longueur, " %s\n\n", rep);
+        uint16_t *tokens, *prompt;
+        size_t nr = jetons_encoder(j, texte, strlen(texte), &tokens), np, retires;
+        free(texte);
+        int reserve = conversation_reserve(c.contexte);
+        if (nr > (size_t)reserve) reserve = (int)nr;
+        prompt = conversation_prompt(&historique, j, question, c.contexte, reserve, &np, &retires);
+        if (!prompt) {
+            fprintf(stderr, "%s:%zu : échange trop long pour le contexte (%d jetons).\n", chemin, ligne_no, c.contexte);
+            free(tokens); invalide = true; break;
+        }
+        if (np + nr < 2 || np + nr - 1 > (size_t)c.contexte) {
+            fprintf(stderr, "%s:%zu : échange trop long (%zu jetons, maximum %d).\n",
+                    chemin, ligne_no, np + nr - 1, c.contexte);
+            free(prompt); free(tokens); invalide = true; break;
+        }
+        d = alloc_ok(realloc(d, (nb + 1) * sizeof(*d)));
+        Dialogue *ex = &d[nb++];
+        ex->n = (int)(np + nr - 1);
+        ex->groupe = groupe;
+        uint16_t *tous = alloc_ok(malloc((np + nr) * sizeof(*tous)));
+        memcpy(tous, prompt, np * sizeof(*tous));
+        memcpy(tous + np, tokens, nr * sizeof(*tous));
+        ex->entrees = tous;
+        ex->cibles = alloc_ok(malloc(ex->n * sizeof(uint16_t)));
+        for (int k = 0; k < ex->n; k++)
+            ex->cibles[k] = (size_t)(k + 1) < np ? UINT16_MAX : tous[k + 1];
+        historique_ajouter(&historique, j, question, rep);
+        free(prompt); free(tokens);
+    }
+    historique_vider(&historique);
+    for (size_t k = 0; k < nb_groupes; k++) free(groupes[k]);
+    free(groupes);
+    if (ferror(f)) { perror(chemin); invalide = true; }
+    free(ligne); fclose(f);
+    if (invalide || !nb) {
+        if (!nb) fprintf(stderr, "Aucun dialogue utilisable.\n");
+        liberer_dialogues(d, nb); jetons_liberer(j); reseau_liberer(r); return 1;
+    }
+    printf("%zu échanges. Apprentissage des réponses uniquement ; sauvegarde : %s.\n"
+           "Le cerveau des livres est conservé. Ctrl+C pour sauvegarder et arrêter.\n", nb, cible);
+    size_t *indices = alloc_ok(malloc(nb * sizeof(*indices)));
+    size_t nb_train = 0, nb_val = 0;
+    for (size_t k = 0; k < nb; k++) {
+        if (nb_groupes >= 10 && d[k].groupe % 10 == 9) nb_val++;
+        else indices[nb_train++] = k;
+    }
+    if (nb_val) printf("%zu échanges réservés à la validation, par conversations entières.\n", nb_val);
+    else printf("Pas de validation séparée (moins de 10 conversations).\n");
+    signal(SIGINT, sur_ctrl_c);
+    srand((unsigned)time(NULL));
+    double debut = maintenant(), fin = debut + heures * 3600;
+    long etapes = 0;
+    bool erreur = false;
+    double meilleure = INFINITY;
+    // Le fichier conserve toujours le meilleur état complet (poids ET optimiseur).
+    if (nb_val) {
+        meilleure = 0;
+        for (size_t k = 0; k < nb; k++) if (d[k].groupe % 10 == 9)
+            meilleure += reseau_evaluer(r, d[k].entrees, d[k].cibles, 1, d[k].n) / nb_val;
+        printf("Erreur de validation initiale : %.3f.\n", meilleure);
+    }
+    if (reseau_sauver(r, cible)) { perror(cible); erreur = true; }
+    int sans_progres = 0;
+    for (int ep = 0; ep < epoques && !erreur && !arret && maintenant() < fin; ep++) {
+        for (size_t k = nb_train; k > 1; k--) {
+            size_t a = (size_t)rand() % k, tmp = indices[k - 1];
+            indices[k - 1] = indices[a]; indices[a] = tmp;
+        }
+        double perte_ep = 0;
+        size_t vus = 0;
+        for (size_t k = 0; k < nb_train && !arret && maintenant() < fin; k++) {
+            Dialogue *ex = &d[indices[k]];
+            float taux = 5e-5f * fminf(1.0f, (etapes + 1) / 20.0f);
+            float perte = reseau_apprendre(r, ex->entrees, ex->cibles, 1, ex->n, taux, 0.01f);
+            if (!isfinite(perte)) {
+                fprintf(stderr, "Perte non finie : arrêt, dernière sauvegarde conservée.\n");
+                erreur = true; break;
+            }
+            etapes++; vus++; perte_ep += perte;
+            if (etapes == 1 || etapes % 20 == 0) {
+                printf("\rDialogue : époque %d/%d | étape %ld | erreur %.3f   ", ep + 1, epoques, etapes, perte);
+                fflush(stdout);
+            }
+        }
+        if (erreur || !vus) break;
+        double val = 0;
+        if (nb_val) {
+            for (size_t k = 0; k < nb; k++) if (d[k].groupe % 10 == 9)
+                val += reseau_evaluer(r, d[k].entrees, d[k].cibles, 1, d[k].n) / nb_val;
+        }
+        printf("\nÉpoque %d : erreur apprentissage %.3f", ep + 1, perte_ep / vus);
+        if (nb_val) printf(" | validation %.3f", val);
+        printf("\n");
+        if (!nb_val || val < meilleure - 1e-4) {
+            meilleure = val; sans_progres = 0;
+            if (reseau_sauver(r, cible)) { perror(cible); erreur = true; }
+        } else {
+            sans_progres++;
+            printf("Validation sans progrès : meilleure sauvegarde conservée.\n");
+            if (sans_progres >= 2) { printf("Arrêt anticipé pour limiter le surapprentissage.\n"); break; }
+        }
+    }
+    free(indices);
+    printf("\n%ld étapes effectuées. %s : %s\n", etapes,
+           erreur ? "Arrêt sur erreur" : "Meilleure sauvegarde", cible);
+    arret = 0;
+    liberer_dialogues(d, nb); jetons_liberer(j); reseau_liberer(r);
+    return erreur;
 }
 
 // ---------------------------------------------------------
@@ -411,14 +616,15 @@ static int verifier(void) {
     int testes = 0, mauvais = 0;
     for (size_t i = 0; i < n; i += 3) {
         float s = p[i];
-        double eps = 1e-2;
+        double eps = 1e-3;
         p[i] = s + (float)eps;
         float lp = reseau_evaluer(r, in, cib, 2, 8);
         p[i] = s - (float)eps;
         float lm = reseau_evaluer(r, in, cib, 2, 8);
         p[i] = s;
         double num = (lp - lm) / (2 * eps), a = analytique[i];
-        if (fabs(num - a) / fmax(fabs(num) + fabs(a), 1e-3) > 0.05) mauvais++;
+        // Tolérance absolue pour le bruit float, relative pour les grands gradients.
+        if (fabs(num - a) > 2e-4 + 0.02 * (fabs(num) + fabs(a))) mauvais++;
         testes++;
     }
     printf("%d gradients vérifiés : %s\n", testes, mauvais == 0 ? "tous justes" : "ERREURS !");
@@ -430,14 +636,148 @@ static int verifier(void) {
 // ---------------------------------------------------------
 // ./cain : lui parler
 // ---------------------------------------------------------
-static int parler(void) {
+// La comparaison de plusieurs propositions est une heuristique de pertinence,
+// pas une preuve de raisonnement ni de vérité.
+static float score_reponse(Reseau *r, Jetons *j, const uint16_t *prompt, size_t np, const char *reponse) {
+    Config c = reseau_config(r);
+    size_t cap = strlen(reponse) + 4;
+    char *texte = alloc_ok(malloc(cap));
+    snprintf(texte, cap, " %s\n\n", reponse);
+    uint16_t *rep;
+    size_t nr = jetons_encoder(j, texte, strlen(texte), &rep);
+    free(texte);
+    if (!nr || np + nr - 1 > (size_t)c.contexte) { free(rep); return -INFINITY; }
+    size_t n = np + nr - 1;
+    uint16_t *in = alloc_ok(malloc((n + 1) * sizeof(*in)));
+    uint16_t *cibles = alloc_ok(malloc(n * sizeof(*cibles)));
+    memcpy(in, prompt, np * sizeof(*in)); memcpy(in + np, rep, nr * sizeof(*in));
+    for (size_t k = 0; k < n; k++) cibles[k] = k + 1 < np ? UINT16_MAX : in[k + 1];
+    float conditionnelle = reseau_evaluer(r, in, cibles, 1, (int)n);
+    free(in); free(cibles);
+    uint16_t *neutre;
+    const char *role = "Utilisateur :\nCain :";
+    size_t nn = jetons_encoder(j, role, strlen(role), &neutre);
+    float sans_contexte = conditionnelle;
+    if (nn + nr - 1 <= (size_t)c.contexte) {
+        n = nn + nr - 1;
+        in = alloc_ok(malloc((n + 1) * sizeof(*in)));
+        cibles = alloc_ok(malloc(n * sizeof(*cibles)));
+        memcpy(in, neutre, nn * sizeof(*in)); memcpy(in + nn, rep, nr * sizeof(*in));
+        for (size_t k = 0; k < n; k++) cibles[k] = k + 1 < nn ? UINT16_MAX : in[k + 1];
+        sans_contexte = reseau_evaluer(r, in, cibles, 1, (int)n);
+        free(in); free(cibles);
+    }
+    free(neutre); free(rep);
+    // Favorise une réponse plus probable avec la question qu'en son absence.
+    return sans_contexte - 1.2f * conditionnelle;
+}
+
+static char *generer_reponse(Reseau *r, Jetons *j, const uint16_t *prompt, size_t np,
+                            int reserve, float temperature) {
+    Config c = reseau_config(r);
+    uint16_t *ctx = alloc_ok(malloc((np + reserve) * sizeof(*ctx)));
+    memcpy(ctx, prompt, np * sizeof(*ctx));
+    float *probs = alloc_ok(malloc(c.vocab * sizeof(*probs)));
+    char *sortie = alloc_ok(calloc(1, 1));
+    size_t taille = 0, n = np;
+    for (int i = 0; i < reserve && !arret; i++) {
+        const float *p = reseau_predire(r, ctx, (int)n);
+        memcpy(probs, p, c.vocab * sizeof(*probs));
+        // Décourage les boucles sur les jetons récemment produits.
+        for (size_t k = n > np + 32 ? n - 32 : np; k < n; k++) probs[ctx[k]] *= 0.9f;
+        int token = tirer(probs, c.vocab, temperature, 40);
+        ctx[n++] = (uint16_t)token;
+        int l;
+        const char *texte = jetons_texte(j, token, &l);
+        sortie = alloc_ok(realloc(sortie, taille + l + 1));
+        memcpy(sortie + taille, texte, l); taille += l; sortie[taille] = 0;
+        char *fin = strstr(sortie, "\n\n");
+        const char *roles[] = {"\nUtilisateur :", "\nCain :"};
+        for (size_t k = 0; k < 2; k++) {
+            char *role = strstr(sortie, roles[k]);
+            if (role && (!fin || role < fin)) fin = role;
+        }
+        if (fin) { *fin = 0; break; }
+        if (n >= np + 16 && !memcmp(ctx + n - 8, ctx + n - 16, 8 * sizeof(*ctx))) break;
+    }
+    char *debut = sortie;
+    while (*debut == ' ' || *debut == '\n' || *debut == '\r') debut++;
+    memmove(sortie, debut, strlen(debut) + 1);
+    taille = strlen(sortie);
+    while (taille && (sortie[taille - 1] == ' ' || sortie[taille - 1] == '\n' || sortie[taille - 1] == '\r'))
+        sortie[--taille] = 0;
+    free(probs); free(ctx);
+    return sortie;
+}
+
+static void repondre(Reseau *r, Jetons *j, Historique *h, const char *question,
+                     float temperature, int candidats) {
+    Config c = reseau_config(r);
+    int reserve = conversation_reserve(c.contexte);
+    size_t np, retires;
+    uint16_t *prompt = conversation_prompt(h, j, question, c.contexte, reserve, &np, &retires);
+    if (!prompt) { printf("Ta question dépasse mon contexte disponible. Raccourcis-la."); return; }
+    if (retires) printf(GRIS "(%zu ancien(s) échange(s) retiré(s) du contexte.)\n" NORMAL, retires);
+    char *meilleure = NULL;
+    float meilleur_score = -INFINITY;
+    for (int k = 0; k < candidats && !arret; k++) {
+        char *rep = generer_reponse(r, j, prompt, np, reserve, temperature);
+        if (arret) { free(rep); break; }
+        float score = *rep ? score_reponse(r, j, prompt, np, rep) : -INFINITY;
+        for (size_t t = 0; t < h->n; t++) if (!strcmp(rep, h->tours[t].reponse)) score -= 2;
+        if (isfinite(score) && (!meilleure || score > meilleur_score)) {
+            free(meilleure); meilleure = rep; meilleur_score = score;
+        } else free(rep);
+    }
+    if (arret) printf("(Réponse interrompue ; échange non ajouté.)");
+    else if (meilleure) {
+        printf("%s", meilleure);
+        historique_ajouter(h, j, question, meilleure);
+    } else printf("Je n’ai pas réussi à produire une réponse exploitable. Essaie de reformuler.");
+    free(meilleure); free(prompt);
+}
+
+static int outil_web(int argc, char **argv) {
+    char executable[4096], script[8192], python[8192];
+    ssize_t n = readlink("/proc/self/exe", executable, sizeof(executable) - 1);
+    if (n < 0) return 1;
+    executable[n] = 0;
+    char *slash = strrchr(executable, '/');
+    if (!slash) return 1;
+    *slash = 0;
+    snprintf(script, sizeof(script), "%s/cain_collecte.py", executable);
+    snprintf(python, sizeof(python), "%s/.venv/bin/python", executable);
+    char **args = alloc_ok(calloc((size_t)argc + 3, sizeof(*args)));
+    args[0] = access(python, X_OK) == 0 ? python : "python3";
+    args[1] = script;
+    for (int i = 0; i < argc; i++) args[i + 2] = argv[i];
+    fflush(NULL);
+    pid_t pid = fork();
+    if (pid == 0) { execvp(args[0], args); perror("Outil web"); _exit(1); }
+    free(args);
+    if (pid < 0) { perror("fork"); return 1; }
+    int statut;
+    while (waitpid(pid, &statut, 0) < 0) if (errno != EINTR) return 1;
+    return WIFEXITED(statut) ? WEXITSTATUS(statut) : 1;
+}
+
+static int parler(bool continuation) {
     Jetons *j = jetons_charger(FICHIER_JETONS);
-    Reseau *r = reseau_charger(FICHIER_RESEAU);
+    const char *chemin = continuation ? FICHIER_RESEAU :
+        (access(FICHIER_WEB, F_OK) == 0 ? FICHIER_WEB : FICHIER_DIALOGUE);
+    Reseau *r = reseau_charger(chemin);
+    if (!continuation && !r) {
+        printf("Le dialogue doit encore être entraîné :\n"
+               "  ./cain entrainer --dialogues conversations.tsv --epoques 5 --heures 1\n"
+               "Pour continuer un texte avec le cerveau des livres : ./cain continuer\n");
+        jetons_liberer(j); return 1;
+    }
     if (j == NULL || r == NULL) {
         printf("Cain n'a pas encore de cerveau. Pour le faire naître :\n"
                "  1. ./cain preparer              (il lit tes livres)\n"
                "  2. ./cain entrainer --heures 8  (il apprend ; laisse tourner)\n"
-               "  3. ./cain                       (tu lui parles)\n");
+               "  3. ./cain entrainer --dialogues dialogues.tsv --heures 1\n"
+               "  4. ./cain                       (tu lui parles)\n");
         return 1;
     }
     if (reseau_config(r).vocab != jetons_taille(j)) {
@@ -445,14 +785,20 @@ static int parler(void) {
         return 1;
     }
     srand((unsigned)time(NULL));
-    float temperature = 0.8f;
+    float temperature = continuation ? 0.8f : 0.6f;
+    Historique historique = {0};
+    int candidats = 2;
     printf("====================================================\n");
-    printf(" Cain v6 - ton IA, née sur ton PC\n");
+    printf(" Cain - ton réseau C, avec accès documentaire au web\n");
     printf("====================================================\n");
     printf(GRIS "Cerveau : %.1f millions de paramètres, %ld étapes d'apprentissage.\n"
-                "Commence une phrase, Cain la continue avec ce qu'il a appris de tes livres.\n"
-                "/temp 0.5 (sage) à 1.2 (fou), /quitter. Ctrl+C l'interrompt.\n\n" NORMAL,
-           reseau_nb_parametres(r) / 1e6, reseau_etape(r));
+                "%s\n"
+                "/temp 0.5 à 1.2, /candidats 1 à 4, /historique, /nouveau, /quitter.\n"
+                "Web : /web sujet, /lire URL, /explorer URL, /sources, /apprendre-web [étapes]\n"
+                "Calcul vérifié : /calcul (12 + 3) * 4\n"
+                "Ctrl+C interrompt une réponse.\n\n" NORMAL,
+           reseau_nb_parametres(r) / 1e6, reseau_etape(r),
+           continuation ? "Commence une phrase, Cain la continue." : "Conversation avec historique récent (limité par le contexte du modèle).");
     signal(SIGINT, sur_ctrl_c);
     char ligne[4096];
     while (1) {
@@ -463,16 +809,58 @@ static int parler(void) {
         ligne[strcspn(ligne, "\r\n")] = '\0';
         if (ligne[0] == '\0') continue;
         if (strcmp(ligne, "/quitter") == 0 || strcmp(ligne, "/q") == 0) break;
+        if (!strcmp(ligne, "/sources")) {
+            char *args[] = {"sources"}; outil_web(1, args); continue;
+        }
+        if (!strncmp(ligne, "/web ", 5) || !strncmp(ligne, "/lire ", 6) || !strncmp(ligne, "/explorer ", 10)) {
+            const char *action = !strncmp(ligne, "/web ", 5) ? "chercher" :
+                                 !strncmp(ligne, "/lire ", 6) ? "lire" : "explorer";
+            char *cible = strchr(ligne, ' ') + 1;
+            char *args[] = {(char *)action, cible};
+            outil_web(2, args); continue;
+        }
+        if (!strncmp(ligne, "/apprendre-web", 13) && (!ligne[13] || ligne[13] == ' ')) {
+            int etapes = ligne[13] ? atoi(ligne + 14) : 20;
+            if (!apprendre_web(etapes) && access(FICHIER_WEB, F_OK) == 0) {
+                Reseau *nouveau = reseau_charger(FICHIER_WEB);
+                if (nouveau) { reseau_liberer(r); r = nouveau; historique_vider(&historique);
+                    printf("Cerveau web chargé, nouvelle conversation.\n"); }
+            }
+            continue;
+        }
+        if (!strncmp(ligne, "/calcul ", 8)) {
+            char resultat[3072];
+            bool ok = calculer(ligne + 8, resultat, sizeof(resultat));
+            printf(JAUNE "Cain : " NORMAL "%s\n\n", resultat);
+            if (!continuation && ok) historique_ajouter(&historique, j, ligne, resultat);
+            continue;
+        }
+        if (!strcmp(ligne, "/historique")) {
+            historique_afficher(&historique, stdout); continue;
+        }
+        if (!strcmp(ligne, "/nouveau")) {
+            historique_vider(&historique); printf("Nouvelle conversation.\n"); continue;
+        }
+        if (!strncmp(ligne, "/candidats ", 11)) {
+            int k = atoi(ligne + 11);
+            if (k >= 1 && k <= 4) candidats = k;
+            printf("Propositions comparées : %d.\n", candidats); continue;
+        }
         if (strncmp(ligne, "/temp ", 6) == 0) {
             float t = (float)atof(ligne + 6);
             if (t > 0.05f && t < 3.0f) temperature = t;
             printf(GRIS "(température : %.2f)\n\n" NORMAL, temperature);
             continue;
         }
-        printf(JAUNE "Cain : " NORMAL GRIS "%s" NORMAL, ligne);
-        ecrire(r, j, ligne, 200, temperature, true);
+        printf(JAUNE "Cain : " NORMAL);
+        fflush(stdout);
+        if (continuation) {
+            printf(GRIS "%s" NORMAL, ligne);
+            ecrire(r, j, ligne, 200, temperature, true);
+        } else repondre(r, j, &historique, ligne, temperature, candidats);
         printf("\n\n");
     }
+    historique_vider(&historique);
     printf("Au revoir !\n");
     reseau_liberer(r);
     jetons_liberer(j);
@@ -481,22 +869,48 @@ static int parler(void) {
 
 static void aide(void) {
     printf("Utilisation :\n"
+           "  ./cain                                              ton réseau C et ses outils web\n"
+           "  ./cain web chercher SUJET [--pages 3]                recherche et stocke les pages\n"
+           "  ./cain web lire URL                                  lit et stocke un document\n"
+           "  ./cain web explorer URL [--pages 5]                   suit les liens publics\n"
+           "  ./cain apprendre-web CIBLE [--etapes 20]              collecte puis entraîne ton réseau\n"
+           "  ./cain entrainer-web [--etapes 20]                    apprend les textes déjà collectés\n"
            "  ./cain preparer [--livres dossier] [--vocab 4096]   lit tes livres et apprend ses jetons\n"
            "  ./cain entrainer [--heures 8] [--taille petit]      apprend (mini, petit, moyen, grand)\n"
+           "  ./cain entrainer --dialogues conversations.tsv [--heures 1] [--epoques 5] apprend à répondre\n"
            "  ./cain                                              lui parler\n"
+           "  ./cain continuer                                    compléter un texte\n"
            "  ./cain verifier                                     vérifie les calculs du réseau\n");
 }
 
 int main(int argc, char **argv) {
-    if (argc < 2) return parler();
+    if (argc < 2) return parler(false);
+    if (!strcmp(argv[1], "web")) return outil_web(argc - 2, argv + 2);
+    if (!strcmp(argv[1], "apprendre-web")) {
+        char **args = alloc_ok(calloc((size_t)argc, sizeof(*args)));
+        args[0] = "apprendre";
+        for (int i = 2; i < argc; i++) args[i - 1] = argv[i];
+        int resultat = outil_web(argc - 1, args); free(args); return resultat;
+    }
+    if (!strcmp(argv[1], "entrainer-web")) {
+        int etapes = 20;
+        if (argc == 4 && !strcmp(argv[2], "--etapes")) etapes = atoi(argv[3]);
+        else if (argc != 2) { fprintf(stderr, "./cain entrainer-web [--etapes 20]\n"); return 1; }
+        return apprendre_web(etapes);
+    }
+    if (!strcmp(argv[1], "labo")) return parler(false);
     const char *cmd = argv[1];
-    const char *livres = DOSSIER_LIVRES, *taille = NULL;
+    const char *livres = DOSSIER_LIVRES, *taille = NULL, *dialogues = NULL;
+    int epoques = 5;
     int vocab = 4096;
     double heures = 8;
+    bool duree_donnee = false;
     for (int i = 2; i < argc; i++) {
         if (strcmp(argv[i], "--livres") == 0 && i + 1 < argc) livres = argv[++i];
         else if (strcmp(argv[i], "--vocab") == 0 && i + 1 < argc) vocab = atoi(argv[++i]);
-        else if (strcmp(argv[i], "--heures") == 0 && i + 1 < argc) heures = atof(argv[++i]);
+        else if (strcmp(argv[i], "--heures") == 0 && i + 1 < argc) { heures = atof(argv[++i]); duree_donnee = true; }
+        else if (strcmp(argv[i], "--epoques") == 0 && i + 1 < argc) epoques = atoi(argv[++i]);
+        else if (strcmp(argv[i], "--dialogues") == 0 && i + 1 < argc) dialogues = argv[++i];
         else if (strcmp(argv[i], "--taille") == 0 && i + 1 < argc) taille = argv[++i];
         else {
             aide();
@@ -504,7 +918,13 @@ int main(int argc, char **argv) {
         }
     }
     if (strcmp(cmd, "preparer") == 0) return preparer(livres, vocab);
-    if (strcmp(cmd, "entrainer") == 0) return entrainer(heures > 0 ? heures : 8, taille);
+    if (strcmp(cmd, "entrainer") == 0) {
+        if (dialogues && !duree_donnee) heures = 1;
+        if (!isfinite(heures) || heures <= 0) { fprintf(stderr, "Durée invalide.\n"); return 1; }
+        if (epoques < 1 || epoques > 10000) { fprintf(stderr, "Nombre d’époques invalide.\n"); return 1; }
+        return dialogues ? entrainer_dialogue(dialogues, heures, epoques) : entrainer(heures, taille);
+    }
+    if (strcmp(cmd, "continuer") == 0) return parler(true);
     if (strcmp(cmd, "verifier") == 0) return verifier();
     aide();
     return 1;

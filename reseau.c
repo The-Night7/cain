@@ -515,13 +515,16 @@ static float avant(Reseau *r, Acts *a, const uint16_t *entrees, const uint16_t *
     matmul_avant(a->logits, a->lnf, r->t[WTE], NULL, BT, C, V);
     softmax(a->probs, a->logits, BT, V);
     if (cibles == NULL) return 0.0f;
-    float somme = 0;
+    double somme = 0;
+    int actifs = 0;
     for (int i = 0; i < BT; i++) {
+        if (V < 65536 && cibles[i] == UINT16_MAX) continue;
+        actifs++;
         float p = a->probs[(size_t)i * V + cibles[i]];
         a->pertes[i] = -logf(p > 1e-30f ? p : 1e-30f);
         somme += a->pertes[i];
     }
-    return somme / BT;
+    return actifs ? (float)(somme / actifs) : 0.0f;
 }
 
 static void arriere(Reseau *r, Acts *a, Acts *da, const uint16_t *entrees, const uint16_t *cibles, int B, int T) {
@@ -531,8 +534,11 @@ static void arriere(Reseau *r, Acts *a, Acts *da, const uint16_t *entrees, const
     memset(r->dact, 0, r->taille_act * sizeof(float));
 
     // perte -> scores : (probabilités - 1 sur le bon jeton) / nombre de positions
-    float inv = 1.0f / BT;
+    int actifs = 0;
+    for (int i = 0; i < BT; i++) actifs += V == 65536 || cibles[i] != UINT16_MAX;
+    float inv = actifs ? 1.0f / actifs : 0.0f;
     for (int i = 0; i < BT; i++) {
+        if (V < 65536 && cibles[i] == UINT16_MAX) continue;
         const float *p = a->probs + (size_t)i * V;
         float *dl = da->logits + (size_t)i * V;
         for (int j = 0; j < V; j++) dl[j] = p[j] * inv;
