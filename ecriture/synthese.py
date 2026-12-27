@@ -204,10 +204,38 @@ def phrase(rng):
 CORPUS = None
 
 
+MOTS = None
+
+
+def charabia(rng):
+    """Texte impossible à deviner sans lire l'image : force le réseau à regarder."""
+    global MOTS
+    if MOTS is None:
+        MOTS = sorted({w for l in (CORPUS or []) for w in re.findall(r"[A-Za-zÀ-ÿ']{2,}", re.sub(r"\$[^$]*\$", " ", l))}) or ["Soit"]
+    r = rng.random()
+    if r < 0.4:                                   # mots tirés au hasard, dans le désordre
+        return " ".join(rng.choice(MOTS) for _ in range(rng.randrange(1, 6)))
+    if r < 0.7:                                   # lettres et chiffres au hasard
+        alpha = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789éèàç"
+        return " ".join("".join(rng.choice(alpha) for _ in range(rng.randrange(1, 7))) for _ in range(rng.randrange(1, 5)))
+    # petite formule avec des symboles au hasard
+    sym = ["x", "y", "n", "k", "2", "3", "1", "0", "a", "b", "+", "-", "=", "<", "(", ")", "\\le ", "\\ge ", "\\in ", "\\infty",
+           "\\alpha", "\\lambda", "\\pi", "|", ","]
+    f = "".join(rng.choice(sym) for _ in range(rng.randrange(2, 10)))
+    f = f.replace("||", "|")
+    if rng.random() < 0.3:
+        f = "\\frac{" + f + "}{" + rng.choice(["n", "2", "x+1", "k^2"]) + "}"
+    return "$" + f + "$"
+
+
 def texte_aleatoire(rng):
     global CORPUS
     if CORPUS is None:
         CORPUS = _corpus()
+    if rng.random() < 0.35:
+        t = commun.canonique(charabia(rng))
+        if 2 <= len(t.replace("$", "").strip()) and len(commun.encoder(t)) < commun.MAX_TEXTE:
+            return t
     r = rng.random()
     maxi = rng.choice([20, 35, 50, 60, 70, 80, 90])
     if r < 0.35 and CORPUS:
