@@ -15,3 +15,5 @@ __pycache__/
 ecriture/copies/
 ecriture/lignes/
 ecriture/planches/
+ecriture/planches_controle/
+ecriture/transcriptions.tsv

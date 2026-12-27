@@ -1,0 +1,300 @@
+AN-J01-A_p1_L12.png	$N_\infty(\lambda x) = \max_i(|\lambda x_i|) = |\lambda| \max_i |x_i|$
+AN-J01-A_p1_L13.png	$N_\infty(x+y) = \max_i |x_i+y_i| \le \max_i(|x_i|+|y_i|)$
+AN-J01-A_p1_L18.png	donc $\sqrt{a+b} \le \sqrt{a}+\sqrt{b}$ vrai.
+AN-J01-A_p2_L11.png	or $|x_i| \le x_i^2$ et $N_2(x)$ est une somme de termes positifs
+AN-J01-A_p2_L16.png	La somme $n$-ième de l'inégalité donne $\sum_{i=1}^{n} |x_i| \le n\|x\|_\infty$
+AN-J01-A_p2_L7.png	$\rightarrow \sum \sqrt{x_i} = \sum \sqrt{x_i^2} = \sum |x_i| = N_1(x)$
+AN-J02-A_p1_L15.png	Donc $\|x-a\|_2 < r'$ et $\|x-a\|_2 < \beta r \Rightarrow r' = \beta r$
+AN-J02-A_p1_L4.png	On a $\overline{B} = B \cup S$.
+AN-J02-A_p2_L15.png	$A = ]0,1[$
+AN-J02-A_p2_L6.png	4) \barre{Si $B_1(a,r) \subset B_2(a,r')$ nous pouvons}
+AN-J02-A_p3_L10.png	$G = \{x^2+y^2 \le 2\}$ fermé ? (hypothèse)
+AN-J03-A_p1_L11.png	iii) $N(x+a, y+b) = |x+a| + 2|y+b| \le |x|+|a|+2|y|+2|b|$
+AN-J03-A_p1_L14.png	$N$ est donc une norme sur $\mathbb{R}^2$.
+AN-J03-A_p1_L16.png	Ex 2
+AN-J03-A_p1_L21.png	3' 30''
+AN-J03-A_p2_L7.png	Ex 4
+AN-J03-A_p2_L9.png	$u_{2n} = 1 \quad u_{2n+1} = 3$
+AN-J03-B_p1_L1.png	1. Soit $p \in F$, donc $|p| < 3$. On pose $r = 3-|p| > 0$
+AN-J03-B_p1_L10.png	Bah jsp.
+AN-J03-B_p1_L4.png	Seuls $\mathbb{R}^n$ et $\{\emptyset\}$ sont à la fois fermés et ouverts
+AN-J03-B_p1_L5.png	donc $F$ n'est pas fermé.
+AN-J03-B_p1_L6.png	2. Quoi ? Quel chapitre ?
+AN-J03-B_p1_L9.png	séries de suites de fonctions
+AN-J05-A_p1_L1.png	1. $\forall \varepsilon > 0, \exists \alpha \in \mathbb{R}$ tq $|f(a)-\ell| < \varepsilon$
+AN-J05-A_p1_L2.png	2. $\varepsilon$ prouve la limite de la fonction $\eta$ que $x$ tend
+AN-J05-A_p1_L3.png	vers $a$ pour dire "quand $x$ tend vers $a$ $f$ tend vers $\ell$".
+AN-J05-A_p1_L5.png	Donc une fonction continue en $a$ admet une limite $f(a)$.
+AN-J05-A_p1_L7.png	$f(x,y) = \frac{x}{x+y} \cdot \frac{y}{x-y}$
+AN-J05-A_p1_L9.png	5. Je sais pas
+AN-J06-A_p1_L11.png	$\Rightarrow x^2+2xy+y^2 \ge 0$
+AN-J06-A_p1_L17.png	$f(x,y) = \frac{3x^2+xy}{\sqrt{x^2+y^2}}$
+AN-J06-A_p1_L5.png	1. Je n'ai pas compris la consigne.
+AN-J06-A_p1_L9.png	2. TD5 Exercice 2
+AN-J06-A_p2_L2.png	3. TD5 Exercice 4
+AN-J06-A_p3_L11.png	1. oui
+AN-J06-B_p1_L2.png	$\{ |x|+|y| \ge |y|$
+AN-J06-B_p1_L3.png	J'applique le produit : $|x|^2+|y|^2 \ge |x| \cdot |y|$
+AN-J06-B_p1_L4.png	Impliquant que $x^2+y^2 \ge |xy|$
+AN-J06-B_p1_L5.png	2. TD5 Exercice 1.
+Cours_Magistral_Ch1_p11_L9.png	Alors $\sum u_n$ cv
+Cours_Magistral_Ch1_p12_L10.png	\souligne{Preuve} : Si $\forall n \in \mathbb{N}, u_n \ge v_n$ alors on peut sommer
+Cours_Magistral_Ch1_p13_L1.png	##EXCLU photo
+Cours_Magistral_Ch1_p15_L2.png	\souligne{A. Règle de d'Alembert}
+Cours_Magistral_Ch1_p15_L8.png	Preuve : On distingue trois cas : $\ell < 1$, $\ell > 1$ et $\ell = +\infty$
+Cours_Magistral_Ch1_p16_L16.png	On a $u_n \neq 0, \forall n \in \mathbb{N}$ et
+Cours_Magistral_Ch1_p17_L17.png	##EXCLU dessin
+Cours_Magistral_Ch1_p17_L2.png	##EXCLU photo
+Cours_Magistral_Ch1_p18_L6.png	##EXCLU photo
+Cours_Magistral_Ch1_p19_L13.png	$= \frac{(-1)^{2n+1}}{2n+1} + \frac{(-1)^{2n+2}}{2n+2}$
+Cours_Magistral_Ch1_p20_L4.png	##EXCLU photo
+Cours_Magistral_Ch1_p20_L9.png	##EXCLU photo
+Cours_Magistral_Ch1_p22_L15.png	Alors $\sum u_n$ converge.
+Cours_Magistral_Ch1_p23_L10.png	décroissante donc $|u_{2n+1}| \ge |u_{2n+2}|$
+Cours_Magistral_Ch1_p23_L16.png	donc $S_{2(n+1)+1} - S_{2n+1} = |u_{2n+2}| - |u_{2n+3}| \ge 0$
+Cours_Magistral_Ch1_p24_L10.png	$* |R_{2n+1}| = |S-S_{2n+1}| = S-S_{2n+1} \le S_{2n+2}-S_{2n+1} = |u_{2n+2}|$
+Cours_Magistral_Ch1_p24_L11.png	\souligne{Def} : On appelle séries de Riemann alternée les séries
+Cours_Magistral_Ch1_p24_L5.png	$* R_{2n} = S-S_{2n} \le 0$ et on a $u_{2n+1} \le 0$ car $2n+1$ est impair
+Cours_Magistral_Ch1_p24_L9.png	$* |R_{2n}| = |S-S_{2n}| = S_{2n}-S \le S_{2n}-S_{2n+1} = |u_{2n+1}|$
+Cours_Magistral_Ch1_p26_L10.png	##EXCLU photo
+Cours_Magistral_Ch1_p26_L14.png	##EXCLU photo
+Cours_Magistral_Ch1_p26_L16.png	Par somme de suites convergentes $\sum_{n \in \mathbb{N}} \varepsilon_n v_n$ converge
+Cours_Magistral_Ch1_p26_L19.png	##EXCLU coupée
+Cours_Magistral_Ch1_p27_L2.png	$\left| \sum_{k=0}^{q} u_k - \sum_{k=0}^{p} u_k \right| < \varepsilon$
+Cours_Magistral_Ch1_p28_L10.png	Cas où $f$ est décroissante
+Cours_Magistral_Ch1_p29_L17.png	$\rightarrow$ si on somme les 100 premiers termes $\sum_{k=1}^{100} u_k$ est une valeur
+Cours_Magistral_Ch1_p2_L15.png	$* \sum_{n \in \mathbb{N}} q^n$ avec $q \in \mathbb{R}$ est la série de terme général $u_n = q^n$
+Cours_Magistral_Ch1_p3_L15.png	$\alpha$ Si elle converge, la valeur de la somme change :
+Cours_Magistral_Ch1_p3_L17.png	##EXCLU dessin
+Cours_Magistral_Ch1_p4_L1.png	Exemple :
+Cours_Magistral_Ch1_p7_L1.png	Par la relation de Chasles :
+Cours_Magistral_Ch1_p8_L17.png	$\lim_{n \to +\infty} u_n = 0 \not\Rightarrow \sum_{n \in \mathbb{N}} u_n$ cv
+Cours_Magistral_Ch2_p10_L9.png	Si$_*$ Toutes les $f_n$ admettent une limite quand $x \to a$ :
+Cours_Magistral_Ch2_p11_L4.png	$\le |f(x)-f_n(x)| + |f_n(x)-\ell_n| + |\ell_n-\ell|$
+Cours_Magistral_Ch2_p11_L8.png	\souligne{Tout ensemble} :
+Cours_Magistral_Ch2_p14_L12.png	##EXCLU photo
+Cours_Magistral_Ch2_p14_L5.png	##EXCLU photo
+Cours_Magistral_Ch2_p18_L11.png	##EXCLU photo
+Cours_Magistral_Ch2_p18_L7.png	##EXCLU photo
+Cours_Magistral_Ch2_p19_L5.png	On remarque que $g$ est discontinue sur $[-1,1]$ et
+Cours_Magistral_Ch2_p19_L6.png	toutes les $f_n$ sont continues sur $[-1,1]$ donc la convergence
+Cours_Magistral_Ch2_p1_L3.png	Quelles propriétés "passées à la limite"
+Cours_Magistral_Ch2_p3_L4.png	##EXCLU dessin
+Cours_Magistral_Ch2_p3_L5.png	\souligne{Prop} : Si $(f_n)$ cvs sur $X$ vers $f$ alors $(f_n)$ cvs vers $f$ sur
+Cours_Magistral_Ch2_p5_L9.png	##EXCLU photo
+Cours_Magistral_Ch2_p6_L12.png	et $\sup |f_n(x)g_n(x) - f(x)g(x)| = \sup \left| 2\frac{x}{n} + \frac{1}{n^2} \right| = +\infty$
+Cours_Magistral_Ch2_p6_L2.png	Élément de preuve :
+Cours_Magistral_Ch2_p7_L3.png	##EXCLU photo
+Cours_Magistral_Ch2_p8_L10.png	$*$ Si $I$ est un \souligne{segment} alors CVU $\Leftrightarrow$ CVLU sur $I$
+Cours_Magistral_Ch2_p8_L13.png	\souligne{élément de preuve} : $\sup |f_n(x)-f(x)| \le \sup |f_n(x)-f(x)|$
+Cours_Magistral_Ch2_p8_L20.png	(la réciproque est fausse)
+Cours_Magistral_Ch2_p8_L9.png	$f$.
+Cours_Magistral_Ch3_p1_L20.png	CVN
+Cours_Magistral_Ch3_p1_L21.png	séries entières $a_n \in \mathbb{R}$ $\sum_{n \ge 0} a_n x^n$
+Cours_Magistral_Ch3_p4_L5.png	séries de fonctions qui cvs sur $X$ alors la série de
+Cours_Magistral_Ch3_p7_L14.png	Si $*$ Toutes les $f_n$ sont $\mathcal{C}^0$ sur $X$.
+Cours_Magistral_Ch3_p8_L2.png	Si $*$ Toutes les $f_n$ sont continues sur $X$
+Cours_Magistral_Ch3_p9_L19.png	\souligne{Thm} : Soit $\sum_{n \ge 0} a_n z^n$ une série entière.
+Cours_Magistral_Ch3_p9_L4.png	et de rayon $R$ dans $\mathbb{C}$
+Cours_Magistral_Ch3_p9_L8.png	On la note $\sum a_n z^n$.
+Feuille_de_brouillon_p1_L10.png	1) $\sum_{n \ge 0} u_n$ avec $u_n = \ln\left(1+\frac{2}{n^2+1}\right)$
+Feuille_de_brouillon_p2_L5.png	$\ln\left(1+\frac{1}{n(n+2)}\right) \underset{+\infty}{\sim} \frac{1}{n(n+2)} \sim \frac{1}{n^2}$
+Feuille_de_brouillon_p3_L14.png	pour $\varepsilon = 1$, on a $\exists N \in \mathbb{N}$,
+Feuille_de_brouillon_p4_L11.png	##EXCLU coupée
+Feuille_de_brouillon_p5_L6.png	##EXCLU coupée
+Feuille_de_brouillon_p5_L9.png	$\lim_{n \to +\infty} u_n = 0$
+Revisions_CC2_p1_L10.png	Pratique : $f_n \xrightarrow{cvu} f$ sur $I \Leftrightarrow \|f_n-f\|_\infty = \sup_{x \in I} |f_n(x)-f(x)| \xrightarrow[n \to +\infty]{} 0$
+Revisions_CC2_p1_L8.png	\souligne{Convergence uniforme}
+Revisions_CC2_p2_L12.png	2. Le critère de Cauchy énonce :
+Revisions_CC2_p2_L16.png	##EXCLU imprimé
+Révisions_CC1_-_Analyse_p1_L9.png	##EXCLU imprimé
+Révisions_CC1_-_Analyse_p2_L13.png	$= |\lambda| \max(|3x+y|, |5x+y|)$
+Révisions_CC1_-_Analyse_p2_L15.png	Soient $(x,y), (x,y)' \in \mathbb{R}^2$. Par l'inégalité triangulaire dans
+Révisions_CC1_-_Analyse_p2_L17.png	et de même $|5(x+x')+(y+y')| \le \theta(x,y)+\theta(x',y')$. En prenant le
+Révisions_CC1_-_Analyse_p2_L18.png	max, $\theta((x,y)+(x',y')) \le \theta(x,y)+\theta(x',y')$
+Révisions_CC1_-_Analyse_p2_L8.png	$\rightarrow 5x+y = 0 \rightarrow 5x = -y \rightarrow 0 = -y \rightarrow y = 0$
+Révisions_CC1_p11_L1.png	##EXCLU imprimé
+Révisions_CC1_p12_L4.png	2. $\sum_{n \ge 1} \frac{n^{\sqrt{n}}}{(\sqrt{n})^n}$ avec $u_n = \frac{n^{\sqrt{n}}}{(\sqrt{n})^n}$ \barre{$= \frac{n^{n^{1/2}}}{n^{n/2}} = n^{\frac{1}{2}-\frac{n}{2}}$}
+Révisions_CC1_p13_L10.png	$u_n = \frac{3n}{(n-1)(n+1)(n+2)} = \frac{a}{n+1} + \frac{b}{n-1} + \frac{c}{n+2}$
+Révisions_CC1_p14_L3.png	$\left(\frac{1}{2}+\frac{3}{2}-2\right)\left(\sum_{n=4}^{N-1} \frac{1}{n}\right) + 1 + \frac{1}{3} + \frac{1}{N+1} + \frac{1}{N+2}$
+Révisions_CC1_p15_L13.png	Ainsi $\int_2^{n+1} f(x)\,dx \le \sum_{k=2}^{n} f(k) \le \int_1^{n} f(x)\,dx$
+Révisions_CC1_p15_L2.png	$\sum_{n \ge 1} u_n$, où $u_n = \frac{5}{n^3+n}$ pour $n \ge 1$
+Révisions_CC1_p17_L6.png	$\frac{1}{1+x^2} = \sum_{k=0}^{n} -\frac{x^k}{k} + o(x^n)$
+Révisions_CC1_p17_L8.png	DES $\frac{3n+5}{(n+1)^2(n+2)} = \frac{a}{n+1} + \frac{b}{(n+1)^2} + \frac{c}{n+2}$
+Révisions_CC1_p18_L6.png	$\sum_{n \ge 1} \frac{n^2-1}{(n+1)^2\sqrt{n}}$ avec $u_n = \frac{n^2-1}{(n+1)^2\sqrt{n}} \sim \frac{n^2}{n^2\sqrt{n}} \sim \frac{1}{\sqrt{n}} \rightarrow 0$
+Révisions_CC1_p19_L7.png	$a = \left[\frac{3n}{(n-1)(n+2)}\right]_{n=-1} = \frac{-3}{-2 \times 1} = \frac{3}{2}$
+Révisions_CC1_p5_L6.png	Donc l'exponentielle tend vers 1 et $\frac{u_{n+1}}{u_n} \sim \frac{1}{n+1} \rightarrow 0 < 1$ : la série cv.
+Révisions_CC1_p6_L12.png	##EXCLU imprimé
+Révisions_CC1_p8_L11.png	somme télescopique). Comme $|q| < 1$, $q^{N+1} \rightarrow 0$, donc
+Révisions_CC1_p8_L14.png	##EXCLU imprimé
+Révisions_CC1_p8_L4.png	##EXCLU imprimé
+Révisions_du_CC2_p1_L4.png	##EXCLU imprimé
+Révisions_du_CC2_p1_L8.png	$f(x,0) = \frac{x}{x^2} = \frac{1}{x}$, qui tend vers $+\infty$ quand $x \rightarrow 0^+$.
+Révisions_du_CC2_p2_L1.png	##EXCLU imprimé
+Révisions_du_CC2_p2_L4.png	$\partial_x f(0,0) = \lim_{t \to 0} \frac{f(t,0)-f(0,0)}{t} = \lim_{t \to 0} \frac{\frac{0}{|t|}}{t} = 0$
+Révisions_du_CC2_p4_L9.png	$(x,y) = (u, v+u^2)$
+S-SER-00_p1_L1.png	1. Exercice 1 CC3
+S-SER-00_p1_L14.png	$f_n(x) = e^{-nx}\sin(nx)$ sur $\mathbb{R}_+$
+S-SER-00_p1_L16.png	Donc $f = 0$. De plus $f_n'(x) = \frac{1}{(1+nx)^2} > 0$, donc $\|f_n\|_\infty = f_n(1)$
+S-SER-00_p1_L4.png	3. $\sum_{n \in \mathbb{N}} f_n \xrightarrow{cvs} S$ ssi $f_n \xrightarrow{n \to +\infty} \ell$
+S-SER-00_p2_L1.png	En $x_n = \frac{\pi}{2n}$, $\sin(nx_n) = 1$ donc $f_n(x_n) = e^{-\pi/2}$, et
+S-SER-01B_p2_L13.png	5. $\sum_{n \ge 2} \frac{1}{(\ln(n))^n}$ avec $f_n = \frac{1}{(\ln(n))^n}$
+S-SER-01B_p2_L16.png	converge.
+S-SER-01B_p2_L9.png	4. $\sum_{n \ge 1} (ne^{\frac{1}{n}} - n)$ avec $f_n = ne^{\frac{1}{n}} - n = n(e^{\frac{1}{n}} - 1)$
+S-SER-01B_p3_L2.png	TD1 Exercice 4
+S-SER-01B_p3_L5.png	2. $u_n = \frac{1}{n(n+1)(n+2)}$ $\lim_{n \to +\infty} \frac{1}{n(n+1)(n+2)} = 0$
+S-SER-01_p1_L1.png	1. (1) si $x$ ... alors $y$ ... par comparaison
+S-SER-01_p1_L18.png	$= 1 + o(1) \longrightarrow 1 \neq 0$
+S-SER-01_p1_L4.png	c'est Riemann
+S-SER-01_p1_L8.png	(4) La $|\cdot|$ du terme général de la série $\rightarrow 0$ (cv)
+S-SER-02_p1_L12.png	$\|f_n-f\|_\infty \xrightarrow{n \to +\infty} 0$
+S-SER-02_p1_L5.png	$\exists n_0 \in \mathbb{N}, \forall n > n_0, f_n \xrightarrow{n \to +\infty} f$ avec $f_n$ et $f$ $\mathcal{C}^1$
+S-SER-02_p2_L11.png	Je ne maîtrise pas la cvN.
+S-SER-02_p2_L2.png	$1 \ge \sin(x) \ge -1$
+S-SER-02_p2_L5.png	$\|f_n-f\| \xrightarrow{n \to +\infty} 0$
+S-SER-02_p2_L6.png	3. 1) $f_n(x) = \frac{x}{n^2+x^2}$ pour $n \ge 1$ et $x \in \mathbb{R}$
+S-SER-03_p1_L12.png	limite.
+S-SER-03_p1_L4.png	simple et la continuité de la suite
+S-SER-03_p2_L13.png	Or pour $n \longrightarrow +\infty$ $\frac{1}{n^2}$ et $-\frac{1}{n^2}$ tendent vers 0
+S-SER-03_p2_L6.png	TD3 Exercice 3
+S-SER-03_p2_L7.png	$f_n(x) = \frac{1}{1+n^2x^2}$ $\lim_{n \to +\infty} f_n = 0$
+TD0_Series_p1_L10.png	##EXCLU imprimé
+TD0_Series_p1_L11.png	Le rapport devient $e^{\sqrt{x}\ln(x) - \frac{x}{2}\ln x} = e^{\ln(x)(\sqrt{x}-\frac{x}{2})}$
+TD0_Series_p1_L17.png	$\lim_{x \to +\infty} \frac{x^{\sqrt{x}}}{\sqrt{x}^x} = 0$
+TD0_Series_p1_L5.png	##EXCLU imprimé
+TD0_Series_p1_L9.png	$\lim_{t \to 1} \frac{\ln(t)}{t-1} = 1$
+TD0_Series_p2_L10.png	7. $\lim_{x \to +\infty} \sqrt{x+\sqrt{x}} - \sqrt{x}$
+TD0_Series_p4_L19.png	$\tan\left(\frac{\pi}{4}\right) = 1$ et $\tan'(x) = 1+\tan^2(x)$, donc $\tan'\left(\frac{\pi}{4}\right) = 1+1 = 2$
+TD0_Series_p4_L3.png	##EXCLU imprimé
+TD1_Series_p10_L1.png	##EXCLU imprimé
+TD1_Series_p11_L4.png	##EXCLU imprimé
+TD1_Series_p12_L13.png	$\rightarrow \sum \frac{1}{n}$ est une série harmonique divergente.
+TD1_Series_p13_L2.png	J'utilise le TSSA tel que $a_n = \sqrt{n} \cdot \sin\left(\frac{1}{n}\right)$
+TD1_Series_p13_L4.png	$\sin\left(\frac{1}{n}\right) = \frac{1}{n} - \frac{1}{6} \cdot \frac{1}{n^3} + o\left(\frac{1}{n^3}\right)$
+TD1_Series_p14_L10.png	$\lim_{n \to +\infty} u_n = 0$
+TD1_Series_p14_L14.png	La série $\sum |u_n|$ converge.
+TD1_Series_p15_L3.png	si $|a| < 1 \rightarrow \sum u_n$ cv
+TD1_Series_p18_L1.png	$\Leftrightarrow 0 \le \frac{1}{1+t} \le 1$
+TD1_Series_p1_L13.png	##EXCLU imprimé
+TD1_Series_p4_L12.png	$\exists (\alpha,\beta) \in \mathbb{R}^2$ tq $\frac{1}{k(k+1)} = \frac{\alpha}{k} + \frac{\beta}{k+1} = \frac{1}{k} - \frac{1}{k+1}$
+TD1_Series_p4_L15.png	$= -\left(\frac{1}{n+1} - \frac{1}{1}\right) = 1 - \frac{1}{n+1}$
+TD1_Series_p4_L8.png	1) $u_n = \frac{1}{n(n+1)} \sim \frac{1}{n^2}$ (série de Riemann avec $\alpha = 2 > 1$)
+TD1_Series_p8_L18.png	$\sum_{k=2}^{n} \frac{1}{k\ln k} \ge \int_2^{n+1} \frac{dt}{t\ln t} = \ln(\ln(n+1)) - \ln(\ln(2))$
+TD1_Series_p8_L5.png	##EXCLU photo
+TD2_Series_p11_L1.png	##EXCLU imprimé
+TD2_Series_p11_L11.png	alors $g_n$ est dérivable et $g_n'(x) = -e^{-x} + \frac{n}{n} \cdot \left(1-\frac{x}{n}\right)^{n-1}$
+TD2_Series_p13_L17.png	pour $x > 0$ et $f_n(0) = 0$.
+TD2_Series_p13_L2.png	si $x \in [0,1[$, alors $x^n \rightarrow 0$ et $\ln(x)$ est fini donc
+TD2_Series_p17_L7.png	##EXCLU imprimé
+TD2_Series_p18_L1.png	4. $* \lim_{n \to +\infty} f_n(x) = 0$ (car $f_n \xrightarrow{cvu} 0$ sur $\mathbb{R}_+$)
+TD2_Series_p20_L14.png	##EXCLU brouillon
+TD2_Series_p22_L14.png	Comme $\sqrt{x^2+\frac{1}{n}} + x \ge x+x = 2x$ (pour $x > 0$) ou simplement
+TD2_Series_p22_L9.png	##EXCLU coupée
+TD2_Series_p23_L18.png	soit $x \in [0,1]$,
+TD2_Series_p23_L2.png	peut pas être uniforme sur $[0,1]$
+TD2_Series_p26_L18.png	si $x \neq 0$, $\lim(f_n(x)) = \lim_{n \to +\infty}$
+TD2_Series_p27_L18.png	##EXCLU coupée
+TD2_Series_p27_L22.png	$\Rightarrow \sup_{x \in [0,1]} |f_n(x)-f(x)| \le \frac{1}{\sqrt{n}} \longrightarrow 0$
+TD2_Series_p28_L1.png	3. Soit $x \in [0,1]$, $f_n'(x) = \frac{x}{\sqrt{x^2+\frac{1}{n}}}$
+TD2_Series_p30_L2.png	On a $nx+1 \ge na+1$ donc $\frac{1}{nx+1} \le \frac{1}{na+1}$.
+TD2_Series_p4_L15.png	$\forall x \in [0,1], \forall n \in \mathbb{N}^*, n+x \ge 1 \Rightarrow \frac{1}{n+x} \le \frac{1}{n}$
+TD2_Series_p4_L16.png	D'où $f_n \xrightarrow{cvu} f$ sur $[0,1]$
+TD2_Series_p4_L4.png	##EXCLU coupée
+TD2_Series_p6_L1.png	##EXCLU coupée
+TD2_Series_p6_L2.png	$\sup |g(x)| = g\left(\frac{\pi}{4}\right) \Rightarrow \sup |f_n(x)-f(x)| = f_n\left(\frac{\pi}{4n}\right)$
+TD2_Series_p6_L7.png	a) soit $x \in E$ fixé
+TD2_Series_p9_L8.png	$= x^2\sin(0) + 1$
+TD3_Series_p11_L14.png	$f_n'(x) = \frac{(-1)^n n e^{-nx}}{n^2+1} = \frac{(-1)^{n+1} n e^{-nx}}{n^2+1}$
+TD3_Series_p12_L8.png	##EXCLU imprimé
+TD3_Series_p16_L13.png	Mq par récurrence que $P(n)$ est vraie.
+TD3_Series_p16_L8.png	##EXCLU imprimé
+TD3_Series_p17_L13.png	##EXCLU imprimé
+TD3_Series_p17_L22.png	##EXCLU coupée
+TD3_Series_p1_L7.png	##EXCLU imprimé
+TD3_Series_p2_L15.png	3. Soit $a > 0$,
+TD3_Series_p2_L6.png	Par le cours, $\sum f_n$ ne cvu pas. Donc ne cvn pas sur $\mathbb{R}_+$.
+TD3_Series_p3_L1.png	$g_n$ est $\searrow$ sur $[a,+\infty[$.
+TD3_Series_p4_L18.png	Ainsi $\sum f_n$ cvu, cva et cvs.
+TD3_Series_p5_L4.png	$\Rightarrow \int |f_n(x)| \le \frac{1}{n^2}$
+TD3_Series_p7_L17.png	on peut passer la limite sous la somme :
+TD3_Series_p7_L9.png	pour $x > 0$, on a $f_n(x) \sim \frac{1}{n^2x^2}$ quand $n \to \infty$, ce qui est le
+TD3_Series_p8_L6.png	$\lim_{x \to 0^+} xS(x) = \frac{\pi}{2}$.
+TD_Analyse_dans_RN_p10_L12.png	##EXCLU deux lignes
+TD_Analyse_dans_RN_p10_L17.png	C'est bien une distance mais est-elle associée à une
+TD_Analyse_dans_RN_p11_L18.png	3 : Nous voulons démontrer que $d_5(x,y) \le d_5(x,z) + d_5(z,y)$
+TD_Analyse_dans_RN_p13_L1.png	TD 2 : Ouverts et fermés (2 séances)
+TD_Analyse_dans_RN_p13_L3.png	##EXCLU imprimé
+TD_Analyse_dans_RN_p15_L12.png	(car si la contraposée est un ouvert alors l'ensemble est un fermé)
+TD_Analyse_dans_RN_p16_L6.png	##EXCLU dessin
+TD_Analyse_dans_RN_p17_L13.png	Considéront un point $i = (0,1) \in I$. Considérons la
+TD_Analyse_dans_RN_p17_L15.png	Or pour $r \rightarrow 0^+$, $y \notin I$ donc $I$ n'est pas un ouvert.
+TD_Analyse_dans_RN_p19_L25.png	##EXCLU coupée
+TD_Analyse_dans_RN_p19_L6.png	##EXCLU imprimé
+TD_Analyse_dans_RN_p1_L8.png	séparation $\forall x \in E, \|x\| = 0 \rightarrow x = 0_E$. (a)
+TD_Analyse_dans_RN_p20_L16.png	Il reste à voir que tout point de $C \setminus A = S(a,r)$ est adhérent
+TD_Analyse_dans_RN_p20_L17.png	à $A$. [Soit $x \in S(a,r)$ et $\varepsilon > 0$, qu'on peut prendre $< 2r$ ; posons
+TD_Analyse_dans_RN_p20_L5.png	$A = \overline{B}(a,r)$ : $\overline{A} = A$ et $\mathring{A} = B(a,r)$
+TD_Analyse_dans_RN_p22_L11.png	$\cdot$ $C = ]0,1[$
+TD_Analyse_dans_RN_p22_L12.png	$\cdot$ D'après le cours les ensembles de la forme $]a,b[$
+TD_Analyse_dans_RN_p22_L7.png	sont des fermés
+TD_Analyse_dans_RN_p23_L13.png	Ici $C \setminus D = \{0\} \cup \{1\}$.
+TD_Analyse_dans_RN_p23_L14.png	Pour $x = 1$ ou $x = 0$, $\forall r > 0, B(x,r) \cap D \neq \emptyset$
+TD_Analyse_dans_RN_p24_L4.png	$\mathring{E}$ : Postulons que $C = \emptyset$. D'après le cours $\emptyset$ est un ouvert
+TD_Analyse_dans_RN_p25_L13.png	$B(x,\varepsilon) \cap F \neq \emptyset$
+TD_Analyse_dans_RN_p25_L14.png	D'après le TD l'adhérent de la boule ouverte
+TD_Analyse_dans_RN_p25_L6.png	D'après le cours, la boule fermée est un fermé
+TD_Analyse_dans_RN_p27_L12.png	4. $x_{2n} = (-1)^n$ et $x_{2n+1} = 3 \rightarrow (1,3,-1,3,1,\dots)$
+TD_Analyse_dans_RN_p28_L11.png	passant par l'origine, $f$ tend vers $0 = f(0,0)$.
+TD_Analyse_dans_RN_p28_L16.png	tend vers 0 le long des droites et vers $\frac{1}{e}$ le long
+TD_Analyse_dans_RN_p29_L20.png	$f(0,y) = -\frac{1}{y} \rightarrow -\infty$.
+TD_Analyse_dans_RN_p2_L17.png	##EXCLU imprimé
+TD_Analyse_dans_RN_p2_L8.png	Comme c'est vrai pour tout $i$, c'est vrai en particulier pour
+TD_Analyse_dans_RN_p30_L13.png	donne $f(u_n) = 1$, et $v_n = \left(\frac{1}{n}, \frac{1}{n}\right)$ donne $f(v_n) = \frac{1}{n^2} \rightarrow 0$.
+TD_Analyse_dans_RN_p30_L6.png	En polaires : $f = 1 + \cos\theta\sin\theta$
+TD_Analyse_dans_RN_p31_L19.png	en $(0,0)$ : $\lim_{(x,y) \to (0,0)} (1+x^2+y^2) = 1$ $\lim_{(x,y) \to (0,0)} \frac{\sin y}{y} = 1$
+TD_Analyse_dans_RN_p31_L21.png	Donc $\lim_{(0,0)} f = 1 \times 1 = 1$ : $f$ se prolonge par continuité en
+TD_Analyse_dans_RN_p32_L16.png	##EXCLU imprimé
+TD_Analyse_dans_RN_p33_L10.png	Sur la parabole $x = y^2$ : $f(y^2,y) = \frac{y^4}{2y^4} = \frac{1}{2}$. Deux limites
+TD_Analyse_dans_RN_p35_L13.png	$\partial_x f(x,y) = \frac{0 - 2x \cdot -3y}{(x^2+y^2+1)^2} = \frac{6xy}{(x^2+y^2+1)^2}$
+TD_Analyse_dans_RN_p37_L1.png	$\partial_y f(x,y) = 4\frac{x^5 - 4x^3y^2 - xy^4}{(x^2+y^2)^2}$
+TD_Analyse_dans_RN_p37_L3.png	$= 4x^5 + 4x^3y^2 - 12x^3y^2 - 12xy^4 - 8x^3y^2 + 8xy^4$
+TD_Analyse_dans_RN_p38_L6.png	##EXCLU dessin
+TD_Analyse_dans_RN_p40_L14.png	##EXCLU entouré
+TD_Analyse_dans_RN_p43_L13.png	2. $F_2(x,y) = f(x)g(y)$
+TD_Analyse_dans_RN_p4_L7.png	##EXCLU imprimé
+TD_Analyse_dans_RN_p51_L18.png	##EXCLU deux lignes
+TD_Analyse_dans_RN_p52_L12.png	Comme $2\rho \rightarrow 0$ quand $\rho \rightarrow 0$ la limite est bien 0
+TD_Analyse_dans_RN_p54_L12.png	##EXCLU imprimé
+TD_Analyse_dans_RN_p54_L4.png	##EXCLU imprimé
+TD_Analyse_dans_RN_p55_L10.png	##EXCLU imprimé
+TD_Analyse_dans_RN_p5_L3.png	$= \max_{1 \le i \le n} \left( \sum_{j=1}^{n} |a_{ij}| + \sum_{j=1}^{n} |b_{ij}| \right)$
+TD_Analyse_dans_RN_p61_L10.png	Avec $u = x$ et $v = yx$, on a $y = v/u$. Les dérivées sont
+TD_Analyse_dans_RN_p64_L6.png	2. $\frac{\partial^3 f}{\partial x^2 \partial y}\Big|_{(x,y)}$ : $f(x,y) = e^{xy^2}$
+TD_Analyse_dans_RN_p65_L13.png	posons $\begin{cases} x = \rho\cos\theta \\ y = \rho\sin\theta \end{cases}$
+TD_Analyse_dans_RN_p69_L13.png	$g(x,y) = \begin{cases} \frac{4x(x^4-y^4) - 2x^4y - 2y^5 + 4x^2y^3}{(x^2+y^2)^2} \end{cases}$
+TD_Analyse_dans_RN_p6_L10.png	##EXCLU imprimé
+TD_Analyse_dans_RN_p72_L3.png	##EXCLU imprimé
+TD_Analyse_dans_RN_p73_L4.png	respectivement comme polynôme et fraction rationnelle dont la
+TD_Analyse_dans_RN_p74_L12.png	##EXCLU coupée
+TD_Analyse_dans_RN_p74_L9.png	$\partial_x f(x,y) = 2x+y-3$ et $\partial_y f(x,y) = x+2y-6$
+TD_Analyse_dans_RN_p75_L10.png	4. $f(x,y) = (x-y)^2 + (x+y)^3$
+TD_Analyse_dans_RN_p75_L5.png	3. $f(x,y) = x^3+y^3$
+TD_Analyse_dans_RN_p75_L7.png	$\begin{cases} 3x^2 = 0 \\ 3y^2 = 0 \end{cases} \Rightarrow (0,0)$
+TD_Analyse_dans_RN_p76_L13.png	$\begin{cases} y = x \\ x^4 - x = 0 \end{cases} \Leftrightarrow x(x^3-1) = 0$ donc $x = 0$ ou $x = 1$
+TD_Analyse_dans_RN_p78_L12.png	$\partial_{xy} f = -6x \qquad \partial_{yx} f = -6x$
+TD_Analyse_dans_RN_p78_L14.png	$\det(H) = -36x^2$
+TD_Analyse_dans_RN_p79_L12.png	on aurait $y^2 = \frac{4}{3}x^2 = \frac{3}{2}x^2$, impossible pour $x \neq 0$. Seul point
+TD_Analyse_dans_RN_p7_L10.png	##EXCLU imprimé
+TD_Analyse_dans_RN_p7_L20.png	$= |\lambda| (4|x|+|y|)$
+TD_Analyse_dans_RN_p7_L7.png	##EXCLU imprimé
+TD_Analyse_dans_RN_p80_L2.png	$\rightarrow$ Aucun extremum, local ou global ($f_2(x,0) \rightarrow +\infty$, $f_2(x,\sqrt{\frac{3}{2}}x)$
+TD_Analyse_dans_RN_p80_L5.png	$\{ \partial_x f_3 = 2(x+y) - 4x^3 = 0$
+TD_Analyse_dans_RN_p9_L19.png	On veut $d_1(a,b) \le d_1(a,c) + d_1(c,b)$
+TD_Analyse_dans_RN_p9_L7.png	##EXCLU imprimé
+TD_Analyse_dans_RN_p9_L8.png	$d_1 : (x,y) \rightarrow d_1(x,y) = (x-y)^2$
+train6_p1_L10.png	##EXCLU dessin
+train6_p1_L14.png	##EXCLU dessin
+train6_p3_L11.png	##EXCLU dessin
+train6_p3_L15.png	Le temps file lol
+train6_p3_L4.png	Cette matière est inutile de toutes façons
+train6_p3_L8.png	##EXCLU dessin
