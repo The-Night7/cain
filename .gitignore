@@ -12,3 +12,6 @@
 /.venv/
 __pycache__/
 *.pyc
+ecriture/copies/
+ecriture/lignes/
+ecriture/planches/
