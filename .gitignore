@@ -17,3 +17,6 @@ ecriture/lignes/
 ecriture/planches/
 ecriture/planches_controle/
 ecriture/transcriptions.tsv
+ecriture/donnees/*
+!ecriture/donnees/controle.bin
+ecriture/apercu_synthese.png

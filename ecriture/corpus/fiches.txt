@@ -1,0 +1,271 @@
+# Fiches de cours. Format : « # id | Matière | Titre | mots-clés | bouton | séances (bouton « Fiche » sous leur consigne) », puis « ## Type — Intitulé » et les lignes.
+# Types : Définition, Théorème, Propriété, Méthode, Piège. Formules entre $…$ (LaTeX).
+# Analyse dans Rn : d'après le polycopié de M. Masnada (Moodle). Séries : programme du cours (pas de poly sur Moodle).
+
+# rn-norme | Analyse | Normes et distances | norme distance evn équivalentes | Normes, distances | AN-J01-A AN-J03-B
+## Définition — Norme
+$\|\cdot\|:E\to\mathbb{R}$ est une norme si et seulement si :
+1. séparation : $\|x\|=0 \Rightarrow x=0_E$
+2. homogénéité : $\|\lambda x\|=|\lambda|\,\|x\|$ pour tout $\lambda\in\mathbb{R}$
+3. inégalité triangulaire : $\|x+y\|\leq\|x\|+\|y\|$
+$(E,\|\cdot\|)$ est alors un espace vectoriel normé (EVN).
+## Propriété — Normes usuelles sur $\mathbb{R}^n$
+$\|x\|_1=\sum_{i=1}^n|x_i|$, $\|x\|_2=\sqrt{\sum_{i=1}^n x_i^2}$, $\|x\|_\infty=\max_i|x_i|$
+## Propriété — Conséquences
+Positivité : $\|x\|\geq 0$.
+2e inégalité triangulaire : $\|x-y\|\geq\,|\,\|x\|-\|y\|\,|$
+## Définition — Normes équivalentes
+$\|\cdot\|_a$ et $\|\cdot\|_b$ sont équivalentes s'il existe $\alpha,\beta>0$ tels que $\alpha\|x\|_a\leq\|x\|_b\leq\beta\|x\|_a$ pour tout $x$.
+## Théorème — Dimension finie
+En dimension finie, toutes les normes sont équivalentes : voisinage, ouvert, limite, continuité ne dépendent pas de la norme.
+## Définition — Distance
+$d:X\times X\to\mathbb{R}_+$ avec : $d(X,Y)=0\Leftrightarrow X=Y$ ; $d(X,Y)=d(Y,X)$ ; $d(X,Y)\leq d(X,Z)+d(Z,Y)$.
+Distance associée à une norme : $d(X,Y)=\|X-Y\|$. Elle vérifie $d(\lambda X,\lambda Y)=|\lambda|\,d(X,Y)$.
+## Méthode — Montrer que N n'est pas une norme
+Trouver $x\neq 0$ avec $N(x)=0$ (ex. $N(x,y)=|4x+7y|$ s'annule en $(7,-4)$).
+## Méthode — Montrer qu'une distance ne vient d'aucune norme
+Trouver $\lambda$, $X$, $Y$ avec $d(\lambda X,\lambda Y)\neq|\lambda|\,d(X,Y)$ (ex. distance discrète).
+
+# rn-topo | Analyse | Boules, voisinages, ouverts, fermés | boule voisinage ouvert fermé topologie | Ouverts, fermés | AN-J01-B AN-J02-A AN-J03-A
+## Définition — Boules et sphère
+$B(a,r)=\{x : \|x-a\|<r\}$ (ouverte), $\overline{B}(a,r)=\{x : \|x-a\|\leq r\}$ (fermée), $S(a,r)=\{x : \|x-a\|=r\}$.
+## Définition — Voisinage
+$V$ est un voisinage de $a$ si et seulement si $\exists r>0,\ B(a,r)\subset V$.
+Réunion quelconque et intersection FINIE de voisinages de $a$ : voisinage de $a$.
+## Définition — Ouvert
+$U$ ouvert $\Leftrightarrow\forall x\in U,\ \exists r>0,\ B(x,r)\subset U$ ($U$ est voisinage de chacun de ses points).
+## Définition — Fermé
+$F$ fermé $\Leftrightarrow$ son complémentaire $C_E F$ est ouvert.
+## Propriété — Stabilité
+Ouverts : réunion quelconque, intersection finie. Fermés : intersection quelconque, réunion finie.
+$\emptyset$ et $E$ sont ouverts et fermés. Boule ouverte : ouvert. Boule fermée : fermé.
+## Propriété — Caractérisation séquentielle
+$A$ fermé $\Leftrightarrow$ toute suite d'éléments de $A$ qui converge a sa limite dans $A$.
+## Méthode — Montrer que A n'est pas ouvert
+Prendre un point $a$ de $A$ sur le bord et montrer que pour tout $r>0$, $B(a,r)$ contient un point hors de $A$ (ex. $a+(0,r/2)$).
+## Méthode — Montrer que A n'est pas fermé
+Montrer que $C_E A$ n'est pas ouvert, ou trouver une suite de $A$ qui converge hors de $A$.
+## Piège — Intersection infinie
+$\bigcap_{n\geq 1}]-\frac{1}{n},\frac{1}{n}[=\{0\}$ : une intersection infinie d'ouverts n'est pas forcément ouverte.
+
+# rn-int-adh | Analyse | Intérieur, adhérence, frontière | intérieur adhérence adhérent frontière | Intérieur, adhérence | AN-J02-B
+## Définition — Intérieur
+$x\in\mathring{A}\Leftrightarrow\exists r>0,\ B(x,r)\subset A$. $\mathring{A}$ est le plus grand ouvert contenu dans $A$.
+## Définition — Adhérence
+$x\in\overline{A}\Leftrightarrow\forall r>0,\ B(x,r)\cap A\neq\emptyset$. $\overline{A}$ est le plus petit fermé contenant $A$.
+## Propriété — Règles
+$\mathring{A}\subset A\subset\overline{A}$ ; $A$ ouvert $\Leftrightarrow\mathring{A}=A$ ; $A$ fermé $\Leftrightarrow\overline{A}=A$
+$\overline{A\cup B}=\overline{A}\cup\overline{B}$ ; $\overline{A\cap B}\subset\overline{A}\cap\overline{B}$
+$\mathrm{int}(A\cap B)=\mathring{A}\cap\mathring{B}$ ; $\mathring{A}\cup\mathring{B}\subset\mathrm{int}(A\cup B)$
+## Définition — Frontière
+$\partial A=\overline{A}\setminus\mathring{A}$ ; $\overline{A}=A\cup\partial A$. Ex. : $\partial B(a,r)=S(a,r)$.
+## Propriété — Version suites
+$a\in\overline{A}\Leftrightarrow$ il existe une suite d'éléments de $A$ qui converge vers $a$.
+## Méthode — Trouver l'adhérence (candidat B)
+1. Vérifier que $B$ est fermé.
+2. Vérifier que $A\subset B$ (donc $\overline{A}\subset B$).
+3. Pour tout $x\in B\setminus A$, montrer que $\forall r>0,\ B(x,r)\cap A\neq\emptyset$ (ou une suite de $A$ qui tend vers $x$).
+## Méthode — Trouver l'intérieur (candidat B)
+1. Vérifier que $B$ est ouvert.
+2. Vérifier que $B\subset A$ (donc $B\subset\mathring{A}$).
+3. Pour tout $x\in A\setminus B$, montrer que pour tout $r>0$, $B(x,r)$ n'est pas inclus dans $A$.
+
+# rn-suites | Analyse | Suites dans un EVN | suite bornée convergente extraite valeur d'adhérence | Suites dans un EVN | AN-J07-A
+## Définition — Suite bornée
+$\exists M>0,\ \forall n,\ \|x_n\|\leq M$ ($M$ indépendant de $n$).
+## Définition — Convergence
+$x_n\to l\Leftrightarrow\forall\varepsilon>0,\ \exists N,\ \forall n\geq N,\ \|x_n-l\|<\varepsilon$. La limite est unique.
+## Propriété — Règles
+$x_n\to l\Rightarrow\|x_n\|\to\|l\|$ (réciproque fausse : $(-1)^n$).
+$x_n\to 0\Leftrightarrow\|x_n\|\to 0$.
+Dans $\mathbb{R}^p$ : convergence $\Leftrightarrow$ convergence de chaque coordonnée.
+## Définition — Suite extraite, valeur d'adhérence
+$y_n=x_{\varphi(n)}$ avec $\varphi$ strictement croissante ($\varphi(n)\geq n$).
+$a$ est valeur d'adhérence s'il existe une suite extraite qui converge vers $a$.
+## Propriété — Lien
+Si $x_n\to l$, toute suite extraite tend vers $l$, et $l$ est l'unique valeur d'adhérence.
+## Méthode — Montrer qu'une suite diverge
+Exhiber deux suites extraites de limites différentes (ex. $(-1)^n$ : rangs pairs $\to 1$, impairs $\to -1$).
+## Piège — Une seule valeur d'adhérence ne suffit pas
+$x_{2n}=2n$, $x_{2n+1}=1$ : 1 est l'unique valeur d'adhérence, mais la suite diverge (non bornée).
+
+# rn-limite | Analyse | Limites et continuité | limite continuité polaires chemin | Limites, continuité | AN-J05-A AN-J06-A AN-J06-B
+## Définition — Limite en a
+$\forall\varepsilon>0,\ \exists\eta>0,\ \forall x\in A,\ \|x-a\|<\eta\Rightarrow\|f(x)-l\|<\varepsilon$
+Limite unique ; dans $\mathbb{R}^p$, on travaille coordonnée par coordonnée.
+## Définition — Continuité
+$f$ est continue en $a$ si $\lim_{x\to a}f(x)=f(a)$.
+## Théorème — Caractérisation séquentielle
+$f(x)\to l$ en $a$ $\Leftrightarrow$ pour toute suite $x_n\to a$, $f(x_n)\to l$.
+## Méthode — Étape 1 : calculer f(a)
+Si on n'obtient pas une forme indéterminée, la limite vaut $f(x_0,y_0)$.
+## Méthode — Étape 2 : lever l'indétermination
+Polaires : $x=x_0+\rho\cos\theta$, $y=y_0+\rho\sin\theta$, $\rho\to 0$. Si le résultat dépend de $\theta$ : pas de limite.
+Chemins : suites $u_n\to(x_0,y_0)$ ou courbes $y=\alpha(x)$. Deux chemins, deux valeurs : pas de limite.
+## Méthode — Étape 3 : conclure
+Tous les chemins donnent $l_c$ : montrer $|f(x,y)-l_c|\leq g(x,y)\to 0$ (majoration).
+Ex. : $|\frac{x^3}{x^2+y^2}|\leq|x|\to 0$.
+## Piège — Deux chemins ne prouvent pas la limite
+Trouver la même valeur sur deux chemins donne un candidat, pas la limite. Il faut l'étape 3.
+Exemple type : $\frac{xy}{x^2+y^2}$ vaut $\frac{1}{2}$ sur $y=x$ et $0$ sur les axes : pas de limite en $(0,0)$.
+
+# rn-diff | Analyse | Dérivées partielles, différentielle, C1 | dérivée partielle différentiable différentielle c1 gradient jacobienne | Différentielle, C¹ | AN-J08-A AN-J08-B AN-J09-A AN-J09-B AN-J12-A
+## Définition — Dérivée partielle
+$\frac{\partial f}{\partial x_j}(a)=\lim_{t\to 0}\frac{f(a+te_j)-f(a)}{t}$ : on dérive en $x_j$, les autres variables fixées.
+## Définition — Différentiable en a
+Il existe $l$ linéaire et $\varepsilon(h)\to 0$ avec $f(a+h)=f(a)+l(h)+\|h\|\varepsilon(h)$.
+$l=D_af$ est unique : $D_af(h)=\sum_i h_i\frac{\partial f}{\partial x_i}(a)=\nabla f(a)\cdot h$
+## Théorème — Critère dans $\mathbb{R}^2$
+$f$ différentiable en $(x,y)$ $\Leftrightarrow$ $\frac{f(x+h_1,y+h_2)-f(x,y)-h_1\partial_x f-h_2\partial_y f}{\|(h_1,h_2)\|}\to 0$
+## Définition — Classe $C^1$
+Toutes les dérivées partielles existent et sont continues sur l'ouvert $U$.
+## Théorème — Chaîne des implications
+$C^1\Rightarrow$ différentiable $\Rightarrow$ continue, et différentiable $\Rightarrow$ dérivées partielles existent.
+$C^1$ stable par somme, produit, composition.
+## Piège — Réciproques fausses
+Dérivées partielles en $a$ n'impliquent pas continuité : $\frac{xy}{x^2+y^2}$ en $(0,0)$.
+Différentiable n'implique pas $C^1$ : $(x^2+y^2)\sin\frac{1}{\sqrt{x^2+y^2}}$.
+## Définition — Jacobienne et gradient
+$J_f(a)=(\frac{\partial f_i}{\partial x_j}(a))$ ($n$ lignes, $p$ colonnes). Si $n=p$ : jacobien $=\det J_f(a)$.
+$\nabla f(a)$ : vecteur des dérivées partielles. Il est orthogonal aux lignes de niveau et pointe vers la plus forte pente.
+## Théorème — Dérivée le long d'un chemin
+$g(t)=f(u_1(t),\dots,u_n(t))$ : $g'(t)=\sum_i u_i'(t)\frac{\partial f}{\partial x_i}(u(t))$
+## Théorème — Changement de variables
+$h(u,v)=f(g_1(u,v),g_2(u,v))$ : $\frac{\partial h}{\partial u}=\frac{\partial f}{\partial x}\frac{\partial g_1}{\partial u}+\frac{\partial f}{\partial y}\frac{\partial g_2}{\partial u}$ (idem en $v$)
+
+# rn-edp | Analyse | EDP et C1-difféomorphismes | edp difféomorphisme changement de variables | EDP, difféos | AN-J10-A AN-J10-B AN-J12-B AN-J13-A AN-J13-B AN-J16-A AN-J16-B
+## Définition — $C^1$-difféomorphisme
+$\varphi:U\to V$ est $C^1$, bijective, et $\varphi^{-1}$ est $C^1$.
+## Propriété — Reconnaître vite
+Linéaire bijective $\Rightarrow C^1$-difféomorphisme.
+$C^1$ + bijective + jacobien $\neq 0$ en tout point $\Rightarrow C^1$-difféomorphisme.
+## Théorème — EDP de base
+$\frac{\partial f}{\partial x}=g(x,y)\Rightarrow f(x,y)=\int g(x,y)\,dx+K(y)$, $K$ quelconque $C^1$.
+$\frac{\partial^2 f}{\partial x^2}=0\Rightarrow f=xG(y)+H(y)$ ; $\frac{\partial^2 f}{\partial x\partial y}=0\Rightarrow f=G(x)+H(y)$
+## Méthode — Résoudre une EDP par changement de variables
+1. Écrire $\varphi(x,y)=(u,v)$ et montrer que c'est un difféomorphisme (calculer $\varphi^{-1}$).
+2. Poser $f=g\circ\varphi$, soit $f(x,y)=g(u,v)$.
+3. Exprimer $\partial_x f$, $\partial_y f$ avec la règle de dérivation en chaîne.
+4. Remplacer dans l'EDP et tout écrire en $(u,v)$ : on obtient une EDP de base.
+5. Intégrer (constante = fonction de l'autre variable), puis revenir en $(x,y)$.
+## Piège — La constante
+En intégrant en $u$, la « constante » est une fonction $K(v)$, pas un nombre.
+
+# rn-extremums | Analyse | Ordre 2, Schwarz, extremums | schwarz hessienne extremum point critique col monge | Extremums, Schwarz | AN-J15-A AN-J15-B AN-J17-A AN-J17-B
+## Définition — Classe $C^k$
+Toutes les dérivées partielles d'ordre $k$ existent et sont continues.
+## Théorème — Schwarz
+Si $\frac{\partial^2 f}{\partial x\partial y}$ et $\frac{\partial^2 f}{\partial y\partial x}$ sont continues en $a$, elles sont égales en $a$.
+## Définition — Extremum local, global
+Local en $a\in\mathring{A}$ : $f(x)\leq f(a)$ (ou $\geq$) sur un voisinage de $a$. Global : sur tout $A$ (peut être sur le bord).
+## Définition — Point critique
+$\nabla f(a)=0$. Un extremum local intérieur (dérivées définies) est un point critique. Réciproque fausse.
+## Théorème — Notations de Monge
+$r=\frac{\partial^2 f}{\partial x^2}(a)$, $s=\frac{\partial^2 f}{\partial x\partial y}(a)$, $t=\frac{\partial^2 f}{\partial y^2}(a)$
+$rt-s^2>0$ et $r>0$ : minimum local strict.
+$rt-s^2>0$ et $r<0$ : maximum local strict.
+$rt-s^2<0$ : point col (pas d'extremum).
+$rt-s^2=0$ : on ne peut pas conclure, étude locale.
+## Méthode — Chercher les extremums
+1. Résoudre $\partial_x f=0$ et $\partial_y f=0$ : points critiques.
+2. Calculer $r$, $s$, $t$ en chaque point et conclure.
+3. Global : sur un ouvert, comparer les extremums locaux ; sur un fermé, étudier aussi le bord.
+
+# ser-num | Séries | Séries numériques | série numérique critère riemann alembert cauchy alternée comparaison | Séries numériques | S-SER-01 S-SER-01B S-SER-09
+## Définition — Convergence
+$\sum u_n$ converge si les sommes partielles $S_N=\sum_{n=0}^N u_n$ ont une limite finie $S$.
+Reste : $R_N=S-S_N\to 0$.
+## Propriété — Divergence grossière
+Si $\sum u_n$ converge, alors $u_n\to 0$. Si $u_n\not\to 0$ : divergence grossière.
+## Théorème — Séries de référence
+Géométrique $\sum q^n$ : converge $\Leftrightarrow|q|<1$, somme $\frac{1}{1-q}$.
+Riemann $\sum\frac{1}{n^\alpha}$ : converge $\Leftrightarrow\alpha>1$.
+## Théorème — Séries à termes positifs
+Comparaison : $0\leq u_n\leq v_n$ et $\sum v_n$ converge $\Rightarrow\sum u_n$ converge.
+Équivalents : $u_n\sim v_n$, $v_n\geq 0$ $\Rightarrow$ même nature.
+$u_n=o(v_n)$ ou $O(v_n)$ et $\sum v_n$ converge $\Rightarrow\sum u_n$ converge.
+## Théorème — D'Alembert et Cauchy (termes $>0$)
+$\frac{u_{n+1}}{u_n}\to l$ ou $\sqrt[n]{u_n}\to l$ : $l<1$ converge, $l>1$ diverge, $l=1$ on ne sait pas.
+## Théorème — Absolue convergence
+$\sum|u_n|$ converge $\Rightarrow\sum u_n$ converge.
+## Théorème — Séries alternées
+$u_n=(-1)^n a_n$ avec $a_n$ décroissante et $a_n\to 0$ : converge, et $|R_N|\leq a_{N+1}$.
+## Méthode — Choisir le critère
+1. $u_n\to 0$ ? Sinon divergence grossière.
+2. Termes positifs : équivalent simple, puis comparer à Riemann ou géométrique.
+3. Factorielles, puissances $n$-ièmes : d'Alembert ; puissance $n$ : Cauchy.
+4. Signe qui alterne : absolue convergence, sinon critère des séries alternées.
+5. Sinon, développement limité de $u_n$ pour séparer les morceaux.
+## Piège — Équivalents et signe
+Les équivalents ne marchent que pour des termes de signe constant. $\frac{(-1)^n}{\sqrt n}$ et $\frac{(-1)^n}{\sqrt n}+\frac{1}{n}$ sont équivalents, mais de natures différentes.
+
+# ser-suites-fn | Séries | Suites de fonctions | suite de fonctions simple uniforme interversion | Suites de fonctions | S-SER-02 S-SER-06 S-SER-06B
+## Définition — Convergence simple
+$f_n\to f$ simplement sur $I$ : pour tout $x\in I$ fixé, $f_n(x)\to f(x)$.
+## Définition — Convergence uniforme
+$\|f_n-f\|_\infty=\sup_{x\in I}|f_n(x)-f(x)|\to 0$. Uniforme $\Rightarrow$ simple.
+## Méthode — Montrer la convergence uniforme
+1. Trouver la limite simple $f$ (à $x$ fixé).
+2. Étudier $g_n=|f_n-f|$ (dérivée, tableau de variations) et calculer son sup, ou le majorer par $a_n\to 0$ indépendant de $x$.
+## Méthode — Montrer la non-convergence uniforme
+Trouver $x_n\in I$ avec $|f_n(x_n)-f(x_n)|\not\to 0$ (ex. $x^n$ sur $[0,1[$ avec $x_n=1-\frac{1}{n}$ : $\to e^{-1}$).
+Ou : les $f_n$ sont continues et la limite ne l'est pas.
+## Théorème — Continuité de la limite
+$f_n$ continues et convergence uniforme sur $I$ (ou sur tout segment de $I$) $\Rightarrow f$ continue.
+## Théorème — Intégration
+$f_n$ continues et convergence uniforme sur $[a,b]$ $\Rightarrow\int f_n\to\int f$ (intégrales sur $[a,b]$).
+## Théorème — Dérivation
+$f_n$ de classe $C^1$, $f_n\to f$ simplement, $f_n'\to g$ uniformément (sur tout segment) $\Rightarrow f$ est $C^1$ et $f'=g$.
+## Piège — Où est la convergence uniforme
+$x^n$ converge uniformément sur $[0,a]$ pour $a<1$, mais pas sur $[0,1[$ : toujours préciser l'intervalle.
+
+# ser-series-fn | Séries | Séries de fonctions | série de fonctions normale uniforme terme à terme weierstrass | Séries de fonctions | S-SER-03 S-SER-03B S-SER-08 S-SER-08B
+## Définition — Modes de convergence de $\sum f_n$
+Simple : $\sum f_n(x)$ converge pour tout $x$. Absolue : $\sum|f_n(x)|$ converge.
+Uniforme : les sommes partielles convergent uniformément, soit $\sup_x|R_n(x)|\to 0$.
+Normale : $\sum\|f_n\|_\infty$ converge.
+## Théorème — Hiérarchie
+Normale $\Rightarrow$ uniforme $\Rightarrow$ simple ; normale $\Rightarrow$ absolue.
+## Méthode — Convergence normale
+Majorer $|f_n(x)|\leq a_n$ pour tout $x\in I$, avec $a_n$ indépendant de $x$ et $\sum a_n$ convergente.
+Pour trouver $\|f_n\|_\infty$ : étudier $f_n$ (dérivée), ou majorer directement.
+## Méthode — Uniforme sans normale
+Pour une série alternée en $x$ : $|R_n(x)|\leq|f_{n+1}(x)|$, puis montrer que $\sup_x|f_{n+1}(x)|\to 0$.
+## Méthode — Non-convergence uniforme
+Si $\|f_n\|_\infty\not\to 0$, la série ne converge pas uniformément (le terme général doit tendre uniformément vers 0).
+## Théorème — Continuité de la somme
+$f_n$ continues et convergence uniforme sur $I$ (ou sur tout segment de $I$) $\Rightarrow S=\sum f_n$ continue.
+## Théorème — Intégration terme à terme
+$f_n$ continues et convergence uniforme sur $[a,b]$ $\Rightarrow\int\sum f_n=\sum\int f_n$ (intégrales sur $[a,b]$).
+## Théorème — Dérivation terme à terme
+$f_n$ de classe $C^1$, $\sum f_n$ converge simplement, $\sum f_n'$ converge uniformément (sur tout segment) $\Rightarrow S$ est $C^1$ et $S'=\sum f_n'$.
+Pour $C^\infty$ : même chose pour chaque $\sum f_n^{(k)}$.
+## Piège — Le sup dépend de l'intervalle
+Si la convergence normale échoue sur $]0,+\infty[$, essayer sur $[a,+\infty[$ avec $a>0$ : ça suffit pour la continuité sur $]0,+\infty[$.
+
+# ser-entieres | Séries | Séries entières | série entière rayon abel dse développement | Séries entières | S-SER-04 S-SER-04B S-SER-07
+## Définition — Rayon de convergence
+$R=\sup\{r\geq 0 : (a_n r^n)$ bornée$\}$. $\sum a_n x^n$ converge absolument si $|x|<R$ et diverge grossièrement si $|x|>R$.
+## Théorème — Lemme d'Abel
+Si $(a_n r_0^n)$ est bornée, alors $\sum a_n x^n$ converge absolument pour $|x|<r_0$.
+## Méthode — Calculer R
+D'Alembert : $|\frac{a_{n+1}}{a_n}|\to l\Rightarrow R=\frac{1}{l}$ (seulement si $a_n\neq 0$).
+Séries lacunaires ($x^{2n}$) : appliquer d'Alembert à $|a_n x^{2n}|$ directement.
+Comparaison : $|a_n|\leq|b_n|\Rightarrow R_a\geq R_b$ ; $a_n\sim b_n\Rightarrow$ même rayon.
+Au bord $|x|=R$ : étudier à part (rien n'est garanti).
+## Théorème — Propriétés de la somme
+Convergence normale sur tout $[-r,r]$ avec $r<R$.
+La somme est $C^\infty$ sur $]-R,R[$ ; on dérive et on intègre terme à terme, avec le même rayon.
+$a_n=\frac{S^{(n)}(0)}{n!}$.
+## Propriété — DSE usuels
+$e^x=\sum\frac{x^n}{n!}$ ($R=\infty$) ; $\frac{1}{1-x}=\sum x^n$ ($R=1$)
+$\ln(1+x)=\sum_{n\geq 1}\frac{(-1)^{n+1}x^n}{n}$ ($R=1$)
+$\cos x=\sum\frac{(-1)^n x^{2n}}{(2n)!}$, $\sin x=\sum\frac{(-1)^n x^{2n+1}}{(2n+1)!}$ ($R=\infty$)
+$(1+x)^\alpha=1+\sum_{n\geq 1}\frac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}x^n$ ($R=1$)
+## Méthode — Résoudre une équation différentielle
+1. Supposer $y=\sum a_n x^n$ de rayon $R>0$.
+2. Dériver terme à terme, remplacer, réindexer pour avoir partout $x^n$.
+3. Identifier les coefficients : relation de récurrence, puis $a_n$.
+4. Calculer le rayon de la série obtenue et reconnaître la somme si possible.
+## Piège — Réindexer proprement
+$x\sum n a_n x^{n-1}=\sum n a_n x^n$, mais $\sum n a_n x^{n-1}=\sum(n+1)a_{n+1}x^n$ : vérifier les premiers termes.

@@ -32,6 +32,22 @@ typedef struct {
 typedef struct Reseau Reseau;
 
 Reseau *reseau_creer(Config cfg, uint64_t graine);      // poids aléatoires
+
+// Réseau avec des yeux : les nb_carreaux premières positions de chaque séquence
+// reçoivent des carreaux d'image (taille_carreau pixels, valeurs 0..1) au lieu de
+// jetons. Les images sont données par reseau_images avant chaque appel
+// (B * nb * taille_carreau flottants, nb <= nb_carreaux : une ligne étroite
+// prend moins de carreaux), NULL pour lire du texte seul.
+Reseau *reseau_creer_yeux(Config cfg, int taille_carreau, int nb_carreaux, uint64_t graine);
+void    reseau_images(Reseau *r, const float *images, int nb_carreaux_par_image);
+int     reseau_nb_carreaux(const Reseau *r);
+int     reseau_taille_carreau(const Reseau *r);
+
+// Lecture rapide d'une seule séquence : reseau_lire_debut lit les n premiers jetons
+// (et l'image donnée par reseau_images) et renvoie les probabilités du suivant ;
+// reseau_lire_suivant ajoute un jeton en réutilisant les calculs précédents.
+const float *reseau_lire_debut(Reseau *r, const uint16_t *jetons, int n);
+const float *reseau_lire_suivant(Reseau *r, uint16_t jeton);
 Reseau *reseau_charger(const char *chemin);              // NULL si absent ou abîmé
 int     reseau_sauver(const Reseau *r, const char *chemin);
 void    reseau_liberer(Reseau *r);

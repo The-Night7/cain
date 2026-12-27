@@ -10,8 +10,8 @@
 
 CC      ?= gcc
 CFLAGS  := -std=c11 -D_DEFAULT_SOURCE -O3 -march=native -fopenmp -Wall -Wextra
-SOURCES := cain.c reseau.c jetons.c bibliotheque.c conversation.c calcul.c web_apprendre.c
-ENTETES := reseau.h jetons.h bibliotheque.h conversation.h calcul.h web_apprendre.h
+SOURCES := cain.c reseau.c jetons.c bibliotheque.c conversation.c calcul.c web_apprendre.c yeux.c
+ENTETES := reseau.h jetons.h bibliotheque.h conversation.h calcul.h web_apprendre.h yeux.h
 
 .PHONY: all installer-web installer-assistant test ocr ocr-estimer anciens nettoyer
 

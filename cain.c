@@ -18,6 +18,7 @@
 #include "conversation.h"
 #include "calcul.h"
 #include "web_apprendre.h"
+#include "yeux.h"
 
 #include <math.h>
 #include <signal.h>
@@ -880,7 +881,11 @@ static void aide(void) {
            "  ./cain entrainer --dialogues conversations.tsv [--heures 1] [--epoques 5] apprend à répondre\n"
            "  ./cain                                              lui parler\n"
            "  ./cain continuer                                    compléter un texte\n"
-           "  ./cain verifier                                     vérifie les calculs du réseau\n");
+           "  ./cain verifier                                     vérifie les calculs du réseau\n"
+           "  ./cain entrainer-ecriture [--heures 8] [--taille petit] [--lot 16]\n"
+           "                                                      apprend à lire ton écriture (mini, petit, moyen)\n"
+           "  ./cain lire copie.pdf ligne.png ...                 lit ton écriture et l'écrit en LaTeX\n"
+           "  ./cain lire --controle                              mesure sa lecture sur tes lignes de contrôle\n");
 }
 
 int main(int argc, char **argv) {
@@ -899,6 +904,23 @@ int main(int argc, char **argv) {
         return apprendre_web(etapes);
     }
     if (!strcmp(argv[1], "labo")) return parler(false);
+    if (!strcmp(argv[1], "lire")) {
+        if (argc < 3) { aide(); return 1; }
+        return lire_ecriture(argc - 2, argv + 2);
+    }
+    if (!strcmp(argv[1], "entrainer-ecriture")) {
+        double h = 8;
+        const char *t = NULL;
+        int lot = 16;
+        for (int i = 2; i < argc; i++) {
+            if (!strcmp(argv[i], "--heures") && i + 1 < argc) h = atof(argv[++i]);
+            else if (!strcmp(argv[i], "--taille") && i + 1 < argc) t = argv[++i];
+            else if (!strcmp(argv[i], "--lot") && i + 1 < argc) lot = atoi(argv[++i]);
+            else { aide(); return 1; }
+        }
+        if (!isfinite(h) || h <= 0 || lot < 1 || lot > 256) { fprintf(stderr, "Durée ou lot invalide.\n"); return 1; }
+        return entrainer_ecriture(h, t, lot);
+    }
     const char *cmd = argv[1];
     const char *livres = DOSSIER_LIVRES, *taille = NULL, *dialogues = NULL;
     int epoques = 5;
@@ -925,7 +947,7 @@ int main(int argc, char **argv) {
         return dialogues ? entrainer_dialogue(dialogues, heures, epoques) : entrainer(heures, taille);
     }
     if (strcmp(cmd, "continuer") == 0) return parler(true);
-    if (strcmp(cmd, "verifier") == 0) return verifier();
+    if (strcmp(cmd, "verifier") == 0) return verifier() | verifier_yeux();
     aide();
     return 1;
 }
