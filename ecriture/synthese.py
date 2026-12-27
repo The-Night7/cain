@@ -228,10 +228,35 @@ def charabia(rng):
     return "$" + f + "$"
 
 
+import time
+DEPART = time.time()       # progression : lignes très courtes au début, puis de plus en plus longues
+
+
+def court(rng):
+    """Un mot, quelques caractères ou un petit symbole : le lien image -> texte est évident."""
+    r = rng.random()
+    if r < 0.35:
+        return rng.choice(MOTS)
+    if r < 0.6:
+        alpha = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+        return "".join(rng.choice(alpha) for _ in range(rng.randrange(1, 5)))
+    if r < 0.85:
+        return "$" + atome(rng) + "$"
+    return "$" + rng.choice(["\\frac{1}{n}", "\\sqrt{x}", "\\sum u_n", "x^2", "u_n", "\\infty", "\\le", "\\in", "e^x", "\\ln(x)",
+                             "f(x)", "(-1)^n", "\\alpha", "\\mathbb{R}", "|x|", "\\|x\\|"]) + "$"
+
+
 def texte_aleatoire(rng):
     global CORPUS
     if CORPUS is None:
         CORPUS = _corpus()
+    if MOTS is None:
+        charabia(rng)
+    minutes = (time.time() - DEPART) / 60
+    if rng.random() < max(0.15, 0.8 - minutes / 90):
+        t = commun.canonique(court(rng))
+        if t.replace("$", "").strip():
+            return t
     if rng.random() < 0.35:
         t = commun.canonique(charabia(rng))
         if 2 <= len(t.replace("$", "").strip()) and len(commun.encoder(t)) < commun.MAX_TEXTE:

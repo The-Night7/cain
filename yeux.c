@@ -224,7 +224,35 @@ static double mesurer_jeu(Reseau *r, const Ligne *jeu, int nb_jeu, const char *n
     fflush(stdout);
     return taux;
 }
+// Apport de l'image : perte avec la bonne image moins perte avec l'image d'une autre ligne.
+// Proche de 0 = il devine sans lire ; plus c'est grand, plus il lit vraiment.
+static void apport_image(Reseau *r) {
+    if (nb_fabriquees < 2) return;
+    float *img = alloue(sizeof(float) * NB_CAR * TAILLE_CAR);
+    uint16_t in[CONTEXTE], cib[CONTEXTE];
+    double vraie = 0, fausse = 0;
+    for (int i = 0; i < nb_fabriquees; i++)
+        for (int f = 0; f < 2; f++) {
+            const Ligne *l = &fabriquees[i], *im = f ? &fabriquees[(i + 1) % nb_fabriquees] : l;
+            int nc = colonnes(l) > colonnes(im) ? colonnes(l) : colonnes(im), P = nc * RANGS, T = P + 1 + l->n;
+            memset(img, 0, sizeof(float) * NB_CAR * TAILLE_CAR);
+            carreaux(im, img, colonnes(im) < nc ? colonnes(im) : nc);
+            for (int t = 0; t < T; t++) in[t] = RIEN, cib[t] = MASQUE;
+            in[P] = DEBUT;
+            for (int k = 0; k < l->n; k++) in[P + 1 + k] = l->jetons[k], cib[P + k] = l->jetons[k];
+            cib[P + l->n] = FIN;
+            reseau_images(r, img, P);
+            float perte = reseau_evaluer(r, in, cib, 1, T);
+            reseau_images(r, NULL, 0);
+            if (f) fausse += perte; else vraie += perte;
+        }
+    printf("   apport de l'image : perte %.3f avec la bonne image, %.3f avec une autre (écart %.3f)\n",
+           vraie / nb_fabriquees, fausse / nb_fabriquees, (fausse - vraie) / nb_fabriquees);
+    free(img);
+}
+
 static double mesurer(Reseau *r, int combien, int exemples) {
+    apport_image(r);
     if (nb_fabriquees) mesurer_jeu(r, fabriquees, nb_fabriquees, "lignes fabriquées (jamais vues)", nb_fabriquees, 0);
     return mesurer_jeu(r, controle, nb_controle, "TON écriture (contrôle)", combien, exemples);
 }
@@ -290,6 +318,7 @@ int entrainer_ecriture(double heures, const char *taille, int lot) {
     float *img = alloue(sizeof(float) * (size_t)lot * NB_CAR * TAILLE_CAR);
     uint16_t *in = alloue(sizeof(uint16_t) * (size_t)lot * CONTEXTE), *cib = alloue(sizeof(uint16_t) * (size_t)lot * CONTEXTE);
 
+    srand((unsigned)time(NULL));
     printf("Apprentissage pendant %.1f h (Ctrl+C pour arrêter proprement ; il reprendra où il en était).\n", heures);
     double t0 = horloge(), dernier_save = t0, derniere_mesure = t0, somme = 0;
     long lignes = 0, depart = reseau_etape(r);
@@ -327,7 +356,8 @@ int entrainer_ecriture(double heures, const char *taille, int lot) {
             for (int t = 0; t < T; t++) e[t] = RIEN, c[t] = MASQUE;
             e[P] = DEBUT;
             for (int k = 0; k < lt[b]->n; k++) {
-                e[P + 1 + k] = lt[b]->jetons[k];
+                // un caractère précédent sur 4 est caché : impossible de deviner la suite, il faut lire l'image
+                e[P + 1 + k] = rand() % 4 ? lt[b]->jetons[k] : RIEN;
                 c[P + k] = lt[b]->jetons[k];
             }
             c[P + lt[b]->n] = FIN;
@@ -351,7 +381,7 @@ int entrainer_ecriture(double heures, const char *taille, int lot) {
             reseau_sauver(r, FICHIER_YEUX);
             dernier_save = horloge();
         }
-        if (horloge() - derniere_mesure > 1800) {
+        if (horloge() - derniere_mesure > 900) {
             mesurer(r, 30, 2);
             derniere_mesure = horloge();
         }
