@@ -571,3 +571,113 @@ Cours_Magistral_Ch2_p9_L17.png	CVU sur $I\Rightarrow$ CVLU sur $I\Rightarrow$ CV
 Cours_Magistral_Ch2_p10_L1.png	III Théorème d'interversions des suites de fonctions
 Cours_Magistral_Ch2_p10_L2.png	$(f_n)$ une suite de $X\rightarrow\mathbb{K}$ et $f$ sa limite simple :
 Cours_Magistral_Ch2_p10_L3.png	* Pour $a\in X$ : $\lim_{x\rightarrow a}\lim_{n\rightarrow+\infty}f_n(x)\stackrel{?}{=}\lim_{n\rightarrow+\infty}\lim_{x\rightarrow a}f_n(x)=\lim_{x\rightarrow a}f(x)$
+Cours_Magistral_Ch2_p10_L4.png	* $\lim\int_I f_n(x)dx\stackrel{?}{=}\int_I\lim f_n(x)dx=\int_I f(x)dx$
+Cours_Magistral_Ch2_p10_L6.png	1) Théorème d'interversion limite-limite
+Cours_Magistral_Ch2_p10_L7.png	Thm : Soient $a\in\bar{X}$, $(f_n)$ une suite de fonction de $X$ dans $\mathbb{K}$ et
+Cours_Magistral_Ch2_p10_L8.png	$f:X\rightarrow\mathbb{K}$
+Cours_Magistral_Ch2_p10_L10.png	$\lim_{x\rightarrow a}f_n(x)=l_n$
+Cours_Magistral_Ch2_p10_L11.png	* La suite $(f_n)$ cvu sur $X$ vers $f$.
+Cours_Magistral_Ch2_p10_L12.png	Alors $f$ admet une limite quand $x\rightarrow a$ et
+Cours_Magistral_Ch2_p10_L13.png	$(\lim_{n\rightarrow+\infty}l_n=)\lim_{n\rightarrow+\infty}\lim_{x\rightarrow a}f_n(x)=\lim_{x\rightarrow a}\lim_{n\rightarrow+\infty}f_n(x)(=\lim_{x\rightarrow a}f(x))$
+Cours_Magistral_Ch2_p10_L21.png	* On veut montrer que $\lim_{x\rightarrow a}f(x)=l$
+Cours_Magistral_Ch2_p11_L1.png	c'est-à-dire $\forall\varepsilon>0$ $\exists\delta>0$ tel que $|x-a|<\delta\Rightarrow|f(x)-l|\le\varepsilon$
+Cours_Magistral_Ch2_p11_L2.png	pour cela on utilise la majoration
+Cours_Magistral_Ch2_p11_L3.png	$|f(x)-l|=|f(x)+f_n(x)-l_n+l_n-l|$
+Cours_Magistral_Ch2_p11_L5.png	Or $(f_n)$ cvu sur $X$ vers $f$ donc $\forall x\in X$, $\exists N_1\in\mathbb{N}/\forall n\ge N_1$ $|f(x)-f_n(x)|\le\frac{\varepsilon}{3}$
+Cours_Magistral_Ch2_p11_L6.png	et $\lim f_n(x)=l_n$ donc $\exists\delta>0$ tel que si $|x-\delta|<\delta$ alors $|f_n(x)-l_n|\le\frac{\varepsilon}{3}$
+Cours_Magistral_Ch2_p11_L7.png	et $\lim_{n\rightarrow+\infty}l_n=l$ donc $\exists N_2\in\mathbb{N}/\forall n\ge N_2$ $|l_n-l|\le\frac{\varepsilon}{3}$
+Cours_Magistral_Ch2_p11_L9.png	$\forall\varepsilon>0$, $\forall n\ge\max(N_1,N_2)$ et $\forall x\in X$ tq $|x-a|<\delta$ on a
+Cours_Magistral_Ch2_p11_L10.png	$|f(x)-l|\le\frac{\varepsilon}{3}+\frac{\varepsilon}{3}+\frac{\varepsilon}{3}=\varepsilon$ donc $\lim f(x)=l$.
+Cours_Magistral_Ch2_p11_L11.png	Exemple :
+Cours_Magistral_Ch2_p11_L12.png	* la suite $f_n:x\rightarrow e^{x-\frac{1}{n}}$ sur $]0,1]$
+Cours_Magistral_Ch2_p11_L13.png	On a : * $(f_n)$ cvu sur $]0,1]$ vers $f:x\rightarrow e^x$
+Cours_Magistral_Ch2_p11_L14.png	* $\forall n\in\mathbb{N}$, $\lim_{x\rightarrow0}f_n(x)=f_n(0)=e^{0-\frac{1}{n}}=e^{-\frac{1}{n}}$
+Cours_Magistral_Ch2_p11_L15.png	donc par le théorème d'interversion limite-limite :
+Cours_Magistral_Ch2_p11_L16.png	$\lim_{n\rightarrow+\infty}\lim_{x\rightarrow0}f_n=\lim_{n\rightarrow+\infty}e^{-\frac{1}{n}}=1=\lim_{x\rightarrow0}f(x)=\lim_{x\rightarrow0}\lim_{n\rightarrow+\infty}f_n(x)$
+Cours_Magistral_Ch2_p11_L17.png	* la suite $f_n:x\rightarrow x^n$ sur $[0,1]$, $a=1$
+Cours_Magistral_Ch2_p11_L18.png	On a $(f_n)$ cvs sur $[0,1]$ vers $f:x\rightarrow$ 0 si $0\le x<1$ 1 si $x=1$
+Cours_Magistral_Ch2_p11_L19.png	La convergence n'est pas uniforme, le théorème ne s'applique
+Cours_Magistral_Ch2_p12_L1.png	$\lim\lim f_n(x)=\lim f(x)=\lim0=0$
+Cours_Magistral_Ch2_p12_L3.png	Si * Toutes les $f_n$ sont continues en $x=a$
+Cours_Magistral_Ch2_p12_L4.png	* La suite $(f_n)$ cvu sur $X$ vers $f$
+Cours_Magistral_Ch2_p12_L5.png	Alors $f$ est continue en $a$.
+Cours_Magistral_Ch2_p12_L6.png	Preuve : déjà écrite dans la preuve précédente puisque
+Cours_Magistral_Ch2_p12_L7.png	$f$ est continue en $a\Leftrightarrow\forall\varepsilon>0,\exists\delta>0$ tq si $|x-a|\le\delta$ alors
+Cours_Magistral_Ch2_p12_L8.png	$|f(x)-f(a)|\le\varepsilon$
+Cours_Magistral_Ch2_p12_L9.png	Théorème : (continuité de la limite)
+Cours_Magistral_Ch2_p12_L10.png	Soient $f_n:X\rightarrow\mathbb{K}$ et $f:X\rightarrow\mathbb{K}$.
+Cours_Magistral_Ch2_p12_L11.png	Si * toutes les $f_n$ sont continues sur $X$
+Cours_Magistral_Ch2_p12_L12.png	* $(f_n)$ cvu sur $X$ vers $f$
+Cours_Magistral_Ch2_p12_L13.png	alors $f$ est continue sur $X$.
+Cours_Magistral_Ch2_p12_L14.png	Contraposée :
+Cours_Magistral_Ch2_p12_L15.png	Soient $f_n:X\rightarrow\mathbb{K}$ tq $(f_n)$ cvs sur $X$ vers $f$
+Cours_Magistral_Ch2_p12_L16.png	Si * Toutes les $f_n$ sont continues sur $X$
+Cours_Magistral_Ch2_p12_L17.png	* $f$ est discontinue sur $X$
+Cours_Magistral_Ch2_p12_L18.png	Alors $(f_n)$ ne cvu pas sur $X$ vers $f$.
+Cours_Magistral_Ch2_p12_L19.png	Une suite $(f_n)$ de fonction discontinue peut cvu vers
+Cours_Magistral_Ch2_p13_L1.png	Exemple : $f:[0,2]\rightarrow\mathbb{R}$ $x\rightarrow\lfloor x\rfloor+\frac{1}{n}$
+Cours_Magistral_Ch2_p13_L2.png	Corollaire : Soient $f_n:X\rightarrow\mathbb{K}$ et $f:x\rightarrow\mathbb{K}$.
+Cours_Magistral_Ch2_p13_L3.png	Si : * Toutes les $f_n$ sont $\mathcal{C}^0$ sur $X$
+Cours_Magistral_Ch2_p13_L4.png	* $(f_n)$ cvlu sur $X$ vers $f$
+Cours_Magistral_Ch2_p13_L5.png	Alors $f$ est continue sur $X$.
+Cours_Magistral_Ch2_p13_L6.png	2) Théorème d'interversion limite-intégrale
+Cours_Magistral_Ch2_p13_L7.png	Théorème : Soient $[a,b]\subset\mathbb{R}$, $(f_n)$ une suite de fonction
+Cours_Magistral_Ch2_p13_L8.png	de $[a,b]$ dans $\mathbb{K}$ et $f:[a,b]\rightarrow\mathbb{K}$
+Cours_Magistral_Ch2_p13_L9.png	Si : * Toutes les $f_n$ sont continues sur $[a,b]$,
+Cours_Magistral_Ch2_p13_L10.png	* $(f_n)$ cvu sur $[a,b]$ vers $f$
+Cours_Magistral_Ch2_p13_L12.png	Preuve : Soient $f_n:[a,b]\rightarrow\mathbb{K}$ continues et $f:[a,b]$ vers $f$.
+Cours_Magistral_Ch2_p13_L13.png	Par le corollaire de théorème d'interversion limite-limite,
+Cours_Magistral_Ch2_p13_L18.png	Exemple : $f_n:[0,1]\rightarrow\mathbb{R}$ $x\rightarrow xe^{\frac{x}{n}}$
+Cours_Magistral_Ch2_p14_L2.png	Pour tout $n\ge1$, $f_n$ est continue sur $[0,1]$ et
+Cours_Magistral_Ch2_p14_L4.png	$=ne^{\frac{1}{n}}-n^2e^{\frac{1}{n}}+n^2$
+Cours_Magistral_Ch2_p14_L15.png	ainsi $\lim\sup|f_n(x)-f(x)|=0$ : $(f_n)$ cvu sur $[0,1]$ vers $f:x\rightarrow x$
+Cours_Magistral_Ch2_p14_L16.png	Par le théorème d'interversion lim $\int$ : $\lim\int f_n(x)dx=\int_a^b x\,dx$
+Cours_Magistral_Ch2_p14_L17.png	$=[\frac{1}{2}x^2]_0^1=\frac{1}{2}$
+Cours_Magistral_Ch2_p15_L1.png	2) Interversion limite-intégrale
+Cours_Magistral_Ch2_p15_L2.png	Thm : Soient $(f_n)$ suite de fonction de $[a,b]\rightarrow\mathbb{K}$
+Cours_Magistral_Ch2_p15_L3.png	et $f:[a,b]\rightarrow\mathbb{K}$
+Cours_Magistral_Ch2_p15_L4.png	Si *) Toutes les $f_n$ sont continues sur $[a,b]$
+Cours_Magistral_Ch2_p15_L5.png	*) $(f_n)$ cvu sur $[a,b]$ vers $f$
+Cours_Magistral_Ch2_p15_L7.png	Exemple :
+Cours_Magistral_Ch2_p15_L8.png	*) Calcule $\lim\int^1xe^{\frac{x}{n}}dx$
+Cours_Magistral_Ch2_p15_L9.png	*) Contre-exemple $f_n:[0,1]\rightarrow\mathbb{R}$ $x\rightarrow n^2xe^{-nx}$
+Cours_Magistral_Ch2_p15_L10.png	Étude de cvs sur $[0,1]$ :
+Cours_Magistral_Ch2_p15_L11.png	$\forall x\in]0,1]$, $\lim_{n\rightarrow+\infty}f_n(x)=\lim_{n\rightarrow+\infty}n^2xe^{-nx}=0$ car $n^2<<e^{-nx}$
+Cours_Magistral_Ch2_p15_L12.png	Pour $x=0$ $\lim_{n\rightarrow+\infty}f_n(0)=\lim_{n\rightarrow+\infty}0=0$
+Cours_Magistral_Ch2_p15_L13.png	Donc $(f_n)$ cvs sur $[0,1]$ vers $f:x\rightarrow0$.
+Cours_Magistral_Ch2_p15_L14.png	Étude de cvu sur $[0,1]$ :
+Cours_Magistral_Ch2_p15_L16.png	Pour $n\ge0$ fixé, on remarque que avec $x=\frac{1}{n}\in[0,1]$ on
+Cours_Magistral_Ch2_p15_L17.png	a $\sup|f_n(x)-f(x)|\ge|f_n(\frac{1}{n})-0|=n^2\frac{1}{n}e^{-n\frac{1}{n}}=ne^{-1}$
+Cours_Magistral_Ch2_p15_L18.png	Donc $\lim_{n\rightarrow+\infty}\sup|f_n(x)-f(x)|\ge\lim_{n\rightarrow+\infty}ne^{-1}=+\infty$
+Cours_Magistral_Ch2_p15_L19.png	et on en déduit que $(f_n)$ ne cvu pas sur $[0,1]$ vers $f$.
+Cours_Magistral_Ch2_p15_L20.png	Calcul des intégrales :
+Cours_Magistral_Ch2_p15_L21.png	$\forall n\in\mathbb{N}$, $\int_0^1f_n(x)dx=\int_0^1n^2xe^{-nx}dx=n^2([x\frac{e^{-nx}}{-n}]_0^1+\int_0^1\frac{1}{n}e^{-nx}dx)$
+Cours_Magistral_Ch2_p16_L1.png	$=-ne^{-n}-e^{-n}+1$
+Cours_Magistral_Ch2_p16_L3.png	Remarque : Le théorème donne une condition suffisante
+Cours_Magistral_Ch2_p16_L4.png	pour l'intervention : " Si $f_n$ continue + cvu alors $\lim\int=\int\lim$ "
+Cours_Magistral_Ch2_p16_L5.png	La condition n'est pas nécessaire.
+Cours_Magistral_Ch2_p16_L6.png	Exemple : $f_n:[0,1]\rightarrow\mathbb{R}$ $x\rightarrow nxe^{-nx}$
+Cours_Magistral_Ch2_p16_L10.png	Preuve : Avec le $x_0$ de la 3° hypothèse, on con
+Cours_Magistral_Ch2_p17_L4.png	Par le théorème fondamental de l'Analyse
+Cours_Magistral_Ch2_p17_L6.png	$\forall n\in\mathbb{N}$ on peut écrire $f_n$ comme $f_n(x)=f_n(x_0)+\int_{x_0}^{x}f_n'(t)dt$
+Cours_Magistral_Ch2_p17_L8.png	On en déduit que, $\forall x\in[a,b]$
+Cours_Magistral_Ch2_p17_L9.png	$|f_n(x)-f(x)|=|f_n(x_0)+\int_{x_0}^{x}f_n'(t)dt-C-\int_{x_0}^{x}g(t)dt$
+Cours_Magistral_Ch2_p17_L10.png	$\le|f_n(x_0)-C|+\int_{x_0}^{x}|f_n'(t)-f(t)|dt$
+Cours_Magistral_Ch2_p17_L11.png	$\le|f_n(x_0)-C|+\sup|f_n'(t)-f(t)|\times|x-x_0|$
+Cours_Magistral_Ch2_p17_L12.png	comme $x$ et $x_0\in[a,b]$, $|x-x_0|\le b-a$
+Cours_Magistral_Ch2_p17_L13.png	donc on obtient $\sup|$
+Cours_Magistral_Ch2_p18_L1.png	Etude de cv de $(f_n')$ sur $[0,1]$ :
+Cours_Magistral_Ch2_p18_L2.png	cvs sur $[0,1]$ : $\forall x\in[0,1]$, $\lim_{n\rightarrow+\infty}f_n'(x)=\lim_{n\rightarrow+\infty}\frac{n}{n^2+x^2}=0$
+Cours_Magistral_Ch2_p18_L14.png	*) contre-exemple (sans cvu)
+Cours_Magistral_Ch2_p18_L15.png	$f_n:[-1,1]\rightarrow\mathbb{R}$ $x\rightarrow\sqrt{x^2+\frac{1}{n}}$
+Cours_Magistral_Ch2_p18_L16.png	*) toutes les $f_n$ sont $\mathcal{C}^1$ car $u\rightarrow\sqrt{u}$ est $\mathcal{C}^1$ sur $\mathbb{R}_+^*$
+Cours_Magistral_Ch2_p18_L17.png	et $x^3+\frac{1}{n}>0$ $\forall n\ge1$
+Cours_Magistral_Ch2_p18_L18.png	*) pour $n\ge1$ et $x\in[-1,1]$ : $f_n'(x)=\frac{2x}{2\sqrt{x^2+\frac{1}{n}}}=\frac{x}{\sqrt{x^2+\frac{1}{n}}}$
+Cours_Magistral_Ch2_p18_L19.png	- CVS de $(f_n')$ sur $[-1,1]$
+Cours_Magistral_Ch2_p19_L2.png	Pour $x=0$, $\lim f_n'(0)=0$
+Cours_Magistral_Ch2_p19_L7.png	n'est pas uniforme. $\rightarrow$ le théorème ne s'applique pas
+Cours_Magistral_Ch2_p19_L8.png	et en effet $(f_n)$ cvs sur $[-1,1]$ vers $f:x\rightarrow|x|$ et
+Cours_Magistral_Ch2_p19_L9.png	$f$ n'est pas $\mathcal{C}^1$ sur $[-1,1]$.
+Cours_Magistral_Ch2_p19_L10.png	*) Contre-exemple :
+Cours_Magistral_Ch2_p19_L11.png	$f_n:[0,1]\rightarrow\mathbb{R}$ $x\rightarrow n$
+Cours_Magistral_Ch2_p19_L12.png	toutes les $f_n$
