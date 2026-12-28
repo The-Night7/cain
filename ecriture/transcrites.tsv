@@ -1155,3 +1155,175 @@ S-SER-01_p2_L6.png	La série dvg
 S-SER-01_p2_L7.png	Exercice 2
 S-SER-01_p2_L8.png	Pas fait
 S-SER-01_p2_L9.png	Exercice 3
+S-SER-01_p2_L11.png	Donc $u_n$ et $v_n$ sont équivalents donc de même nature
+S-SER-01_p2_L12.png	par définition.
+S-SER-01_p2_L13.png	3. Exercices pas faits
+S-SER-01B_p1_L1.png	1. (1) Riemann : $\alpha>1$ cv $\alpha<1$ dv $\alpha=1$ incertains
+S-SER-01B_p1_L2.png	(2) JSP
+S-SER-01B_p1_L3.png	(3) Convergence vers $f$ pour $|f_n|$ terme général.
+S-SER-01B_p1_L4.png	Une fonction positive convergente absolument
+S-SER-01B_p1_L5.png	alors elle converge simplement.
+S-SER-01B_p1_L6.png	Une suite de fonction / série peut converger absolumt
+S-SER-01B_p1_L7.png	mais pas absolument.
+S-SER-01B_p1_L8.png	2. TD1 Ex 3
+S-SER-01B_p1_L9.png	$(u_n)$ et $v_n=\frac{u_n}{1+u_n}\Rightarrow u_n=\frac{v_n}{1-v_n}$
+S-SER-01B_p1_L10.png	Si $\sum u_n$ converge alors $u_n\xrightarrow{n\rightarrow+\infty}0$.
+S-SER-01B_p1_L12.png	d'équivalence que $\sum v_n$ converge.
+S-SER-01B_p1_L13.png	Si $\sum v_n$ converge alors $v_n\xrightarrow{n\rightarrow+\infty}0$ or
+S-SER-01B_p1_L15.png	positifs on peut conclure que $\sum u_n$ cv.
+S-SER-01B_p1_L16.png	3. TD1 Exercice 2
+S-SER-01B_p1_L17.png	1. $\sum_{n\ge1}\frac{n^2+1}{n^2}$ avec $f_n=\frac{n^2+1}{n^2}=1+\frac{1}{n^2}$
+S-SER-01B_p2_L1.png	2. $\sum_{n\ge1}\frac{2}{\sqrt{n}}$ avec $f_n=\frac{2}{\sqrt{n}}\xrightarrow{n\rightarrow+\infty}0$
+S-SER-01B_p2_L2.png	Or la série est équivalente à une série de Riemann
+S-SER-01B_p2_L3.png	divergente avec $\alpha=\frac{1}{2}<1$.
+S-SER-01B_p2_L4.png	Donc $\sum f_n$ dv.
+S-SER-01B_p2_L6.png	$\lim_{n\rightarrow+\infty}f_n=0$ $\frac{16+\frac{1}{n^4}}{343n^2+\frac{1}{n^4}}\sim_{n\rightarrow+\infty}\frac{16}{343}\times\frac{1}{n^2}$
+S-SER-01B_p2_L7.png	$\sum_{n\in\mathbb{N}}f_n$ équivaut à une série de Riemann convergente
+S-SER-01B_p2_L8.png	$\alpha=2>1$ donc la série converge.
+S-SER-01B_p2_L11.png	$=1+o(1)\neq0$
+S-SER-01B_p2_L12.png	la série diverge
+S-SER-01B_p2_L14.png	J'applique la règle de Cauchy :
+S-SER-01B_p2_L15.png	$\sqrt[n]{f_n}=\sqrt[n]{\frac{1}{(\ln(n))^n}}=\frac{1}{\ln(n)}\xrightarrow{n\rightarrow+\infty}0<1$ la série
+S-SER-01B_p2_L17.png	6. $\sum_{n\in\mathbb{N}}\ln(1+e^{-n})$ avec $f_n=\ln(1+e^{-n})$
+S-SER-01B_p2_L18.png	$f_n\sim e^{-n}=\frac{1}{e^n}$ une série géométrique de raison $]-1,1[$
+S-SER-01B_p3_L1.png	La série converge.
+S-SER-01B_p3_L3.png	1. $u_n=\frac{1}{n(n+1)}$ $\lim_{n\rightarrow+\infty}\frac{1}{n(n+1)}=0$
+S-SER-01B_p3_L4.png	donc $u_n$ converge.
+S-SER-01B_p3_L6.png	donc $u_n$ converge.
+S-SER-01B_p3_L7.png	3. $u_n=\frac{2n-1}{n(n^2-4)}=\frac{2-\frac{1}{n}}{n^2-4}$ $\lim_{n\rightarrow+\infty}u_n=0$
+S-SER-01B_p3_L8.png	donc $u_n$ converge.
+S-SER-01B_p3_L9.png	4. $u_n=\ln(1-\frac{1}{(n+2)^2})\sim\frac{1}{(n+2)^2}\longrightarrow0$
+S-SER-01B_p3_L10.png	donc $u_n$ converge.
+S-SER-01B_p3_L11.png	4. TD1 Exercice 8
+S-SER-02_p1_L1.png	1. La convergence simple :
+S-SER-02_p1_L2.png	$\exists n_0\in\mathbb{N},\forall n>n_0$, $\lim_{n\rightarrow+\infty}f_n=f\Rightarrow f_n\xrightarrow{n\rightarrow+\infty}f$
+S-SER-02_p1_L3.png	et $f_n$ $\mathcal{C}^0$.
+S-SER-02_p1_L4.png	La convergence uniforme :
+S-SER-02_p1_L6.png	Pour étudier $(f_n)$ il faut d'abord vérifier le
+S-SER-02_p1_L7.png	terme nul puis l'homogénéité et la limite.
+S-SER-02_p1_L8.png	$\|f_n-f\|_\infty$ doit tendre vers $0$ pour $f$ limite de $f_n$ en $n\rightarrow+\infty$.
+S-SER-02_p1_L9.png	2. 1) $f_1(x)=\frac{1-x^n}{1+x^{2n}}$ sur $E=[0,1]$ puis sur $E=[0,a]$ où $a\in]0,1[$
+S-SER-02_p1_L10.png	$\lim_{n\rightarrow+\infty}f_n(x)=\lim_{n\rightarrow+\infty}\frac{1-x^n}{1+x^{2n}}=\lim_{n\rightarrow+\infty}\frac{-x^n}{x^{2n}}=\lim_{n\rightarrow+\infty}-\frac{1}{x^2}=-\frac{1}{x^2}$
+S-SER-02_p1_L11.png	$f(x)=-\frac{1}{x^2}$ donc $f_n\xrightarrow{cvs}f:x\longrightarrow-\frac{1}{x^2}$
+S-SER-02_p1_L13.png	2) $f_n(x)=e^{-nx^2}\sin(nx^2)$ sur $E=[0,1]$ puis sur $E=[a,1]$
+S-SER-02_p1_L14.png	où $a\in]0,1[$.
+S-SER-02_p1_L15.png	$\lim_{n\rightarrow+\infty}f_n=\lim_{n\rightarrow+\infty}e^{-nx^2}=0$ $f(x)=0$
+S-SER-02_p1_L16.png	Donc $f_n\xrightarrow{cvs}f=0$
+S-SER-02_p1_L17.png	$\|f_n-f\|_\infty\xrightarrow{n\rightarrow+\infty}0$
+S-SER-02_p1_L18.png	3) $f_n(x)=\sin^n(x)$ sur $E=[0,\frac{\pi}{2}]$, puis sur $E=[0,a]$ où
+S-SER-02_p1_L19.png	$a\in]0,\frac{\pi}{2}[$
+S-SER-02_p2_L1.png	$\lim_{n\rightarrow+\infty}f_n=\lim_{n\rightarrow+\infty}\sin^n(x)\le1$
+S-SER-02_p2_L3.png	$\Leftrightarrow$ $1\ge\sin^n(x)\ge(-1)^n$
+S-SER-02_p2_L4.png	Donc $f(x)=1$ avec $f_n\xrightarrow{cvs}f$
+S-SER-02_p2_L7.png	$f_n(x)\xrightarrow{n\rightarrow+\infty}0=f(x)$
+S-SER-02_p2_L9.png	$f_n$ est $\mathcal{C}^0$
+S-SER-02_p2_L10.png	Puisque $f_n(x)\longrightarrow0$ alors $\sum f_n\xrightarrow{cvs}0$
+S-SER-02_p2_L12.png	2) $u_n=\frac{n!}{n^n}3^n$ avec $a_n=\frac{n!}{n^n}$
+S-SER-02_p2_L13.png	$a_n\longrightarrow0\Rightarrow R=+\infty$ ?
+S-SER-03_p1_L1.png	1. la convergence simple d'une suite implique qu'elle tends
+S-SER-03_p1_L2.png	vers $0$.
+S-SER-03_p1_L3.png	la convergence uniforme d'une suite implique la convergence
+S-SER-03_p1_L5.png	la convergence simple des séries implique qu'elle tend
+S-SER-03_p1_L6.png	vers $0$.
+S-SER-03_p1_L7.png	la convergence normale des séries implique qu'elle tend
+S-SER-03_p1_L8.png	vers $0$, est continue, différentiable.
+S-SER-03_p1_L9.png	pour la classe $\mathcal{C}^1$ il faut prouver la différentiabilité
+S-SER-03_p1_L10.png	de la fonction.
+S-SER-03_p1_L11.png	pour le rayon de convergence c'est l'inverse de la
+S-SER-03_p1_L13.png	2. TD3 Exercice 1
+S-SER-03_p1_L14.png	1. $f_n(x)=xe^{-nx^2}$ $\lim_{n\rightarrow+\infty}f_n=0$
+S-SER-03_p1_L15.png	JSP
+S-SER-03_p1_L16.png	2. JSP
+S-SER-03_p1_L17.png	$X$
+S-SER-03_p1_L18.png	TD3 Exercice 2
+S-SER-03_p1_L19.png	2. $f_n(x)=\frac{1}{n^2+x^2}$ sur $E=\mathbb{R}$ $\sum_{n\ge1}f_n$.
+S-SER-03_p2_L1.png	Donc $\|f_n\|_\infty=\frac{1}{x^2}$
+S-SER-03_p2_L2.png	$\sum_{n\ge1}\frac{1}{x^2}$ est divergente (somme de termes positifs non nuls)
+S-SER-03_p2_L3.png	5. $\sum_{n\ge0}f_n$ avec $f_n(x)=nx^2e^{-x\sqrt{n}}$ sur $E=\mathbb{R}$
+S-SER-03_p2_L4.png	$\|f_n\|_\infty=\sup_{n\ge1}(f_n(x))=0$ par CC
+S-SER-03_p2_L5.png	$\sum_{n\ge0}0$ est nul et donc constant
+S-SER-03_p2_L9.png	3. Je ne les ais pas
+S-SER-03_p2_L10.png	4. $\sum\frac{\sin(nx)}{n^2}$ avec $f_n(x)=\frac{\sin(nx)}{n^2}$
+S-SER-03_p2_L11.png	$1\ge\sin(nx)\ge-1$
+S-SER-03_p2_L12.png	$\frac{1}{n^2}\ge\frac{\sin(nx)}{n^2}\ge-\frac{1}{n^2}$
+S-SER-03_p2_L14.png	donc $f_n(x)\xrightarrow{n\rightarrow+\infty}0$.
+S-SER-03_p2_L16.png	est continue et différentiable. Elle converge normalement
+TD0_Series_p1_L1.png	TD0 - Rappels
+TD0_Series_p1_L7.png	$\frac{\ln(t)-\ln(1)}{t-1}$ ← formule de la dérivée $\Rightarrow\ln'(1)$
+TD0_Series_p1_L8.png	or $\ln'(x)=\frac{1}{x}$ donc $\ln'(1)=1$
+TD0_Series_p1_L12.png	Quand $x\rightarrow+\infty$, le terme $\frac{x}{2}$ grandit beaucoup plus vite que
+TD0_Series_p1_L13.png	$\sqrt{x}$ (une droite bat toujours une racine). Donc $\sqrt{x}-\frac{x}{2}\rightarrow-\infty$.
+TD0_Series_p1_L14.png	$\ln(x)\rightarrow+\infty$ multiplié par quelque chose qui tend vers $-\infty$ :
+TD0_Series_p1_L15.png	le produit tend vers $-\infty$. L'exposant part donc vers $-\infty$.
+TD0_Series_p1_L16.png	$e^{-\infty}=0$
+TD0_Series_p2_L2.png	4. $\lim_{x\rightarrow0^+}\frac{1}{x}+\frac{1}{1-e^x}=\lim_{x\rightarrow0^+}\frac{1-e^x+x}{x(1-e^x)}$
+TD0_Series_p2_L3.png	Rappel : DL en $0$ : $e^x=\sum_{k=0}^n\frac{x^k}{k!}+o(x^n)$
+TD0_Series_p2_L4.png	$=1+x+\frac{x^2}{2}+o(x^2)$
+TD0_Series_p2_L6.png	$=\lim_{x\rightarrow0^+}\frac{-\frac{x^2}{2}+o(x^2)}{-x^2+o(x^2)}=\frac{1}{2}$
+TD0_Series_p2_L7.png	6. $\lim_{x\rightarrow0^+}\frac{1}{1-x^x}+\frac{1}{x\ln(x)}$
+TD0_Series_p2_L8.png	Soit $u=x\ln(x)$ nous avons : $x^x=e^{x\ln(x)}=e^u$
+TD0_Series_p2_L14.png	On multiplie et divise par $\sqrt{x+\sqrt{x}}+\sqrt{x}$ :
+TD0_Series_p2_L16.png	$=\lim_{x\rightarrow+\infty}\frac{\sqrt{x}}{\sqrt{x+\sqrt{x}}+\sqrt{x}}$
+TD0_Series_p3_L1.png	$=\lim_{x\rightarrow+\infty}\sqrt{x}(\sqrt{1+\frac{1}{\sqrt{x}}}-1)\sim_{+\infty}\sqrt{x}\cdot\frac{1}{2\sqrt{x}}$
+TD0_Series_p3_L2.png	$=\frac{1}{2}$
+TD0_Series_p4_L6.png	$x+\sin x\sim_0x+x=2x$
+TD0_Series_p4_L8.png	$x+\sin x\sim_{+\infty}x$
+TD0_Series_p4_L12.png	3. En $0^+$ : $\tan x\sim x$ donc $\tan x=x\cdot(1+\varepsilon)$ avec $\varepsilon\rightarrow0$
+TD0_Series_p4_L13.png	Alors $\ln(\tan x)=\ln x+\ln(1+\varepsilon)$. Le terme $\ln(1+\varepsilon)\rightarrow0$
+TD0_Series_p4_L14.png	est fini, alors que $\ln x\rightarrow-\infty$ : le terme qui explose
+TD0_Series_p4_L15.png	l'emporte. NON (enfin oui mais l'équivalent c'est $\ln(x)$ pas $-\infty$)
+TD0_Series_p4_L16.png	En $\pi/4$ : On pose $x=\frac{\pi}{4}+h$ avec $h\rightarrow0$. On utilise le
+TD0_Series_p4_L17.png	nombre dérivée comme à l'exo 1.2 :
+TD0_Series_p4_L18.png	$\tan(\frac{\pi}{4}+h)\approx\tan(\frac{\pi}{4})+h\cdot\tan'(\frac{\pi}{4})$
+TD0_Series_p4_L20.png	Donc $\tan(\frac{\pi}{4}+h)\approx1+2h$
+TD0_Series_p4_L21.png	$\ln(1+2h)\sim2h$ (équivalent usuel $\ln(1+u)\sim u$ avec $u=2h$)
+TD0_Series_p4_L22.png	$\ln(\tan x)\sim2(x-\frac{\pi}{4})$
+TD0_Series_p5_L1.png	En $\frac{\pi}{4}$ : On sait que la formule de Taylor Young :
+TD0_Series_p5_L4.png	$\tan(\frac{\pi}{4})=1$ et $\ln(1)=0$
+TD0_Series_p5_L5.png	On pose $f(x)=\ln(\tan(x))$ de classe $\mathcal{C}^1$ :
+TD0_Series_p5_L6.png	D'après Taylor-Young : $f(x)=f(\frac{\pi}{4})+f'(\frac{\pi}{4})(x-\frac{\pi}{4})+o(x-\frac{\pi}{4})$
+TD0_Series_p5_L7.png	$f(x)=0+2(x-\frac{\pi}{4})+o((x-\frac{\pi}{4}))$
+TD0_Series_p5_L8.png	Ainsi : $\ln(\tan(x))\sim_{\frac{\pi}{4}}2x-\frac{\pi}{2}$
+TD0_Series_p6_L1.png	4. $\frac{1}{x}-\frac{\cos x}{\sin x}=\frac{\sin x-x\cos x}{x\sin x}$
+TD0_Series_p6_L2.png	$\sin x-x\cos x=(x-\frac{x^3}{6})-(x-\frac{x^3}{2})=\frac{x^3}{2}-\frac{x^3}{6}=\frac{x^3}{3}$
+TD0_Series_p6_L3.png	$x\sin x\sim x\cdot x=x^2$
+TD0_Series_p6_L4.png	on divise : $\frac{\frac{x^3}{3}}{x^2}=\frac{x}{3}$
+TD0_Series_p6_L5.png	$\frac{1}{x}-\frac{1}{\tan(x)}\sim\frac{x}{3}$
+TD0_Series_p6_L6.png	5) $\sqrt{x^2+x}-\sqrt[3]{x^3+2x^2}$
+TD0_Series_p6_L7.png	en $0^+$ :
+TD0_Series_p6_L8.png	$\sqrt{x^2+x}=\sqrt{x(x+1)}=\sqrt{x}\cdot(x+1)^{\frac{1}{2}}=\sqrt{x}(1+\frac{1}{2}x+o(x))$
+TD0_Series_p6_L9.png	$\sqrt[3]{x^3+2x^2}=\sqrt[3]{2x^2(\frac{x}{2}+1)}=(2x^2)^{\frac{1}{3}}\cdot(1+\frac{x}{6}+o(x))$
+TD0_Series_p6_L10.png	$f(x)=\sqrt{x}(1+\frac{1}{2}x+o(x))-(2x^2)^{\frac{1}{3}}(1+\frac{x}{6}+o(x))$
+TD0_Series_p6_L11.png	$f(x)\sim_0\sqrt{x}$
+TD0_Series_p6_L12.png	en $+\infty$ :
+TD0_Series_p6_L13.png	$f(x)=\sqrt{x^2(1+\frac{1}{x})}-\sqrt[3]{x^3(1+\frac{2}{x})}=x(1+\frac{1}{x})^{\frac{1}{2}}-x(1+\frac{2}{x})^{\frac{1}{3}}$
+TD0_Series_p6_L14.png	$=x((1+\frac{1}{x})^{\frac{1}{2}}-(1+\frac{2}{x})^{\frac{1}{3}})$
+TD0_Series_p6_L16.png	$=x(-\frac{1}{6x}+o(\frac{1}{x}))=-\frac{1}{6}+o(1)$
+TD0_Series_p6_L17.png	$f(x)\sim_{+\infty}-\frac{1}{6}$
+TD0_Series_p7_L4.png	1. $f_1:x\rightarrow\frac{\ln(1+x^2)}{x\arctan(x)}$
+TD0_Series_p7_L5.png	$\ln(1+x^2)\sim_0x^2$
+TD0_Series_p7_L6.png	$x\arctan(x)\sim_0x^2$
+TD0_Series_p7_L7.png	$f(x)\sim_01$
+TD0_Series_p7_L8.png	2. $f_2:x\rightarrow\frac{1-ch(x)}{1-\cos(x)}$
+TD0_Series_p7_L9.png	$1-\cos(x)\sim_0\frac{x^2}{2}$
+TD0_Series_p7_L10.png	$1-ch(x)\sim_0-\frac{x^2}{2}$.
+TD0_Series_p7_L11.png	Donc $f_2(x)\sim_0-1$
+TD0_Series_p7_L12.png	3. $f_3:x\rightarrow\frac{e^x-\cos(x)-x}{x-\ln(1+x)}$
+TD0_Series_p7_L13.png	$e^x=1+x+\frac{x^2}{2}+o(x^2)$
+TD0_Series_p7_L14.png	$\cos(x)=1-\frac{x^2}{2}+o(x^2)$
+TD0_Series_p7_L15.png	$e-\cos(x)-x=(1+x+\frac{x^2}{2}+o(x^2))-(1-\frac{x^2}{2}+o(x^2))-x$
+TD0_Series_p7_L16.png	$=x^2+o(x^2)$
+TD0_Series_p7_L17.png	$\Rightarrow e^x-\cos(x)-x\sim_0x^2$
+TD0_Series_p7_L18.png	$x-\ln(1+x)=x-(x-\frac{x^2}{2}+o(x^2))=\frac{x^2}{2}+o(x^2)$
+TD0_Series_p7_L19.png	$\Rightarrow x-\ln(1+x)\sim\frac{x^2}{2}$
+TD0_Series_p7_L20.png	donc $f(x)\sim_0\frac{x^2}{\frac{x^2}{2}}=2$
+TD0_Series_p8_L1.png	4. $f_4:x\rightarrow\frac{\sin^2(x)-x\ln(1+x)}{e^x+\cos(x)-\sin(x)-2}$
+TD0_Series_p8_L2.png	$\sin(x)=x-\frac{x^3}{6}+o(x^3)$
+TD0_Series_p8_L3.png	$\sin^2(x)=x^2-2\frac{x^4}{6}+o(x^4)$
+TD0_Series_p8_L4.png	$x\ln(1+x)=x^2-\frac{x^3}{2}+\frac{x^4}{3}+o(x^4)$
+TD0_Series_p8_L5.png	$\sin^2(x)-x\ln(x)=\frac{x^3}{2}-\frac{1}{3}x^4+o(x^4)$
+TD0_Series_p8_L6.png	$\sin^2(x)-x\ln(x)\sim_0\frac{x^3}{2}$
+TD0_Series_p8_L7.png	$e^x=1+x+\frac{x^2}{2}+\frac{x^3}{6}+o(x^3)$
+TD0_Series_p8_L10.png	$f_4(x)\sim_0\frac{3}{2}$
+TD0_Series_p8_L14.png	1. $u_n=\frac{e^{\frac{1}{n}}-\cos(\frac{1}{n})}{1-\sqrt{1-\frac{1}{n^2}}}\sim_{+\infty}$ ...
+TD0_Series_p8_L15.png	Posons $x=\frac{1}{n}$ avec quand $n\rightarrow+\infty$, $x\rightarrow0$
