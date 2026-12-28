@@ -2009,3 +2009,74 @@ TD_Analyse_dans_RN_p3_L13.png	Donc $\|x\|_\infty\le\|x\|_2\le\|x\|_1$
 TD_Analyse_dans_RN_p3_L14.png	$\|x\|_1\le n\|x\|_\infty$ : $\forall i$, $|x_i|\le\max_i|x_i|$, donc
 TD_Analyse_dans_RN_p3_L15.png	$\sum|x_i|\le n\max_i|x_i|$.
 TD_Analyse_dans_RN_p3_L17.png	Deux façons de conclure : (a) l'espace est de dimension finie,
+TD_Analyse_dans_RN_p4_L12.png	Commençons avec $N_1(a)=\max_{1\le i\le n}(\sum_{j=1}^n|a_{ij}|)$ :
+TD_Analyse_dans_RN_p4_L13.png	Séparation : $\max_{1\le i\le n}(\sum_{j=1}^n|a_{ij}|)=0\Rightarrow\sum_{j=1}^n|a_{ij}|=0\Rightarrow a_{ij}=0$
+TD_Analyse_dans_RN_p4_L14.png	$\Rightarrow a=0_{\mathbb{R}}$
+TD_Analyse_dans_RN_p4_L15.png	Homogénéité : $N_1(\lambda a)=\max_{1\le i\le n}(\sum_{j=1}^n|\lambda a_{ij}|)$
+TD_Analyse_dans_RN_p4_L16.png	$=\max_{1\le i\le n}(|\lambda|\sum_{j=1}^n|a_{ij}|)$
+TD_Analyse_dans_RN_p4_L17.png	$=|\lambda|\max_{1\le i\le n}(\sum_{j=1}^n|a_{ij}|)$
+TD_Analyse_dans_RN_p4_L18.png	$=|\lambda|N_1(a)$
+TD_Analyse_dans_RN_p5_L1.png	Inégalité triangulaire :
+TD_Analyse_dans_RN_p5_L2.png	$N_1(a+b)=\max_{1\le i\le n}(\sum_{j=1}^n|(a_{ij}+b_{ij})|)$
+TD_Analyse_dans_RN_p5_L4.png	$\le\max_{1\le i\le n}(\sum_{j=1}^n|a_{ij}|)+\max_{1\le i\le n}(\sum_{j=1}^n|b_{ij}|)$
+TD_Analyse_dans_RN_p5_L5.png	$\le N_1(a)+N_1(b)$
+TD_Analyse_dans_RN_p5_L6.png	$N_1$ est une norme.
+TD_Analyse_dans_RN_p5_L7.png	$N_2(a)=\sqrt{Tr(^taa)}=\sqrt{\sum_{i,k}a_{ki}^2}$
+TD_Analyse_dans_RN_p5_L10.png	$N_2(a)=0\Leftrightarrow\sqrt{\sum_{i,k}a_{ki}^2}=0$
+TD_Analyse_dans_RN_p5_L11.png	$\Leftrightarrow a_{ki}^2=0$
+TD_Analyse_dans_RN_p5_L12.png	$\Leftrightarrow a=0_{\mathbb{R}}$
+TD_Analyse_dans_RN_p5_L13.png	Homogénéité : $N_2(\lambda a)=\sqrt{\sum_{i,k}(\lambda a)_{ki}^2}$
+TD_Analyse_dans_RN_p5_L14.png	$=\sqrt{\sum_{i,k}\lambda^2a_{ki}^2}$
+TD_Analyse_dans_RN_p6_L1.png	Inégalité Triangulaire : $N_2(a+b)=\sqrt{\sum_{i,k}(a+b)^2}$
+TD_Analyse_dans_RN_p6_L2.png	$=\sqrt{\sum_{i,k}a^2+2ab+b^2}$
+TD_Analyse_dans_RN_p6_L3.png	$\le\sqrt{\sum_{i,k}a^2+\sum_{i,k}2ab+\sum_{i,k}b^2}$
+TD_Analyse_dans_RN_p6_L4.png	Je monte au carré
+TD_Analyse_dans_RN_p6_L5.png	$N_2^2(a+b)\le\sum_{i,k}a^2+\sum_{i,k}b^2+2(\sum_{i,k}a^2\times\sum_{i,k}b^2)$
+TD_Analyse_dans_RN_p6_L6.png	$\le N_2^2(a)+N_2^2(b)+2N(a)N(b)=(N_2(a)+N_2(b))^2$
+TD_Analyse_dans_RN_p6_L7.png	$N_2(a+b)\le N_2(a)+N_2(b)$
+TD_Analyse_dans_RN_p6_L15.png	$\|\cdot\|_1$ : séparation. $\int_0^1|f(x)|dx=0\Rightarrow f(x)=0$
+TD_Analyse_dans_RN_p6_L16.png	homogénéité : $\int_0^1|\lambda f(x)|dx=\int_0^1|\lambda||f(x)|dx$
+TD_Analyse_dans_RN_p6_L17.png	$=|\lambda|\int_0^1|f(x)|dx$
+TD_Analyse_dans_RN_p6_L18.png	inégalité triangulaire : $\int_0^1|f(x)+g(x)|dx=\int_0^1|f(x)|+|g(x)|dx$
+TD_Analyse_dans_RN_p6_L19.png	$=\int_0^1|f(x)|dx+\int_0^1|g(x)|dx$
+TD_Analyse_dans_RN_p6_L20.png	$\|\cdot\|_\infty$ : séparation : $\sup_{x\in[0,1]}(|f(x)|)=0\Rightarrow f(x)=0$
+TD_Analyse_dans_RN_p7_L1.png	homogénéité : $\sup_{x\in[0,1]}(|\lambda f(x)|)=\sup_{x\in[0,1]}(|\lambda||f(x)|)$
+TD_Analyse_dans_RN_p7_L2.png	$=|\lambda|\sup_{x\in[0,1]}(|f(x)|)$
+TD_Analyse_dans_RN_p7_L3.png	inégalité triangulaire : $\sup_{x\in[0,1]}(|f(x)+g(x)|)=\sup_{x\in[0,1]}(|f(x)|+|g(x)|)$
+TD_Analyse_dans_RN_p7_L4.png	$\le\sup(|f(x)|)+\sup(|g(x)|)$
+TD_Analyse_dans_RN_p7_L6.png	Non, aucune norme n'est équivalente à une autre.
+TD_Analyse_dans_RN_p7_L8.png	Il existe au moins 2 normes non équivalentes donc la dimension
+TD_Analyse_dans_RN_p7_L9.png	de $E$ n'est pas finie
+TD_Analyse_dans_RN_p7_L13.png	Soit $N(x,y)=4|x|+|y|$ :
+TD_Analyse_dans_RN_p7_L14.png	séparation : $N(x,y)=0$
+TD_Analyse_dans_RN_p7_L15.png	$\Leftrightarrow4|x|+|y|=0$
+TD_Analyse_dans_RN_p7_L16.png	$\Rightarrow x=0$ et $y=0$
+TD_Analyse_dans_RN_p7_L18.png	homogénéité : $N(\lambda x,\lambda y)=4|\lambda x|+|\lambda y|$
+TD_Analyse_dans_RN_p7_L19.png	$=4|\lambda||x|+|\lambda||y|$
+TD_Analyse_dans_RN_p7_L21.png	$=|\lambda|N(x,y)$
+TD_Analyse_dans_RN_p8_L3.png	$N((x_1,y_1)+(x_2,y_2))=4|x_1+x_2|+|y_1+y_2|$
+TD_Analyse_dans_RN_p8_L4.png	$\le4|x_1|+4|x_2|+|y_1|+|y_2|$
+TD_Analyse_dans_RN_p8_L5.png	$\le4|x_1|+|y_1|+4|x_2|+|y_2|$
+TD_Analyse_dans_RN_p8_L6.png	$\le N(x_1,y_1)+N(x_2,y_2)$
+TD_Analyse_dans_RN_p9_L1.png	$2/3$
+TD_Analyse_dans_RN_p9_L9.png	1. $\forall(x,y)\in\mathbb{R}^2$, $d_1(x,y)=0\Leftrightarrow(x-y)^2=0$
+TD_Analyse_dans_RN_p9_L10.png	$\Leftrightarrow x-y=0$
+TD_Analyse_dans_RN_p9_L11.png	$\Leftrightarrow x=y$
+TD_Analyse_dans_RN_p9_L12.png	2. $\forall(x,y)\in\mathbb{R}^2$, $d_1(x,y)=(x-y)^2$
+TD_Analyse_dans_RN_p9_L13.png	$=x^2-2xy+y^2$
+TD_Analyse_dans_RN_p9_L14.png	$=(y-x)^2=d_1(y,x)$
+TD_Analyse_dans_RN_p9_L15.png	3. Soient $a=3$, $b=1$, $c=2$ :
+TD_Analyse_dans_RN_p9_L16.png	$d_1(a,b)=(3-1)^2=4$
+TD_Analyse_dans_RN_p9_L17.png	$d_1(a,c)=(3-2)^2=1$
+TD_Analyse_dans_RN_p9_L18.png	$d_1(c,b)=(1-2)^2=1$
+TD_Analyse_dans_RN_p9_L20.png	Or $4\le2$ est faux.
+TD_Analyse_dans_RN_p9_L21.png	$d_2$ : $(x,y)\rightarrow d_2(x,y)=\sqrt{|x-y|}$
+TD_Analyse_dans_RN_p10_L1.png	1. $\forall(x,y)\in\mathbb{R}^2$, $d_2(x,y)=0\Leftrightarrow\sqrt{|x-y|}=0$
+TD_Analyse_dans_RN_p10_L2.png	$\Leftrightarrow(\sqrt{|x-y|})^2=0^2$
+TD_Analyse_dans_RN_p10_L3.png	$\Leftrightarrow|x-y|=0$
+TD_Analyse_dans_RN_p10_L4.png	$\Leftrightarrow x=y$
+TD_Analyse_dans_RN_p10_L5.png	2. $\forall(x,y)\in\mathbb{R}^2$, $d_2(x,y)=\sqrt{|x-y|}$
+TD_Analyse_dans_RN_p10_L6.png	$=\sqrt{|y-x|}$
+TD_Analyse_dans_RN_p10_L7.png	$=d_2(y,x)$
+TD_Analyse_dans_RN_p10_L9.png	$\le(|x|-|y|)^2$
+TD_Analyse_dans_RN_p10_L10.png	$\le|x|^2+|y|^2-2|x||y|$
