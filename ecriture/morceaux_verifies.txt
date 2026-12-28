@@ -1318,3 +1318,16 @@ ok	S-SER-03_p1_L1.png:1:0
 rejet	TD2_Series_p18_L16.png:6:0
 ok	TD_Analyse_dans_RN_p13_L10.png:1:0
 rejet	TD_Analyse_dans_RN_p55_L13.png:2:0
+ok	TD_Analyse_dans_RN_p68_L3.png:3
+ok	TD_Analyse_dans_RN_p60_L6.png:2:0
+ok	TD_Analyse_dans_RN_p13_L16.png:2:0
+ok	TD_Analyse_dans_RN_p60_L6.png:0:3
+ok	TD_Analyse_dans_RN_p60_L6.png:6:1
+rejet	Cours_Magistral_Ch1_p18_L20.png:1:7
+rejet	Cours_Magistral_Ch3_p3_L14.png:1:0
+rejet	TD_Analyse_dans_RN_p55_L17.png:0:3
+rejet	TD_Analyse_dans_RN_p33_L7.png:0:1
+ok	TD_Analyse_dans_RN_p60_L6.png:3:0
+rejet	Cours_Magistral_Ch1_p6_L3.png:2:1
+rejet	TD_Analyse_dans_RN_p60_L6.png:8:0
+rejet	TD_Analyse_dans_RN_p60_L6.png:2:1

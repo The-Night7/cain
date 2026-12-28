@@ -2560,3 +2560,61 @@ TD_Analyse_dans_RN_p58_L15.png	Comme $g=f\circ\varphi$, on a $f(\varphi(u,v))=h(
 TD_Analyse_dans_RN_p58_L16.png	En posant $(x,y)=\varphi(u,v)$, on a $u=x$ et $v=y-x^2$, d'où
 TD_Analyse_dans_RN_p58_L17.png	$f(x,y)=h(y-x^2)$.
 TD_Analyse_dans_RN_p58_L18.png	$f(x,y)=h(y-x^2)$ est la forme générale des solutions de $E$.
+TD_Analyse_dans_RN_p59_L6.png	1. $\partial_xf-3\partial_yf=0$ avec $(u,v)=(2x+y,3x+y)$
+TD_Analyse_dans_RN_p59_L7.png	$U=\mathbb{R}^2$
+TD_Analyse_dans_RN_p59_L8.png	Soit $g(u,v)=f(x,y)$ avec $(u,v)=(2x+y,3x+y)$
+TD_Analyse_dans_RN_p59_L10.png	$\partial_xf=\partial_ug\cdot\partial_xu+\partial_vg\partial_xv=2\frac{\partial g}{\partial u}+3\frac{\partial g}{\partial v}$
+TD_Analyse_dans_RN_p59_L11.png	$\partial_yf=\partial_ug\cdot\partial_yu+\partial_vg\cdot\partial_yv=\partial_ug+\partial_vg$
+TD_Analyse_dans_RN_p59_L12.png	Nous obtenons : $(2\partial_ug+3\partial_vg)-3(\partial_ug+\partial_vg)=0$
+TD_Analyse_dans_RN_p59_L14.png	que de $v$, soit $g(u,v)=h(v)$ pour une fct° $h$ $\mathcal{C}^1$.
+TD_Analyse_dans_RN_p59_L15.png	Ainsi $f(x,y)=h(3x+y)$ avec $h$ de classe $\mathcal{C}^1$.
+TD_Analyse_dans_RN_p60_L2.png	$(x,y)\longrightarrow(u,v)=\varphi(x,y)=(x,\frac{y}{x})$
+TD_Analyse_dans_RN_p60_L3.png	$\mathcal{C}^1$ difféomorphisme
+TD_Analyse_dans_RN_p60_L4.png	3. $\varphi$ est $\mathcal{C}^1$ sur $U$ car ses applications composantes $u(x,y)=\frac{y}{x}$
+TD_Analyse_dans_RN_p60_L5.png	et $v(x,y)=x^2+y^2$ sont $\mathcal{C}^1$ sur $U$ comme fraction rationnelle
+TD_Analyse_dans_RN_p60_L6.png	dont le dénominateur ne s'annule jamais et comme polynome
+TD_Analyse_dans_RN_p60_L7.png	respectivement
+TD_Analyse_dans_RN_p61_L2.png	Les dérivées sont $\partial_xf=\partial_ug-\frac{v}{u}\partial_vg$ et $\partial_yf=\frac{1}{u}\partial_vg$
+TD_Analyse_dans_RN_p61_L4.png	3. $x\partial_xf+y\partial_yf=\sqrt{x^4+y^4}$ $\varphi(u,v)=(\frac{y}{x},x^2+y^2)$
+TD_Analyse_dans_RN_p61_L5.png	On calcule $\partial_xf=-\frac{y}{x^2}\partial_ug+2x\partial_vg$ et $\partial_yf=\frac{1}{x}\partial_ug+2y\partial_vg$.
+TD_Analyse_dans_RN_p61_L6.png	L'edp devient $x(-\frac{y}{x^2}\partial_ug+2x\partial_vg)+y(\frac{1}{x}\partial_ug+2y\partial_vg)$
+TD_Analyse_dans_RN_p61_L8.png	$f(x,y)=h(\frac{y}{x})+\int\frac{\sqrt{x^4+y^4}}{2(x^2+y^2)}dv$
+TD_Analyse_dans_RN_p61_L9.png	4. $x\partial_xf-y\partial_yf=xy^2$ avec $(u,v)=(x,yx)$
+TD_Analyse_dans_RN_p61_L11.png	$\partial_xf=\partial_ug-\frac{v}{u^2}\partial_vg$ et $\partial_yf=\frac{1}{u}\partial_vg$
+TD_Analyse_dans_RN_p61_L12.png	L'edp devient $u(\partial_ug-\frac{v}{u^2}\partial_vg)-\frac{v}{u}\partial_vg=x(\frac{v}{x})^2=v^2/x=\frac{v^2}{u}$.
+TD_Analyse_dans_RN_p62_L1.png	TD 8 : Dérivées partielles d'ordre 2 et plus
+TD_Analyse_dans_RN_p62_L12.png	2. $f(x,y)=\sin(x+y)+\cos(x-y)$
+TD_Analyse_dans_RN_p62_L13.png	$\frac{\partial^2f}{\partial x^2}=-\sin(x+y)-\cos(x-y)$ $\frac{\partial^2f}{\partial y^2}=-\sin(x+y)-\cos(x-y)$
+TD_Analyse_dans_RN_p62_L14.png	$\frac{\partial^2f}{\partial x\partial y}=\frac{\partial^2f}{\partial y\partial x}=-\sin(x+y)+\cos(x-y)$
+TD_Analyse_dans_RN_p62_L15.png	$\partial_xf(x,y)=\cos(x+y)-\sin(x-y)$ et $\partial_yf(x,y)=\cos(x+y)+\sin(x-y)$
+TD_Analyse_dans_RN_p63_L1.png	3. $f(x,y)=(x^2+y^2)^{3/2}$
+TD_Analyse_dans_RN_p63_L6.png	$\partial_xf(x,y)=\frac{3}{2}(x^2+y^2)^{1/2}(2x)=3x(x^2+y^2)^{1/2}$
+TD_Analyse_dans_RN_p63_L7.png	$\partial_yf(x,y)=3y(x^2+y^2)^{1/2}$
+TD_Analyse_dans_RN_p63_L8.png	4. $f(x,y)=\cos^2(5x+2y)$
+TD_Analyse_dans_RN_p63_L9.png	$\partial_xf(x,y)=2\cos(5x+2y)\cdot(-\sin(5x+2y))\cdot5=-5\sin(10x+4y)$
+TD_Analyse_dans_RN_p63_L10.png	$\partial_yf(x,y)=2\cos(5x+2y)\cdot(-\sin(5x+2y))\cdot2=-2\sin(10x+4y)$
+TD_Analyse_dans_RN_p63_L11.png	$\frac{\partial^2f}{\partial x^2}=-5\cos(10x+4y)\cdot10=-50\cos(10x+4y)$
+TD_Analyse_dans_RN_p63_L12.png	$\frac{\partial^2f}{\partial y^2}=-2\cos(10x+4y)\cdot4=-8\cos(10x+4y)$
+TD_Analyse_dans_RN_p63_L13.png	$\frac{\partial^2f}{\partial x\partial y}=\frac{\partial^2f}{\partial y\partial x}=-2\cos(10x+4y)\cdot10=-20\cos(10x+4y)$
+TD_Analyse_dans_RN_p64_L3.png	1. $\frac{\partial^3f}{\partial x^3}$ : $f(x,y)=x^2y^4+2x^4y$
+TD_Analyse_dans_RN_p64_L4.png	$\partial_xf(x,y)=2xy^4+8x^3y$
+TD_Analyse_dans_RN_p64_L9.png	3. $\frac{\partial^3f}{\partial z\partial y\partial x}\Big|_{(x,y,z)}$ : $f(x,y,z)=x^5+4x^4y^4z^3+yz^2$
+TD_Analyse_dans_RN_p64_L10.png	$\partial_xf(x,y,z)=5x^4+16x^3y^4z^3+0$
+TD_Analyse_dans_RN_p65_L1.png	$\frac{\partial^3f}{\partial z\partial y\partial x}\Big|_{(x,y,z)}=16\cdot4\cdot3\cdot x^3y^3z^2$
+TD_Analyse_dans_RN_p65_L3.png	4. $\frac{\partial^3f}{\partial x\partial y\partial z}$ : $f(x,y,z)=\ln(x+2y^2+3z^2)$
+TD_Analyse_dans_RN_p65_L5.png	$\frac{\partial f}{\partial y\partial z}\Big|_{(x,y,z)}=\frac{-6z\cdot4y}{(x+2y^2+3z^2)^2}$
+TD_Analyse_dans_RN_p65_L6.png	$\frac{\partial f}{\partial x\partial y\partial z}\Big|_{(x,y,z)}=\frac{+6z\cdot4y\cdot2}{(x+2y^2+3z^2)^3}$
+TD_Analyse_dans_RN_p65_L7.png	$=\frac{48yz}{(x+2y^2+3z^2)^3}$
+TD_Analyse_dans_RN_p65_L15.png	donc $\mathcal{C}^0$
+TD_Analyse_dans_RN_p66_L1.png	Je vérifie $\mathcal{C}^1$ :
+TD_Analyse_dans_RN_p67_L5.png	1. Montrons que $f$ est $\mathcal{C}^1$ en $(0,0)$ :
+TD_Analyse_dans_RN_p67_L8.png	$\partial_xf(x,y)=y^4\times\partial_x(\frac{1}{x^2+y^2})=-\frac{y^4\times2x}{(x^2+y^2)^2}$
+TD_Analyse_dans_RN_p67_L9.png	$\partial_yf(x,y)=\frac{4y^3(x^2+y^2)-2y^5}{(x^2+y^2)^2}=\frac{2y^5+4y^3x^2}{(x^2+y^2)^2}$
+TD_Analyse_dans_RN_p67_L12.png	$\tilde{h}(\rho,\theta)=\frac{\rho^5(2\sin^5\theta+4\sin\theta)}{\rho^4}=\rho(2\sin^5\theta+4\sin\theta)$
+TD_Analyse_dans_RN_p68_L1.png	$\frac{\partial^2f}{\partial x\partial y}\Big|_{(0,0)}=\frac{\partial h}{\partial x}\Big|_{(0,0)}=\lim_{t\rightarrow0}\frac{h(t,0)-h(0,0)}{t}$
+TD_Analyse_dans_RN_p68_L3.png	3. Que conclure ? RIEN car
+TD_Analyse_dans_RN_p68_L4.png	DPC $\mathcal{C}^0\Rightarrow$ DPC $=$
+TD_Analyse_dans_RN_p68_L5.png	Pas DPC $=\Rightarrow$ DPC pas $\mathcal{C}^0$
+TD_Analyse_dans_RN_p68_L6.png	Donc on ne sais pas, peut-être $\mathcal{C}^0$ ou pas.
+TD_Analyse_dans_RN_p68_L7.png	Sur $\mathcal{C}^2$ on peu encore moins dire car m si les DPC
+TD_Analyse_dans_RN_p68_L8.png	sont égales ça ne dit rien de la $\mathcal{C}^0$.
