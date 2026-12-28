@@ -5,8 +5,6 @@
 /memoire.txt
 # Vos livres restent sur votre PC (ils ne sont jamais envoyés sur GitHub)
 /livres/
-# Le cerveau de Cain (jetons, livres découpés, poids) : reste sur ton PC
-/cerveau/
 
 # Environnement Python local
 /.venv/
