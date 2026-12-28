@@ -39,6 +39,7 @@
 
 #define FICHIER_YEUX     "cerveau/yeux.bin"
 #define FICHIER_CONTROLE "ecriture/donnees/controle.bin"
+#define FICHIER_VRAIES   "ecriture/donnees/vraies.bin"
 #define FICHIER_ALPHABET "ecriture/alphabet.txt"
 
 typedef struct {
@@ -276,6 +277,108 @@ static void apport_image(Reseau *r) {
     free(img);
 }
 
+// ---------------------------------------------------------
+// Auto-apprentissage : Cain lit tes vraies lignes (non transcrites) et réapprend sur
+// celles dont il est sûr. « Sûr » = ses deux lectures (mot à mot et alignée) sont d'accord.
+// ---------------------------------------------------------
+static volatile sig_atomic_t arret = 0;
+typedef struct {
+    uint16_t w, n;
+    uint8_t *img;                     // HAUT * w
+    uint16_t jetons[MAX_TEXTE];       // ce que Cain y a lu (si sure)
+    char sure;
+} Vraie;
+static Vraie *vraies = NULL;
+static int nb_vraies = 0, nb_sures = 0;
+
+static void charger_vraies(void) {
+    struct stat st;
+    if (stat(FICHIER_VRAIES, &st) != 0 && system("python3 ecriture/preparer.py --vraies") != 0) return;
+    FILE *f = fopen(FICHIER_VRAIES, "rb");
+    if (!f) return;
+    Ligne *l = alloue(sizeof(Ligne));
+    int cap = 1024;
+    vraies = alloue(sizeof(Vraie) * cap);
+    while (lire_ligne(f, l)) {
+        if (nb_vraies == cap) {
+            cap *= 2;
+            Vraie *v = realloc(vraies, sizeof(Vraie) * cap);
+            if (!v) break;
+            vraies = v;
+        }
+        Vraie *v = &vraies[nb_vraies++];
+        v->w = (uint16_t)l->w;
+        v->n = 0;
+        v->sure = 0;
+        v->img = alloue((size_t)HAUT * l->w);
+        for (int y = 0; y < HAUT; y++) memcpy(v->img + (size_t)y * l->w, l->img + y * LARG, l->w);
+    }
+    free(l);
+    fclose(f);
+}
+
+static void vraie_vers_ligne(const Vraie *v, Ligne *l) {
+    l->w = v->w;
+    l->n = v->n;
+    for (int y = 0; y < HAUT; y++) memcpy(l->img + y * LARG, v->img + (size_t)y * v->w, v->w);
+    memcpy(l->jetons, v->jetons, sizeof(uint16_t) * v->n);
+}
+
+// Lecture jugée sûre ? (texte non vide, pas tronqué, et les deux lectures d'accord à 90 %)
+static int lecture_sure(const uint16_t *lu, int n, const uint16_t *lc, int nc) {
+    if (n < 3 || n >= MAX_TEXTE - 1 || nc < 3) return 0;
+    uint16_t vis[MAX_TEXTE];
+    int m = 0;
+    for (int k = 0; k < n; k++)
+        if (visible[lu[k]]) vis[m++] = lu[k];
+    if (m < 3) return 0;
+    int d = distance(vis, m, lc, nc);
+    return d * 10 <= (m > nc ? m : nc);
+}
+
+// Relit toutes les vraies lignes. Sur les lignes de contrôle (dont on connaît le texte),
+// vérifie aussi que les lectures jugées sûres sont vraiment justes.
+static void etiqueter(Reseau *r) {
+    if (!nb_vraies) return;
+    double t0 = horloge();
+    float *img = alloue(sizeof(float) * NB_CAR * TAILLE_CAR);
+    Ligne *l = alloue(sizeof(Ligne));
+    uint16_t lu[MAX_TEXTE], lc[MAX_TEXTE];
+    int nc = 0;
+    nb_sures = 0;
+    for (int i = 0; i < nb_vraies && !arret; i++) {
+        Vraie *v = &vraies[i];
+        v->n = 0;
+        vraie_vers_ligne(v, l);
+        int n = lire_une_ctc(r, l, img, lu, lc, &nc);
+        v->sure = (char)lecture_sure(lu, n, lc, nc);
+        if (v->sure) {
+            v->n = (uint16_t)n;
+            memcpy(v->jetons, lu, sizeof(uint16_t) * n);
+            nb_sures++;
+        }
+    }
+    long err = 0, tot = 0;
+    int ctl = 0;
+    for (int i = 0; i < nb_controle; i++) {
+        int n = lire_une_ctc(r, &controle[i], img, lu, lc, &nc);
+        if (!lecture_sure(lu, n, lc, nc)) continue;
+        ctl++;
+        int d = distance(controle[i].jetons, controle[i].n, lu, n);
+        err += d > controle[i].n ? controle[i].n : d;
+        tot += controle[i].n;
+    }
+    printf("   auto-apprentissage : %d de tes %d lignes lues avec assurance (%.0f s)\n", nb_sures, nb_vraies, horloge() - t0);
+    if (ctl)
+        printf("   contrôle de cette assurance : %d lignes de contrôle jugées sûres, %.1f %% de caractères justes\n", ctl,
+               100.0 * (1.0 - (double)err / tot));
+    else
+        printf("   contrôle de cette assurance : aucune ligne de contrôle jugée sûre pour l'instant\n");
+    fflush(stdout);
+    free(img);
+    free(l);
+}
+
 static double mesurer(Reseau *r, int combien, int exemples) {
     apport_image(r);
     if (nb_fabriquees) mesurer_jeu(r, fabriquees, nb_fabriquees, "lignes fabriquées (jamais vues)", nb_fabriquees, 0);
@@ -285,7 +388,6 @@ static double mesurer(Reseau *r, int combien, int exemples) {
 // ---------------------------------------------------------
 // ./cain entrainer-ecriture
 // ---------------------------------------------------------
-static volatile sig_atomic_t arret = 0;
 static void sur_ctrl_c(int s) {
     (void)s;
     arret = 1;
@@ -320,6 +422,7 @@ static Reseau *ouvrir(const char *taille) {
 }
 
 int entrainer_ecriture(double heures, const char *taille, int lot) {
+    setvbuf(stdout, NULL, _IOLBF, 0);   // chaque ligne affichée tout de suite, même redirigée vers un fichier
     if (charger_alphabet()) return 1;
     mkdir("cerveau", 0755);
     Reseau *r = ouvrir(taille);
@@ -327,6 +430,9 @@ int entrainer_ecriture(double heures, const char *taille, int lot) {
     charger_controle();
     if (nb_controle) printf("%d lignes de contrôle (jamais apprises, seulement pour mesurer)\n", nb_controle);
     else printf("Pas de lignes de contrôle : pas de mesure sur ton écriture (voir ecriture/preparer.py).\n");
+    charger_vraies();
+    if (nb_vraies) printf("%d de tes vraies lignes pour l'auto-apprentissage (relues toutes les 30 minutes)\n", nb_vraies);
+    else printf("Pas de vraies lignes : pas d'auto-apprentissage (lance ecriture/decouper.py sur tes copies).\n");
 
     long nproc = sysconf(_SC_NPROCESSORS_ONLN);
     char cmd[256];
@@ -356,7 +462,11 @@ int entrainer_ecriture(double heures, const char *taille, int lot) {
     int nb = 0, ok = 1;
     fabriquees = alloue(sizeof(Ligne) * 40);
     while (nb_fabriquees < 40 && lire_ligne(flux, &fabriquees[nb_fabriquees])) nb_fabriquees++;
-    if (reseau_etape(r) > 0) mesurer(r, 30, 0);
+    if (reseau_etape(r) > 0) {
+        mesurer(r, 30, 0);
+        etiqueter(r);
+    }
+    double dernier_etiquetage = horloge();
     while (!arret && ok && horloge() - t0 < heures * 3600) {
         if (pris >= reserve) {
             for (int b = 0; b < reserve && ok; b++) ok = lire_ligne(flux, &l[b]);
@@ -364,6 +474,14 @@ int entrainer_ecriture(double heures, const char *taille, int lot) {
                 fprintf(stderr, "Le générateur de lignes s'est arrêté (python3, numpy, pillow et matplotlib sont-ils installés ?)\n");
                 break;
             }
+            // auto-apprentissage : jusqu'à 30 % de vraies lignes, lues avec assurance
+            if (nb_sures >= 20)
+                for (int b = 0; b < reserve; b++) {
+                    if (rand() % 10 >= 3) continue;
+                    int k = rand() % nb_vraies;
+                    for (int essai = 0; essai < nb_vraies && !vraies[k].sure; essai++) k = (k + 1) % nb_vraies;
+                    if (vraies[k].sure) vraie_vers_ligne(&vraies[k], &l[b]);
+                }
             for (int b = 0; b < reserve; b++) ordre[b] = &l[b];
             for (int a = 1; a < reserve; a++)           // tri par largeur
                 for (int b = a; b > 0 && ordre[b]->w < ordre[b - 1]->w; b--) {
@@ -424,6 +542,10 @@ int entrainer_ecriture(double heures, const char *taille, int lot) {
         if (horloge() - derniere_mesure > 900) {
             mesurer(r, 30, 2);
             derniere_mesure = horloge();
+        }
+        if (horloge() - dernier_etiquetage > 1800) {
+            etiqueter(r);
+            dernier_etiquetage = horloge();
         }
     }
     pclose(flux);

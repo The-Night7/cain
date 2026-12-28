@@ -427,11 +427,17 @@ def _travailleur(args):
 def flux(processus, graine):
     import multiprocessing as mp
     sortie = sys.stdout.buffer
-    taches = ((graine * 1000003 + i, 16) for i in range(10 ** 12))
+    from collections import deque
     with mp.Pool(processus) as pool:
         try:
-            for morceau in pool.imap_unordered(_travailleur, taches, chunksize=1):
-                sortie.write(morceau)
+            # au plus 2 paquets d'avance par processus : quand Cain ne lit plus (mesures,
+            # relecture de tes lignes), l'écriture bloque et le générateur se met en pause
+            en_cours, i = deque(), 0
+            while True:
+                while len(en_cours) < 2 * processus:
+                    en_cours.append(pool.apply_async(_travailleur, ((graine * 1000003 + i, 16),)))
+                    i += 1
+                sortie.write(en_cours.popleft().get())
                 sortie.flush()
         except (BrokenPipeError, KeyboardInterrupt):
             pool.terminate()
