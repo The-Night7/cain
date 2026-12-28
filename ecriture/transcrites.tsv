@@ -1327,3 +1327,137 @@ TD0_Series_p8_L7.png	$e^x=1+x+\frac{x^2}{2}+\frac{x^3}{6}+o(x^3)$
 TD0_Series_p8_L10.png	$f_4(x)\sim_0\frac{3}{2}$
 TD0_Series_p8_L14.png	1. $u_n=\frac{e^{\frac{1}{n}}-\cos(\frac{1}{n})}{1-\sqrt{1-\frac{1}{n^2}}}\sim_{+\infty}$ ...
 TD0_Series_p8_L15.png	Posons $x=\frac{1}{n}$ avec quand $n\rightarrow+\infty$, $x\rightarrow0$
+TD0_Series_p9_L1.png	$1-\sqrt{1-x^2}=(\sqrt{1-x^2}-1)=\frac{x^2}{2}+o(x^2)$
+TD0_Series_p9_L2.png	soit $f(x)=\frac{e^x-\cos(x)}{1-\sqrt{1-x^2}}=\frac{x+x^2+o(x^2)}{\frac{x^2}{2}+o(x^2)}$
+TD0_Series_p9_L4.png	En $0$ : $\ln(\cos(x))=\ln(1+(\cos(x)-1))\sim_0\cos(x)-1$
+TD0_Series_p9_L6.png	2. $u_n=\frac{1}{\sqrt{n}}-\sqrt{n}\sin(\frac{1}{n})$
+TD0_Series_p9_L7.png	$=\frac{1-n\sin(\frac{1}{n})}{\sqrt{n}}$
+TD0_Series_p10_L1.png	4. $u_n=e^{\frac{1}{n}}-e^{\frac{1}{n+1}}$
+TD0_Series_p10_L2.png	$\rightarrow e^x=_{x\rightarrow0}1+x+o(x)$
+TD0_Series_p10_L3.png	$\Rightarrow e^{\frac{1}{n}}=1+\frac{1}{n}+o(\frac{1}{n})$
+TD0_Series_p10_L5.png	$=\frac{1}{n(n+1)}+o(\frac{1}{n})$
+TD0_Series_p10_L6.png	$\Rightarrow u_n\sim_{+\infty}\frac{1}{n(n+1)}\sim_{+\infty}\frac{1}{n^2}$
+TD0_Series_p10_L7.png	5. $u_n=\frac{\ln(\frac{n+1}{n+2})}{\sin(\frac{n+1}{n+2})}=\frac{\ln(1-\frac{1}{n+2})}{\sin(\frac{n+1}{n^2+2})}$
+TD1_Series_p1_L1.png	TD1 - Séries Numériques
+TD1_Series_p1_L2.png	I - Séries numériques à termes positifs
+TD1_Series_p1_L5.png	1. $\sum_{n\ge1}u_n$ avec $u_n=\cos(\frac{1}{n^2})\rightarrow\lim_{n\rightarrow+\infty}u_n=\lim_{n\rightarrow+\infty}\cos(\frac{1}{n^2})=1\neq0$
+TD1_Series_p1_L6.png	Par le cours, $\sum u_n$ diverge
+TD1_Series_p1_L7.png	2. $\sum_{n\ge0}u_n$ avec $u_n=\frac{(-1)^nn}{n+1}$ pour $n$ pair, $\lim_{n\rightarrow+\infty}u_n=1\neq0$ alors ça diverge
+TD1_Series_p1_L8.png	3. $\sum u_n$ avec $u_n=(1+\frac{1}{n})^n\rightarrow\lim u_n=e\neq0$, alors $\sum u_n$ diverge
+TD1_Series_p1_L11.png	$\Rightarrow\lim u_n=e^{-\frac{1}{2}}\neq0$
+TD1_Series_p1_L16.png	1. $\sum_{n\ge1}u_n$ avec $u_n=\frac{n^2+1}{n^2}$
+TD1_Series_p1_L17.png	$\rightarrow\lim_{n\rightarrow+\infty}u_n=1\neq0\Rightarrow\sum u_n$ dv.
+TD1_Series_p1_L18.png	2. $\sum_{n\ge1}\frac{2}{\sqrt{n}}$ avec $u_n=\frac{2}{\sqrt{n}}$
+TD1_Series_p2_L1.png	3. $\sum_{n\in\mathbb{N}}u_n$ avec $u_n=\frac{(2n+1)^4}{(7n^2+1)^3}$
+TD1_Series_p2_L4.png	Alors par le théorème d'équivalence $\sum_{n\in\mathbb{N}}u_n$ converge
+TD1_Series_p2_L6.png	5. $\sum_{n\ge2}u_n$ avec $u_n\frac{1}{(\ln(n))^n}$
+TD1_Series_p2_L7.png	$\rightarrow\lim_{n\rightarrow+\infty}\frac{1}{\ln(n)}=0\Leftrightarrow\forall\varepsilon>0,\exists N\in\mathbb{N},\forall n\ge N,|u_n-l|<\varepsilon$
+TD1_Series_p2_L8.png	$\forall\varepsilon>0,\exists N\in\mathbb{N},\forall n\ge N,|u_n-l|<\varepsilon$
+TD1_Series_p2_L9.png	$\Rightarrow\forall\varepsilon>0,\exists N\in\mathbb{N},\forall n\ge N,-\varepsilon<\frac{1}{\ln(n)}<\varepsilon$
+TD1_Series_p2_L10.png	pour $\varepsilon=\frac{1}{2}>0$, $\exists N\in\mathbb{N},\forall n\ge N,0\le\frac{1}{\ln(n)}<\frac{1}{2}$
+TD1_Series_p2_L12.png	$\sum(\frac{1}{2})^n$ est une série géométrique convergente $(q<1)$
+TD1_Series_p2_L14.png	6. $\sum_{n\in\mathbb{N}}\ln(1+e^{-n})$, $e^{-n}\xrightarrow{n\rightarrow+\infty}0$ alors $\ln(1+e^{-n})\sim e^{-n}=(\frac{1}{e})^n$
+TD1_Series_p3_L1.png	$\sum(\frac{1}{e})^n$ est une série géométrique convergente (car $\frac{1}{e}<1$)
+TD1_Series_p3_L2.png	Par le thm d'équivalence $\sum\ln(1+e^{-n})$ cv.
+TD1_Series_p3_L4.png	On pose $v_n=\frac{u_n}{1+u_n}$
+TD1_Series_p3_L5.png	Montrons que $\sum u_n$ cv $\Leftrightarrow\sum v_n$ cv.
+TD1_Series_p3_L6.png	"$\Rightarrow$" supposons que $\sum u_n$ cv et mq $\sum v_n$ cv
+TD1_Series_p3_L7.png	On a $\forall n\in\mathbb{N}$, $u_n\ge0\Rightarrow1+u_n\ge1$
+TD1_Series_p3_L11.png	"$\Leftarrow$" Mq $\sum v_n$ cv $\Rightarrow\sum u_n$ cv
+TD1_Series_p3_L12.png	$\sum v_n$ cv $\xRightarrow{C.N}\lim_{n\rightarrow+\infty}v_n=0$
+TD1_Series_p3_L13.png	$\Leftrightarrow\forall\varepsilon>0,\exists N\in\mathbb{N},\forall n\ge N,|v_n|\le\varepsilon$
+TD1_Series_p3_L15.png	or $v_n=\frac{u_n}{n+u_n}\Leftrightarrow u_n=v_n(1+u_n)$
+TD1_Series_p3_L16.png	$\Leftrightarrow u_n=v_n+v_nu_n$
+TD1_Series_p3_L17.png	$\Leftrightarrow u_n(1-v_n)=v_n$
+TD1_Series_p4_L9.png	Comme $\sum\frac{1}{n^2}$ cv, alors $\sum u_n$ cv
+TD1_Series_p4_L10.png	On introduit $S_n=\sum_{k=1}^nu_k=\sum_{k=1}^n\frac{1}{k(k+1)}$
+TD1_Series_p4_L11.png	or par le thm de D.E.S :
+TD1_Series_p4_L13.png	$\Rightarrow S_n=\sum_{k=1}^n(\frac{1}{k}-\frac{1}{k+1})$ somme téléscopique
+TD1_Series_p4_L14.png	$=-\sum_{k=1}^n(\frac{1}{k+1}-\frac{1}{k})$
+TD1_Series_p4_L16.png	D'où $\sum_{n\ge1}u_n=\lim_{n\rightarrow+\infty}S_n=1$
+TD1_Series_p4_L17.png	2) $u_n=\frac{1}{n(n+1)(n+2)}\sim\frac{1}{n^3}$
+TD1_Series_p5_L1.png	Comme $\frac{1}{n^3}$ cv alors $\sum\frac{1}{n^3}$ cv
+TD1_Series_p5_L3.png	$\frac{1}{k(k+1)(k+2)}=\frac{\alpha}{k}+\frac{\beta}{k+1}+\frac{\gamma}{k+2}$ $(*)$
+TD1_Series_p5_L4.png	$\rightarrow$ On multiplie $(*)$ par $k$ :
+TD1_Series_p5_L5.png	$\frac{1}{(k+1)(k+2)}=\alpha+\frac{\beta k}{k+1}+\frac{\gamma k}{k+2}$
+TD1_Series_p5_L6.png	On tend $k$ vers $0$, $\alpha=\frac{1}{2}$
+TD1_Series_p5_L7.png	On multiplie $(*)$ par $k+1$ et on remplace $k$ par $-1$, on obtient :
+TD1_Series_p5_L8.png	$\beta=-1$
+TD1_Series_p5_L10.png	$=\frac{1}{2}\sum_{k=1}^n(\frac{1}{k+2}-\frac{1}{k+1}-(\frac{1}{k+1}-\frac{1}{k}))$
+TD1_Series_p5_L11.png	$\Rightarrow S_n=\frac{1}{2}(\frac{1}{k+2}-\frac{1}{k+1}-(\frac{1}{k+1}-\frac{1}{k}))$
+TD1_Series_p5_L12.png	$=\frac{1}{2}(\frac{1}{n+2}-\frac{1}{n+1}+\frac{1}{2})=\frac{1}{4}+\frac{1}{2}(\frac{1}{n+2}-\frac{1}{n+1})$
+TD1_Series_p5_L13.png	D'où $\sum_{n\ge1}v_n=\lim_{n\rightarrow+\infty}S_n=\lim_{n\rightarrow+\infty}(\frac{1}{4}+\frac{1}{2}(\frac{1}{n+2}-\frac{1}{n+1}))$
+TD1_Series_p5_L14.png	$=\frac{1}{4}$
+TD1_Series_p6_L1.png	3. $u_n=\frac{2n-1}{n(n^2-4)}\sim\frac{1}{n^2}$
+TD1_Series_p6_L3.png	$u_k=\frac{2k-1}{k(k^2-4)}=\frac{2k-1}{k(k-2)(k+2)}\overset{DES}{=}\frac{a}{k}\cdot\frac{b}{k-2}\cdot\frac{c}{k+2}$
+TD1_Series_p6_L4.png	$a=\frac{2k-1}{(k-2)(k+2)}|_{k=0}=\frac{1}{4}$
+TD1_Series_p6_L5.png	$b=\frac{2k-1}{k(k+2)}|_{k=2}=\frac{3}{8}$
+TD1_Series_p6_L6.png	$c=\frac{2k-1}{k(k-2)}|_{k=-2}=-\frac{5}{8}$
+TD1_Series_p6_L7.png	$S_n=\sum_{k=3}^n\frac{2k-1}{k(k^2-4)}=\frac{1}{4}\sum_{k=3}^n\frac{1}{k}+\frac{3}{8}\sum_{k=3}^n\frac{1}{k-2}-\frac{5}{8}\sum_{k=3}^n\frac{1}{k+2}$
+TD1_Series_p6_L8.png	$=\frac{1}{4}\sum_{k=3}^n\frac{1}{k}+\frac{3}{8}\sum_{k=1}^{n-2}\frac{1}{k}-\frac{5}{8}\sum_{k=5}^{n+2}\frac{1}{k}$
+TD1_Series_p6_L10.png	$-\frac{5}{8}(\sum_{k=5}^{n-2}\frac{1}{k}+\frac{1}{n-1}+\frac{1}{n}+\frac{1}{n+1}+\frac{1}{n+2})$
+TD1_Series_p6_L12.png	$S=\lim_{n\rightarrow+\infty}S_n=\frac{89}{96}$
+TD1_Series_p6_L13.png	4. $u_n=\ln(1-\frac{1}{(n+2)^2})$ inférieur strict à $1$
+TD1_Series_p7_L1.png	$\sum v_n$ cv $\Rightarrow\sum u_n$ cv alors $\Rightarrow\sum u_n$ cv
+TD1_Series_p7_L2.png	Soit $v_n=|u_n|=-\ln(1-\frac{1}{(n+2)^2})$
+TD1_Series_p7_L3.png	$(v_n)_{n\in\mathbb{N}}$ est une suite à termes positifs
+TD1_Series_p7_L4.png	$v_n\sim_{+\infty}\frac{1}{n^2}$
+TD1_Series_p7_L5.png	comme $\sum\frac{1}{n^2}$ est une série de Riemann convergente alors $\sum u_n$ cv.
+TD1_Series_p7_L7.png	$\Rightarrow\sum u_n$ cv
+TD1_Series_p7_L8.png	Soit $S_n=\sum_{k=0}^nu_n$
+TD1_Series_p7_L9.png	$=\sum_{k=0}^n\ln(1-\frac{1}{(k+2)^2})$
+TD1_Series_p7_L10.png	$=\sum_{k=0}^n\ln(\frac{(k+2)^2-1}{(k+2)^2})$
+TD1_Series_p7_L11.png	$=\sum_{k=0}^n\ln(\frac{(k+3)(k+1)}{(k+2)^2})$
+TD1_Series_p7_L12.png	$=\sum_{k=0}^n(\ln(k+3)+\ln(k+1)-2\ln(k+2))$
+TD1_Series_p7_L13.png	$=\sum_{k=0}^n\ln(k+3)+\sum_{k=0}^n\ln(k+1)-2\sum_{k=0}^n\ln(k+2)$
+TD1_Series_p7_L18.png	$=\sum_{k=0}^n(\ln(k+3)-\ln(k+2))-(\ln(k+2)-\ln(k+1))$
+TD1_Series_p8_L1.png	$=\ln(n+3)-\ln(n+2)-(\ln(2)-\ln(1))$
+TD1_Series_p8_L2.png	$=\ln(\frac{n+3}{n+2})-\ln(2)$
+TD1_Series_p8_L3.png	D'où $\sum_{n\ge0}u_n=\lim_{n\rightarrow+\infty}S_n=-\ln2$
+TD1_Series_p8_L13.png	Pour $k\ge2$ et $t\in[k,k+1]$, $f(t)\le f(k)$, donc en intégrant
+TD1_Series_p8_L14.png	sur $[k,k+1]$ :
+TD1_Series_p8_L16.png	En sommant pour $k$ de $2$ à $n$, et comme une primitive de
+TD1_Series_p8_L17.png	$\frac{1}{t\ln t}=\frac{(\ln t)'}{\ln t}$ est $\ln(\ln(t))$.
+TD1_Series_p9_L2.png	$\ln(\ln(n+1))\rightarrow+\infty$, don les sommes partielles de la série
+TD1_Series_p9_L3.png	à termes positifs $\sum\frac{1}{n\ln n}$ ne sont pas majorées : la série diverge.
+TD1_Series_p9_L6.png	La fonction $g:t\rightarrow\frac{1}{t\ln^2t}$ est décroissante sur $]1,+\infty[$.
+TD1_Series_p9_L7.png	Pour $k\ge3$ et $t\in[k-1,k]$, $g(k)\le g(t)$, donc
+TD1_Series_p9_L8.png	$\frac{1}{k\ln^2k}\le\int_{k-1}^k\frac{dt}{t\ln^2t}$.
+TD1_Series_p9_L9.png	Une primitive de $\frac{1}{t\ln^2t}=\frac{(\ln t)'}{\ln^2(t)}$ est $-\frac{1}{\ln t}$. En sommant pour
+TD1_Series_p9_L10.png	$k$ de $3$ à $n$ :
+TD1_Series_p9_L11.png	$\sum_{k=3}^n\frac{1}{k\ln^2k}\le\int_2^n\frac{dt}{t\ln^2t}=\frac{1}{\ln2}-\frac{1}{\ln(n)}\le\frac{1}{\ln2}$
+TD1_Series_p9_L13.png	Ainsi la série $\sum_{n\ge2}\frac{1}{n\ln^2n}$ a sa somme partielle à termes
+TD1_Series_p9_L14.png	majorés positifs $\sum\frac{1}{n\ln^2n}$
+TD1_Series_p10_L3.png	Utilisons la règle de cauchy :
+TD1_Series_p10_L4.png	$\sqrt[n]{|u_n|}=|\sqrt{n^2+an+2}-\sqrt{n^2+bn+1}|>0$ car $a\ge b$
+TD1_Series_p10_L5.png	Je multiplie par le conjugé :
+TD1_Series_p10_L6.png	$\frac{n^2+an+2-n^2-bn-1}{\sqrt{n^2+an+2}+\sqrt{n^2+bn+1}}=\frac{(a-b)n+1}{\sqrt{n^2+an+2}+\sqrt{n^2+bn+1}}$
+TD1_Series_p10_L7.png	Donc $u_n=x_n^n>0$ et $\sqrt[n]{u_n}=x_n$.
+TD1_Series_p10_L8.png	Développons avec $\sqrt{1+h}=1+\frac{h}{2}-\frac{h^2}{8}+O(h^3)$ :
+TD1_Series_p10_L9.png	$\sqrt{n^2+an+2}=n+\frac{a}{2}+(1-\frac{a^2}{8})\frac{1}{n}+O(\frac{1}{n^2})$
+TD1_Series_p10_L10.png	$\sqrt{n^2+bn+1}=n+\frac{b}{2}+(\frac{1}{2}-\frac{b^2}{8})\frac{1}{n}+O(\frac{1}{n^2})$
+TD1_Series_p10_L11.png	d'où
+TD1_Series_p10_L12.png	$\sqrt[n]{u_n}=x_n=\frac{a-b}{2}+\frac{4-a^2+b^2}{8n}+O(\frac{1}{n^2})\xrightarrow{n\rightarrow+\infty}\frac{a-b}{2}$
+TD1_Series_p10_L13.png	si $\frac{a-b}{2}<1$, c-à-d $a-b<2\rightarrow$ cv
+TD1_Series_p10_L15.png	si $\frac{a-b}{2}=1$, c-à-d $a=b+2$ alors $a^2-b^2=(a-b)(a+b)$
+TD1_Series_p10_L16.png	$=4b+4$
+TD1_Series_p10_L17.png	donc $x_n=1+\frac{c}{n}+O(\frac{1}{n^2})$ avec $c=\frac{4-4b-4}{8}=-\frac{b}{2}$.
+TD1_Series_p10_L19.png	La série converge ssi $a-b<2$
+TD1_Series_p11_L5.png	Soient $u_n=\frac{(-1)^n}{\sqrt{n}}$ et $v_n=\ln(1+\frac{(-1)^n}{\sqrt{n}})$
+TD1_Series_p11_L8.png	$\rightarrow\sum u_n=\sum_{n\ge1}\frac{(-1)^n}{n^{\frac{1}{2}}}$ : série de Riemann alternée
+TD1_Series_p11_L9.png	comme $\alpha=\frac{1}{2}>0\Rightarrow\sum_{n\ge1}u_n$ converge
+TD1_Series_p11_L12.png	$=\frac{(-1)^n}{\sqrt{n}}-\frac{1}{2n}+o(\frac{1}{n})$
+TD1_Series_p11_L13.png	$\rightarrow\sum\frac{(-1)^n}{\sqrt{n}}$ est une série convergente
+TD1_Series_p11_L14.png	$\rightarrow\sum\frac{1}{n}$ est une série harmonique divergente
+TD1_Series_p11_L15.png	$\rightarrow$ alors $\sum v_n$ diverge
+TD1_Series_p12_L1.png	Rappel : (1) TSSA
+TD1_Series_p12_L2.png	Soit $(a_n)$ une suite à termes positifs décroissante tend
+TD1_Series_p12_L3.png	vers $0$.
+TD1_Series_p12_L8.png	1. $\sum_{n\ge1}(\sqrt{1+\frac{(-1)^n}{\sqrt{n}}}-1)$ ; $u_n=[1+\frac{(-1)^n}{\sqrt{n}}]^{\frac{1}{2}}-1$
+TD1_Series_p12_L10.png	$\Rightarrow u_n=\frac{(-1)^n}{2\sqrt{n}}-\frac{1}{8}(\frac{(-1)^n}{\sqrt{n}})^2+o(\frac{1}{n})$
+TD1_Series_p12_L11.png	$=\frac{1}{2}\cdot\frac{(-1)^n}{\sqrt{n}}-\frac{1}{8}\cdot\frac{1}{n}+o(\frac{1}{n})$
+TD1_Series_p12_L12.png	$\rightarrow\sum\frac{(-1)^n}{\sqrt{n}}$ est une série de Riemann alternée convergente
+TD1_Series_p12_L14.png	Ainsi $\sum u_n$ diverge.
+TD1_Series_p13_L1.png	2. $\sum_{n\ge1}(-1)^n\cdot\sqrt{n}\cdot\sin(\frac{1}{n})$ $u_n=(-1)^n\cdot\sqrt{n}\cdot\sin(\frac{1}{n})$
+TD1_Series_p13_L5.png	$\sqrt{n}\sin(\frac{1}{n})=\frac{1}{\sqrt{n}}-\frac{1}{6n^{3/2}}+o(\frac{1}{n^{3/2}})$
+TD1_Series_p13_L6.png	$\Rightarrow u_n=(-1)^n\sqrt{n}\sin\frac{1}{n}=\frac{(-1)^n}{\sqrt{n}}\frac{(-1)^n}{6n^{3/2}}+o(\frac{1}{n^{3/2}})$
