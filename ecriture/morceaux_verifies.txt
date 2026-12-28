@@ -1284,3 +1284,17 @@ ok	S-SER-03_p1_L7.png:4:5
 rejet	TD_Analyse_dans_RN_p33_L2.png:3:2
 ok	TD_Analyse_dans_RN_p31_L18.png:5:4
 rejet	TD_Analyse_dans_RN_p33_L2.png:3:5
+ok	TD_Analyse_dans_RN_p47_L9.png:4
+ok	TD_Analyse_dans_RN_p47_L9.png:1
+ok	TD_Analyse_dans_RN_p14_L6.png:9:1
+ok	TD_Analyse_dans_RN_p47_L9.png:3:2
+ok	TD1_Series_p1_L2.png:6:7
+rejet	TD_Analyse_dans_RN_p47_L9.png:0:3
+ok	Cours_Magistral_Ch3_p7_L1.png:6:1
+ok	Cours_Magistral_Ch3_p7_L10.png:2:4
+ok	Feuille_de_brouillon_p1_L12.png:2:2
+ok	TD2_Series_p28_L8.png:2:10
+rejet	TD_Analyse_dans_RN_p17_L14.png:0:4
+rejet	TD_Analyse_dans_RN_p47_L9.png:0:6
+rejet	Cours_Magistral_Ch2_p4_L11.png:1:6
+ok	TD_Analyse_dans_RN_p24_L5.png:0:1

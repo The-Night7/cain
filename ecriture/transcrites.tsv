@@ -2446,3 +2446,52 @@ TD_Analyse_dans_RN_p41_L4.png	15. $f(x,y,z)=x^2yz^3+xy-z$
 TD_Analyse_dans_RN_p41_L5.png	$\partial_xf(x,y,z)=2xyz^3+y-0$
 TD_Analyse_dans_RN_p41_L7.png	16. $f(x,y,z)=x\sqrt{yz}$
 TD_Analyse_dans_RN_p41_L12.png	18. $f(x,y,z,t)=\frac{x-y}{z-t}=\frac{x}{z-t}-\frac{y}{z-t}$
+TD_Analyse_dans_RN_p42_L1.png	$\partial_xf(x,y,z,t)=\frac{1}{z-t}$
+TD_Analyse_dans_RN_p42_L2.png	$\partial_yf(x,y,z,t)=-\frac{1}{z-t}=\frac{1}{t-z}$
+TD_Analyse_dans_RN_p42_L3.png	$\partial_zf(x,y,z,t)=\frac{x-y}{(z-t)^2}$
+TD_Analyse_dans_RN_p42_L5.png	$\partial_tf=4xy^2z^3t^3$
+TD_Analyse_dans_RN_p42_L7.png	$\partial_y=5y^4-3x$
+TD_Analyse_dans_RN_p42_L9.png	$\partial_y=3x-14y^4$
+TD_Analyse_dans_RN_p42_L10.png	22. $f(x,y)=x\cos(e^{xy})$
+TD_Analyse_dans_RN_p42_L11.png	$\partial_xf(x,y)=1\cdot\cos(e^{xy})-xye^{xy}\sin(e^{xy})$
+TD_Analyse_dans_RN_p43_L3.png	25. $f(x,y,z)=x\cos(xz)+\ln(2-\sin^2(y+z))$
+TD_Analyse_dans_RN_p43_L4.png	$\partial_xf(x,y)=\cos(xz)-xz\sin(xz)$
+TD_Analyse_dans_RN_p43_L5.png	$\partial_yf(x,y)=\frac{-2\sin(y+z)\cos(y+z)}{2-\sin^2(y+z)}$
+TD_Analyse_dans_RN_p43_L6.png	$\partial_zf(x,y)=-x^2\sin(xz)-\frac{2\sin(y+z)\cos(y+z)}{2-\sin^2(y+z)}$
+TD_Analyse_dans_RN_p43_L10.png	1. $F_1(x,y)=f(x)+g(y)$
+TD_Analyse_dans_RN_p43_L11.png	$\partial_xF_1(x,y)=\partial_xf(x)$
+TD_Analyse_dans_RN_p43_L12.png	$\partial_yF_1(x,y)=\partial_yg(y)$
+TD_Analyse_dans_RN_p43_L14.png	$\partial_xF_2(x,y)=\partial_xf(x)\cdot g(y)$
+TD_Analyse_dans_RN_p43_L15.png	$\partial_yF_2(x,y)=\partial_yg(y)\cdot f(x)$
+TD_Analyse_dans_RN_p44_L2.png	$\partial_y=-\frac{f(x)}{g(y)^2}\cdot\partial_yg(y)$
+TD_Analyse_dans_RN_p44_L14.png	$f_2(r\cos\theta,r\sin\theta)=((r\cos\theta)^2+(r\sin\theta)^2)\sin(\frac{1}{\sqrt{r^2(\sin^2\theta+\cos^2\theta)}})$
+TD_Analyse_dans_RN_p44_L15.png	$=r^2\sin(\frac{1}{r})$
+TD_Analyse_dans_RN_p44_L17.png	Donc la fonction est $\mathcal{C}^0$.
+TD_Analyse_dans_RN_p45_L1.png	$\partial_xf_2(x,y)=(2x+0)(\sin(\frac{1}{\sqrt{x^2+y^2}}))+(x^2+y^2)(\cos(\frac{1}{\sqrt{x^2+y^2}}))$
+TD_Analyse_dans_RN_p45_L2.png	$=2x\sin(\frac{1}{\sqrt{x^2+y^2}})+(x^2+y^2)\cos(\frac{1}{\sqrt{x^2+y^2}})\cdot-\frac{1}{2}\cdot\frac{2x}{(x^2+y^2)^{\frac{3}{2}}}$
+TD_Analyse_dans_RN_p45_L3.png	$=2x\sin(\frac{1}{\sqrt{x^2+y^2}})-\frac{x}{\sqrt{x^2+y^2}}\cos(\frac{1}{\sqrt{x^2+y^2}})$
+TD_Analyse_dans_RN_p45_L4.png	$\lim_{(x,y)\rightarrow(0,0)}\partial_xf_2(x,y)=$
+TD_Analyse_dans_RN_p45_L5.png	On écrit le taux d'accroissement de $f_2$ par rapport à $x$
+TD_Analyse_dans_RN_p45_L6.png	au point $(0,0$
+TD_Analyse_dans_RN_p46_L5.png	1. Je sais que $f(0,0)=0$ je vérifie $f(x,y)$ pour $(x,y)\rightarrow(0,0)$
+TD_Analyse_dans_RN_p46_L9.png	on a $\frac{|y|}{|x|+|y|}\le1$
+TD_Analyse_dans_RN_p46_L12.png	Je vérifie $\partial_xf$ et $\partial_yf$.
+TD_Analyse_dans_RN_p46_L13.png	$\partial_xf(x,y)=\frac{1}{(|x|+|y|)^2}\cdot(y(|x|+|y|)-xy)$
+TD_Analyse_dans_RN_p46_L14.png	$=\frac{y}{|x|+|y|}-\frac{xy}{(|x|+|y|)^2}$
+TD_Analyse_dans_RN_p47_L3.png	$f(x,y)=\min(x,y^2)$
+TD_Analyse_dans_RN_p47_L5.png	Continuité : Dans (I) : $f$ est continue et m $\mathcal{C}^1$ comme polynome
+TD_Analyse_dans_RN_p47_L9.png	finalement $f$ continue sur $D$
+TD_Analyse_dans_RN_p47_L10.png	Dans (I) : $f(x,y)=y^2$
+TD_Analyse_dans_RN_p47_L11.png	$\partial_xf(x,y)=0$ $\partial_yf(x,y)=2y$
+TD_Analyse_dans_RN_p47_L13.png	$\partial_yf(x_0,y_0)=\lim_{t\rightarrow0}\frac{f(x_0,y_0+t)-f(x_0,y_0)}{t}=\lim_{t\rightarrow0}\frac{(y_0+t)^2-y_0^2}{t}=\lim_{t\rightarrow0}2y_0+t=2y_0$
+TD_Analyse_dans_RN_p48_L1.png	$\partial_xf(x_0,y_0)=$
+TD_Analyse_dans_RN_p49_L6.png	1.
+TD_Analyse_dans_RN_p50_L2.png	$\partial_xg(0,0)=\lim_{t\rightarrow0}\frac{g(t,0)-g(0,0)}{t}=0$
+TD_Analyse_dans_RN_p51_L8.png	4. $f(x,y)=\sqrt{x^2+y^2-1}$ avec $x^2+y^2\ge1$
+TD_Analyse_dans_RN_p51_L9.png	$\partial_xf(x,y)=\frac{x}{\sqrt{x^2+y^2-1}}$
+TD_Analyse_dans_RN_p51_L10.png	$\partial_yf(x,y)=\frac{y}{\sqrt{x^2+y^2-1}}$
+TD_Analyse_dans_RN_p51_L11.png	$\mathrm{grad}(f(x,y))=\frac{1}{\sqrt{x^2+y^2-1}}\begin{pmatrix}x\\y\end{pmatrix}$
+TD_Analyse_dans_RN_p51_L13.png	$f(x,y)=\sqrt{u}$ de dérivée $\frac{u'}{2\sqrt{u}}$
+TD_Analyse_dans_RN_p51_L15.png	$\Rightarrow\partial_xf(x,y)=-2(a-x)\cdot\frac{1}{2\sqrt{(a-x)^2+(b-y)^2}}$
+TD_Analyse_dans_RN_p51_L16.png	$x-a$
+TD_Analyse_dans_RN_p52_L3.png	$\nabla f(x,y)=\frac{1}{\sqrt{x^2+(1-y)^2}}\cdot\begin{pmatrix}x\\y-1\end{pmatrix}+\frac{1}{\sqrt{(1-x)^2+y^2}}\begin{pmatrix}x-1\\y\end{pmatrix}$
