@@ -1710,3 +1710,113 @@ TD2_Series_p24_L12.png	$\Rightarrow\forall x\in[0,1]$, $f(x)=\int g(x)dx=\int\fr
 TD2_Series_p24_L13.png	or $f_n(0)=0\Rightarrow\lim_{n\rightarrow+\infty}f_n(0)=f(0)=0$
 TD2_Series_p24_L14.png	$\Rightarrow f(0)=\ln(1+0)+C\Rightarrow C=0$
 TD2_Series_p24_L15.png	D'où $f(x)=\ln(1+x)$
+TD2_Series_p25_L9.png	1. $\forall x\in[-1,1]$, $n\in\mathbb{N}^*$
+TD2_Series_p25_L10.png	$|f_n(x)-0|=\frac{|x|}{1+n^2x^2}\le\frac{1}{2n}$
+TD2_Series_p25_L11.png	$\sup_{x\in[-1,1]}|f_n(x)-0|\le\frac{1}{2n}\longrightarrow0$
+TD2_Series_p25_L12.png	Donc $(f_n)\xrightarrow{cvu}0$ sur $[-1,1]$,
+TD2_Series_p25_L13.png	méthode : soit $g_n(x)=\frac{x}{1+n^2x^2}$, $x\in[0,1]$
+TD2_Series_p25_L15.png	$g_n'(x)=0\Leftrightarrow x=\frac{1}{n}$
+TD2_Series_p25_L16.png	$\Rightarrow\sup|f_n(x)|=g_n(\frac{1}{n})=\frac{1}{2n}\xrightarrow{n\rightarrow+\infty}0$
+TD2_Series_p25_L17.png	Donc $f_n\xrightarrow{cvu}0$ sur $[-1,1]$
+TD2_Series_p25_L18.png	2. $f_n'(x)=\frac{1-n^2x^2}{(1+n^2x^2)^2}$, $x\in[-1,1]$
+TD2_Series_p25_L19.png	pour $x=0$, on a $f_n'(0)=1$.
+TD2_Series_p25_L20.png	pour $x\neq0$, (fixé) $\lim_{n\rightarrow+\infty}f_n'(x)=0$
+TD2_Series_p25_L22.png	Comme $(f_n')$ sont continues sur $[-1,1]$.
+TD2_Series_p25_L23.png	$g$ est discontinue sur $[-1,1]$
+TD2_Series_p26_L2.png	$2n^2$
+TD2_Series_p26_L3.png	$\forall x\in[-1,1]$, $\varphi_n'(x)=f_n(x)$
+TD2_Series_p26_L4.png	$(\varphi_n)'$ cvu vers $0$ sur $[-1,1]$
+TD2_Series_p26_L6.png	Par le thm d'interversion limite dérivée, on a
+TD2_Series_p26_L8.png	$\forall x\in[-1,1]$, $\varphi'(x)=0$
+TD2_Series_p26_L9.png	$\forall x\in[-1,1]$, $\varphi'(x)=0\Rightarrow\varphi(x)=$ cste or $\varphi_n(0)=0\Rightarrow\varphi(0)=0$
+TD2_Series_p26_L10.png	Alors $\varphi(x)=0$
+TD2_Series_p26_L17.png	1. si $x=0$, $f_n(x)=\frac{ne^0}{n}=\frac{n}{n}=1$
+TD2_Series_p26_L19.png	Donc $f_n\xrightarrow{cvs}f$ et on note $f$ :
+TD2_Series_p27_L8.png	1. cvs sur $[0,1]$
+TD2_Series_p27_L10.png	Donc $f_n\xrightarrow{cvs}f$ sur $[0,1]$ avec $f(x)=x$
+TD2_Series_p27_L11.png	2. cvu sur $[0,1]$
+TD2_Series_p27_L12.png	soit $x\in[0,1]$, $n\in\mathbb{N}^*$
+TD2_Series_p27_L13.png	$|f_n(x)-f(x)|=|\sqrt{x^2+\frac{1}{n}}-x|$
+TD2_Series_p27_L16.png	$\sqrt{x^2+\frac{1}{n}}+x$
+TD2_Series_p27_L17.png	or $x^2+\frac{1}{n}\ge\frac{1}{n}\Rightarrow\sqrt{x^2+\frac{1}{n}}\ge\sqrt{\frac{1}{n}}$ $x\ge0$ (2)
+TD2_Series_p27_L19.png	(1) + (2) $\Rightarrow x+\sqrt{x^2+\frac{1}{n}}\ge\frac{1}{\sqrt{n}}$
+TD2_Series_p27_L20.png	$\Rightarrow\frac{1}{x+\sqrt{x^2+\frac{1}{n}}}\le\sqrt{n}$
+TD2_Series_p27_L21.png	D'où $|f_n(x)-f(x)|\le\frac{\sqrt{n}}{n}=\frac{1}{\sqrt{n}}\xrightarrow{n\rightarrow+\infty}0$
+TD2_Series_p28_L2.png	cvs :
+TD2_Series_p28_L3.png	Si $x=0$, on a $f_n'(0)=0$
+TD2_Series_p28_L4.png	si $x\neq0$ (fixé), $\lim_{n\rightarrow+\infty}f_n'(x)=\frac{x}{x}=1$
+TD2_Series_p28_L6.png	cvu
+TD2_Series_p28_L7.png	comme $(f_n')$ est continue sur $[0,1]$
+TD2_Series_p28_L8.png	$g$ est discontinue sur $[0,1]$
+TD2_Series_p28_L9.png	par le cours $f_n'$ ne converge pas unif vers $g$ sur $[0,1]$.
+TD2_Series_p28_L10.png	4. $(f_n)'$ ne cvu pas vers $g$, alors le thm d'interversion limite-dérivée
+TD2_Series_p28_L11.png	ne s'applique pas.
+TD2_Series_p28_L12.png	soit $a\in[0,1]$,
+TD2_Series_p28_L13.png	cvu de $(f_n')$ sur $[a,1]$ :
+TD2_Series_p28_L14.png	$|f_n'(x)-1|=|\frac{x}{\sqrt{x^2+\frac{1}{n}}}-1|$
+TD2_Series_p28_L18.png	$\Rightarrow\sup|f_n'(x)-g(x)|\le\alpha_n\xrightarrow{n\rightarrow+\infty}0$
+TD2_Series_p29_L1.png	pour $x_0=1$, $f_n(1)=\sqrt{1+\frac{1}{n}}\xrightarrow{n\rightarrow+\infty}1$
+TD2_Series_p29_L2.png	par le thm d'interversion limite-dérivée :
+TD2_Series_p29_L3.png	$f_n\xrightarrow{cvu}f$
+TD2_Series_p29_L4.png	$f$ est $\mathcal{C}^1$ sur $[a,1]$
+TD2_Series_p29_L5.png	$f'=g$
+TD2_Series_p29_L14.png	1. $\forall x\in]0,1]$, $\lim_{n\rightarrow+\infty}f_n(x)=\lim_{n\rightarrow+\infty}\frac{n(x^3+x)\cdot e^{-x}}{nx+1}$
+TD2_Series_p29_L15.png	$=\lim_{n\rightarrow+\infty}\frac{n(x^3+x)\cdot e^{-x}}{n(x+\frac{1}{n})}$
+TD2_Series_p29_L16.png	$=(x^2+1)\cdot e^{-x}$
+TD2_Series_p29_L17.png	Si $x=0$, $f_n(0)=\frac{n(0^3+0)e^{-0}}{n\times0+1}=0$
+TD2_Series_p29_L19.png	2. On a $f(x)=(x^2+1)e^{-x}$ $\forall x\in[0,1]$
+TD2_Series_p29_L20.png	$|f_n(x)-f(x)|=|\frac{n(x^3+x)e^{-x}}{nx+1}-(x^2+1)e^{-x}|$
+TD2_Series_p29_L21.png	$|n(x^3+x)e^{-x}-(nx+1)(x^2+1)e^{-x}|$
+TD2_Series_p29_L23.png	$=|(nx^3+nx)e^{-x}-(nx^3+nx+x^3+1)e^{-x}|$
+TD2_Series_p29_L24.png	$nx+1$
+TD2_Series_p30_L1.png	$=|-\frac{(x^2+1)e^{-x}}{nx+1}|=\frac{(x^2+1)e^{-x}}{nx+1}$
+TD2_Series_p30_L3.png	De plus, $x^2+1\le2$.
+TD2_Series_p30_L4.png	Donc $\frac{(x^2+1)e^{-x}}{nx+1}\le\frac{2e^{-a}}{na+1}$ et $x\ge a$
+TD2_Series_p30_L6.png	Donc $\lim_{n\rightarrow+\infty}\sup|f_n(x)-f(x)|\le\lim_{n\rightarrow+\infty}\frac{2e^{-a}}{na+1}=0$
+TD2_Series_p30_L7.png	$\Rightarrow|f_n(x)-f(x)|\le2$
+TD2_Series_p30_L9.png	$\ell=\int_0^1\frac{n(x^3+x)e^{-x}}{nx+1}dx$
+TD3_Series_p1_L1.png	TD3 - Séries de fonctions
+TD3_Series_p1_L8.png	1. Méthode 1 : Calc direct
+TD3_Series_p1_L9.png	Pour $x=0$, chaque terme $f_n(0)=0$, donc la série cvs vers $0$.
+TD3_Series_p1_L10.png	Pour $x>0$, on reconnait une série géométrique de raison
+TD3_Series_p1_L11.png	$r=e^{-x^2}$.
+TD3_Series_p1_L12.png	Comme $x^2>0$, on a $0<e^{-x^2}<1$ ce qui assure la convergence
+TD3_Series_p1_L13.png	de la série géométrique.
+TD3_Series_p1_L14.png	Puisque $f_n(x)\ge0$ pour tout $x\in\mathbb{R}_+$, la convergence absolue est
+TD3_Series_p1_L15.png	identique à la cvs.
+TD3_Series_p1_L18.png	Par le critère de D'Alembert $\sum f_n$ cv sur $\mathbb{R}_+$
+TD3_Series_p1_L19.png	$\Rightarrow\sum f_n$ cvs sur $\mathbb{R}_+$
+TD3_Series_p2_L1.png	2. convergence normale :
+TD3_Series_p2_L2.png	Méth 1 : cvu
+TD3_Series_p2_L3.png	$\cdot\sum f_n$ cvs vers $S$ sur $\mathbb{R}_+$
+TD3_Series_p2_L4.png	$\cdot(f_n)$ sont $\mathcal{C}^0$ sur $\mathbb{R}_+$
+TD3_Series_p2_L5.png	$\cdot S$ est discontinue en $0$
+TD3_Series_p2_L7.png	Méth 2 : soit $g_n(x)=xe^{-nx^2}$, $x\in\mathbb{R}_+$
+TD3_Series_p2_L8.png	$g_n'(x)=e^{-nx^2}-2nx^2e^{-nx^2}$
+TD3_Series_p2_L9.png	$=e^{-nx^2}(1-2nx^2)$
+TD3_Series_p2_L10.png	$g_n'(x)=0\Leftrightarrow x^2=\frac{1}{2n}\Leftrightarrow x=\sqrt{\frac{1}{2n}}=\frac{1}{\sqrt{2n}}$
+TD3_Series_p2_L12.png	$\sum_{n\ge1}\frac{1}{\sqrt{2n}}e^{-\frac{1}{2}}=\frac{e^{-\frac{1}{2}}}{\sqrt{2}}\sum\frac{1}{n^{1/2}}$
+TD3_Series_p2_L13.png	On reconnait une série de Riemann divergente $(\alpha=\frac{1}{2})$
+TD3_Series_p2_L14.png	Alors $\sum f_n$ ne cvn pas sur $\mathbb{R}_+$.
+TD3_Series_p3_L2.png	Donc $\forall x\in[a,+\infty[$, $|f_n(x)|\le g_n(a)$
+TD3_Series_p3_L3.png	$\Rightarrow\forall x\in[a,+\infty[$, $|f_n(a)|\le a(e^{-a^2})^n$
+TD3_Series_p3_L4.png	comme $a>0$, alors $\sum a(e^{-a^2})^n$ cv (voir q2)
+TD3_Series_p3_L6.png	$|R_n(x)|=\frac{x(e^{-x^2})^{n+1}}{1-e^{-x^2}}=\frac{xe^{-(n+1)x^2}}{1-e^{-x^2}}$
+TD3_Series_p3_L7.png	$\sup|R_n(x)|\ge R_n(\frac{1}{\sqrt{n+1}})$
+TD3_Series_p3_L9.png	$u$
+TD3_Series_p3_L10.png	$\frac{(n+1)e^{-1}}{\sqrt{n+1}}=\frac{\sqrt{n+1}}{e}\rightarrow+\infty$
+TD3_Series_p3_L11.png	D'où $\lim_{n\rightarrow+\infty}\|f_n\|_{\infty,\mathbb{R}_+}=+\infty$
+TD3_Series_p3_L12.png	Donc $\sum\|f_n\|_{\infty,\mathbb{R}_+}$ ne cv pas.
+TD3_Series_p3_L13.png	Ainsi $\sum f_n$ ne cvu pas.
+TD3_Series_p4_L7.png	1. $f_n(x)=\frac{1}{n^2}[x^n+(1-x)^n]$ sur $E=[0,1]$
+TD3_Series_p4_L14.png	Convergence normale :
+TD3_Series_p4_L15.png	$|f_n(x)|\le\frac{2}{n^2}$ car $(0\le x\le1\Leftrightarrow-1\le-x\le0\Leftrightarrow0\le1-x\le1)$
+TD3_Series_p4_L16.png	$\sum\frac{1}{n^2}$ est une série de Riemann convergente $(\alpha=2)$
+TD3_Series_p4_L17.png	Alors $\sum f_n$ cv n
+TD3_Series_p5_L1.png	2. $f_n(x)=\frac{1}{n^2+x^2}$ sur $E=\mathbb{R}$
+TD3_Series_p5_L2.png	$\forall x\in\mathbb{R}$, $\forall n\in\mathbb{N}^*$, $x^2+n^2\ge n^2$
+TD3_Series_p5_L3.png	$\Rightarrow\frac{1}{x^2+n^2}\le\frac{1}{n^2}$
+TD3_Series_p5_L5.png	$\sum\frac{1}{n^2}$ est une série de Riemann cvgte $(\alpha=2)$
+TD3_Series_p5_L6.png	Alors $\sum f_n$ cvn, cva, cvu, cvs.
+TD3_Series_p5_L7.png	3. $f_n(x)=\frac{(-1)^n}{n+x^2}$ sur $E=\mathbb{R}$
+TD3_Series_p5_L8.png	Soit $x$ fixé $f_n(x)=(-1)^n\frac{1}{n+x^2}$
