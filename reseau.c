@@ -14,7 +14,10 @@
 
 #define MAGIE "CAINRES1"
 #define MAGIE_YEUX "CAINRES2"   // réseau avec des yeux (carreaux d'image en tête de séquence)
-#define NB_TENSEURS 18
+#define MAGIE_FILTRES "CAINRES3" // yeux avec filtres (convolutions) avant chaque carreau
+#define NB_TENSEURS 22
+#define F1 16                    // filtres de la 1re couche (traits)
+#define F2 32                    // filtres de la 2e couche (formes)
 
 struct Reseau {
     Config cfg;
@@ -32,15 +35,28 @@ struct Reseau {
     // les yeux : une image découpée en nb_carreaux carreaux de taille_carreau pixels.
     // Chaque carreau devient un vecteur (comme un jeton) et occupe les premières positions.
     int taille_carreau, nb_carreaux;
+    int filtres, fh, fl;                       // filtres : 1 = convolutions avant la couche linéaire ; fh x fl = forme du carreau
+    int entree;                                // taille du vecteur qui entre dans CARW (pixels ou traits détectés)
+    float *traits;                             // B * carreaux_lot * entree (sortie des filtres, gardée pour l'arrière)
+    size_t traits_cap;
     const float *images;                       // B * carreaux_lot * taille_carreau, ou NULL
     int carreaux_lot;                          // carreaux par image dans le lot courant (<= nb_carreaux)
+    // alignement (CTC) : chaque carreau dit aussi quel caractère il voit (ou « rien »)
+    const uint16_t *ctc_cibles;                // B * ctc_max caractères attendus
+    const int *ctc_long;                       // B longueurs
+    int ctc_max;
+    float ctc_poids, perte_ctc;
+    float *ctc_d;                              // gradient des scores des carreaux (B*T*V)
+    size_t ctc_cap;
+    const float *dernieres_probs;              // probabilités du dernier passage
     // lecture rapide : clés et valeurs déjà calculées de chaque couche (une séquence)
     float *cache, *tampon;
     int cache_n;
 };
 
 // ordre des tenseurs de poids
-enum { WTE, WPE, LN1W, LN1B, QKVW, QKVB, PROJW, PROJB, LN2W, LN2B, FCW, FCB, FCPW, FCPB, LNFW, LNFB, CARW, CARB };
+enum { WTE, WPE, LN1W, LN1B, QKVW, QKVB, PROJW, PROJB, LN2W, LN2B, FCW, FCB, FCPW, FCPB, LNFW, LNFB, CARW, CARB,
+       CV1W, CV1B, CV2W, CV2B };
 
 static void *alloc_ok(void *p) {
     if (p == NULL) {
@@ -64,8 +80,10 @@ static void calculer_tailles(Reseau *r) {
         L * 4 * C * C, L * 4 * C,          // perceptron : couche cachée (4 fois plus large)
         L * C * 4 * C, L * C,              // perceptron : retour
         C, C,                              // normalisation finale
-        (size_t)r->taille_carreau * C,     // yeux : carreau d'image -> vecteur
-        r->taille_carreau ? C : 0
+        (size_t)r->entree * C,             // yeux : carreau d'image (ou ses traits) -> vecteur
+        r->taille_carreau ? C : 0,
+        r->filtres ? F1 * 9 : 0, r->filtres ? F1 : 0,           // filtres 3x3 sur les pixels
+        r->filtres ? (size_t)F2 * F1 * 9 : 0, r->filtres ? F2 : 0  // filtres 3x3 sur les traits
     };
     r->nb_parametres = 0;
     for (int i = 0; i < NB_TENSEURS; i++) {
@@ -84,11 +102,22 @@ static void repartir(Reseau *r) {
     }
 }
 
-static Reseau *allouer(Config cfg, int taille_carreau, int nb_carreaux) {
+// forme d'un carreau de d pixels : carré (côté multiple de 4) ou bande de 48 pixels de haut
+static int forme(int d, int *h, int *l) {
+    int c = (int)lround(sqrt((double)d));
+    if (d > 0 && c * c == d && c % 4 == 0 && c <= 32) { *h = *l = c; return 1; }
+    if (d > 0 && d % 48 == 0 && (d / 48) % 4 == 0 && d / 48 <= 32) { *h = 48; *l = d / 48; return 1; }
+    *h = *l = 0;
+    return 0;
+}
+
+static Reseau *allouer(Config cfg, int taille_carreau, int nb_carreaux, int filtres) {
     Reseau *r = alloc_ok(calloc(1, sizeof(Reseau)));
     r->cfg = cfg;
     r->taille_carreau = taille_carreau;
     r->nb_carreaux = nb_carreaux;
+    r->filtres = filtres && forme(taille_carreau, &r->fh, &r->fl);
+    r->entree = r->filtres ? (r->fh / 4) * (r->fl / 4) * F2 : taille_carreau;
     calculer_tailles(r);
     r->parametres = alloc_ok(calloc(r->nb_parametres, sizeof(float)));
     r->gradients = alloc_ok(calloc(r->nb_parametres, sizeof(float)));
@@ -119,7 +148,7 @@ Reseau *reseau_creer_yeux(Config cfg, int taille_carreau, int nb_carreaux, uint6
     if (cfg.vocab <= 0 || cfg.contexte <= 0 || cfg.couches <= 0 || cfg.tetes <= 0 ||
         cfg.largeur <= 0 || cfg.largeur % cfg.tetes != 0 || taille_carreau < 0 || nb_carreaux < 0 ||
         (taille_carreau > 0) != (nb_carreaux > 0) || nb_carreaux >= cfg.contexte) return NULL;
-    Reseau *r = allouer(cfg, taille_carreau, nb_carreaux);
+    Reseau *r = allouer(cfg, taille_carreau, nb_carreaux, 1);
     etat_alea = graine ? graine : 0x9E3779B97F4A7C15ULL;
     // poids au hasard, petits ; les projections qui reviennent dans le "courant
     // résiduel" sont encore réduites, pour que le réseau profond reste stable
@@ -130,6 +159,9 @@ Reseau *reseau_creer_yeux(Config cfg, int taille_carreau, int nb_carreaux, uint6
         float ecart = (i == PROJW || i == FCPW) ? ecart_residuel : 0.02f;
         for (size_t j = 0; j < r->tailles[i]; j++) r->t[i][j] = alea_normal(ecart);
     }
+    // filtres : initialisation adaptée aux ReLU (He)
+    for (size_t j = 0; j < r->tailles[CV1W]; j++) r->t[CV1W][j] = alea_normal(sqrtf(2.0f / 9));
+    for (size_t j = 0; j < r->tailles[CV2W]; j++) r->t[CV2W][j] = alea_normal(sqrtf(2.0f / (9 * F1)));
     int uns[] = {LN1W, LN2W, LNFW};   // normalisations : gain de 1 au départ
     for (int k = 0; k < 3; k++)
         for (size_t j = 0; j < r->tailles[uns[k]]; j++) r->t[uns[k]][j] = 1.0f;
@@ -147,11 +179,23 @@ void reseau_liberer(Reseau *r) {
     free(r->probs_suivant);
     free(r->cache);
     free(r->tampon);
+    free(r->ctc_d);
+    free(r->traits);
     free(r);
 }
 
 Config reseau_config(const Reseau *r) { return r->cfg; }
 int    reseau_nb_carreaux(const Reseau *r) { return r->nb_carreaux; }
+void   reseau_ctc(Reseau *r, const uint16_t *cibles, const int *longueurs, int max, float poids) {
+    r->ctc_cibles = cibles;
+    r->ctc_long = longueurs;
+    r->ctc_max = max;
+    r->ctc_poids = cibles ? poids : 0.0f;
+}
+float  reseau_perte_ctc(const Reseau *r) { return r->perte_ctc; }
+const float *reseau_probs_position(const Reseau *r, int t) {
+    return r->dernieres_probs ? r->dernieres_probs + (size_t)t * r->cfg.vocab : NULL;
+}
 int    reseau_taille_carreau(const Reseau *r) { return r->taille_carreau; }
 void   reseau_images(Reseau *r, const float *images, int nb) {
     r->images = images;
@@ -174,7 +218,7 @@ int reseau_sauver(const Reseau *r, const char *chemin) {
     int64_t etape = r->etape;
     size_t n = r->nb_parametres;
     int32_t yeux[2] = {r->taille_carreau, r->nb_carreaux};
-    int ok = fwrite(r->taille_carreau ? MAGIE_YEUX : MAGIE, 1, 8, f) == 8 && fwrite(cfg, sizeof(int32_t), 5, f) == 5 &&
+    int ok = fwrite(r->filtres ? MAGIE_FILTRES : r->taille_carreau ? MAGIE_YEUX : MAGIE, 1, 8, f) == 8 && fwrite(cfg, sizeof(int32_t), 5, f) == 5 &&
              (!r->taille_carreau || fwrite(yeux, sizeof(int32_t), 2, f) == 2) &&
              fwrite(&etape, sizeof(etape), 1, f) == 1 &&
              fwrite(r->parametres, sizeof(float), n, f) == n &&
@@ -194,8 +238,10 @@ Reseau *reseau_charger(const char *chemin) {
     char magie[8];
     int32_t c[5], yeux[2] = {0, 0};
     int64_t etape;
-    int avec_yeux = 0;
-    if (fread(magie, 1, 8, f) != 8 || (memcmp(magie, MAGIE, 8) != 0 && !(avec_yeux = !memcmp(magie, MAGIE_YEUX, 8))) ||
+    int avec_yeux = 0, filtres = 0;
+    if (fread(magie, 1, 8, f) != 8 ||
+        (memcmp(magie, MAGIE, 8) != 0 && !(avec_yeux = !memcmp(magie, MAGIE_YEUX, 8)) &&
+         !(avec_yeux = filtres = !memcmp(magie, MAGIE_FILTRES, 8))) ||
         fread(c, sizeof(int32_t), 5, f) != 5 || (avec_yeux && fread(yeux, sizeof(int32_t), 2, f) != 2) ||
         fread(&etape, sizeof(etape), 1, f) != 1) {
         fclose(f);
@@ -208,7 +254,12 @@ Reseau *reseau_charger(const char *chemin) {
         fclose(f);
         return NULL;
     }
-    Reseau *r = allouer(cfg, yeux[0], yeux[1]);
+    int fh, fl;
+    if (filtres && !forme(yeux[0], &fh, &fl)) {
+        fclose(f);
+        return NULL;
+    }
+    Reseau *r = allouer(cfg, yeux[0], yeux[1], filtres);
     size_t n = r->nb_parametres;
     if (fread(r->parametres, sizeof(float), n, f) != n || fread(r->m, sizeof(float), n, f) != n ||
         fread(r->v, sizeof(float), n, f) != n) {
@@ -302,13 +353,152 @@ static void plongement_arriere(float *dwte, float *dwpe, const float *dout, cons
 
 // les yeux : les P premières positions ne sont pas des jetons mais des carreaux
 // d'image ; chaque carreau (D pixels) devient un vecteur par une couche linéaire
+// Filtres sur un carreau (H x W) : 3x3 -> ReLU -> max 2x2 -> 3x3 -> ReLU -> max 2x2.
+// z garde les valeurs intermédiaires pour le passage arrière.
+#define MAXPIX (48 * 32)
+typedef struct {
+    float c1[F1 * MAXPIX], p1[F1 * MAXPIX / 4], c2[F2 * MAXPIX / 4];
+} Filtrage;
+
+static void filtres_avant(const Reseau *r, const float *x, Filtrage *z, float *sortie) {
+    int H = r->fh, W = r->fl, H2 = H / 2, W2 = W / 2, H4 = H / 4, W4 = W / 4;
+    const float *w1 = r->t[CV1W], *b1 = r->t[CV1B], *w2 = r->t[CV2W], *b2 = r->t[CV2B];
+    for (int k = 0; k < F1; k++)
+        for (int y = 0; y < H; y++)
+            for (int xx = 0; xx < W; xx++) {
+                float s = b1[k];
+                for (int dy = -1; dy <= 1; dy++)
+                    for (int dx = -1; dx <= 1; dx++) {
+                        int yy = y + dy, xc = xx + dx;
+                        if (yy >= 0 && yy < H && xc >= 0 && xc < W) s += w1[k * 9 + (dy + 1) * 3 + dx + 1] * x[yy * W + xc];
+                    }
+                z->c1[(k * H + y) * W + xx] = s > 0 ? s : 0;
+            }
+    for (int k = 0; k < F1; k++)
+        for (int y = 0; y < H2; y++)
+            for (int xx = 0; xx < W2; xx++) {
+                const float *c = z->c1 + (k * H + 2 * y) * W + 2 * xx;
+                z->p1[(k * H2 + y) * W2 + xx] = fmaxf(fmaxf(c[0], c[1]), fmaxf(c[W], c[W + 1]));
+            }
+    for (int k = 0; k < F2; k++)
+        for (int y = 0; y < H2; y++)
+            for (int xx = 0; xx < W2; xx++) {
+                float s = b2[k];
+                for (int j = 0; j < F1; j++) {
+                    const float *w = w2 + ((size_t)k * F1 + j) * 9, *p = z->p1 + j * H2 * W2;
+                    for (int dy = -1; dy <= 1; dy++) {
+                        int yy = y + dy;
+                        if (yy < 0 || yy >= H2) continue;
+                        for (int dx = -1; dx <= 1; dx++) {
+                            int xc = xx + dx;
+                            if (xc >= 0 && xc < W2) s += w[(dy + 1) * 3 + dx + 1] * p[yy * W2 + xc];
+                        }
+                    }
+                }
+                z->c2[(k * H2 + y) * W2 + xx] = s > 0 ? s : 0;
+            }
+    for (int k = 0; k < F2; k++)
+        for (int y = 0; y < H4; y++)
+            for (int xx = 0; xx < W4; xx++) {
+                const float *c = z->c2 + (k * H2 + 2 * y) * W2 + 2 * xx;
+                sortie[(k * H4 + y) * W4 + xx] = fmaxf(fmaxf(c[0], c[1]), fmaxf(c[W2], c[W2 + 1]));
+            }
+}
+
+// d : gradient sur la sortie (F2*H4*W4) ; accumule dans g1w, g1b, g2w, g2b
+static void filtres_arriere(const Reseau *r, const float *x, const Filtrage *z, const float *d, float *g1w, float *g1b,
+                            float *g2w, float *g2b) {
+    int H = r->fh, W = r->fl, H2 = H / 2, W2 = W / 2, H4 = H / 4, W4 = W / 4;
+    const float *w2 = r->t[CV2W];
+    static _Thread_local float dc2[F2 * MAXPIX / 4], dp1[F1 * MAXPIX / 4], dc1[F1 * MAXPIX];
+    memset(dc2, 0, sizeof(float) * F2 * H2 * W2);
+    memset(dp1, 0, sizeof(float) * F1 * H2 * W2);
+    memset(dc1, 0, sizeof(float) * F1 * H * W);
+    // max 2x2 (le gradient va au maximum, s'il est actif)
+    for (int k = 0; k < F2; k++)
+        for (int y = 0; y < H4; y++)
+            for (int xx = 0; xx < W4; xx++) {
+                float g = d[(k * H4 + y) * W4 + xx];
+                if (g == 0) continue;
+                int base = (k * H2 + 2 * y) * W2 + 2 * xx, idx[4] = {base, base + 1, base + W2, base + W2 + 1}, best = idx[0];
+                for (int q = 1; q < 4; q++)
+                    if (z->c2[idx[q]] > z->c2[best]) best = idx[q];
+                if (z->c2[best] > 0) dc2[best] += g;
+            }
+    // 2e couche de filtres
+    for (int k = 0; k < F2; k++)
+        for (int y = 0; y < H2; y++)
+            for (int xx = 0; xx < W2; xx++) {
+                float g = dc2[(k * H2 + y) * W2 + xx];
+                if (g == 0) continue;
+                g2b[k] += g;
+                for (int j = 0; j < F1; j++) {
+                    float *gw = g2w + ((size_t)k * F1 + j) * 9;
+                    const float *w = w2 + ((size_t)k * F1 + j) * 9, *p = z->p1 + j * H2 * W2;
+                    float *dp = dp1 + j * H2 * W2;
+                    for (int dy = -1; dy <= 1; dy++) {
+                        int yy = y + dy;
+                        if (yy < 0 || yy >= H2) continue;
+                        for (int dx = -1; dx <= 1; dx++) {
+                            int xc = xx + dx;
+                            if (xc < 0 || xc >= W2) continue;
+                            gw[(dy + 1) * 3 + dx + 1] += g * p[yy * W2 + xc];
+                            dp[yy * W2 + xc] += g * w[(dy + 1) * 3 + dx + 1];
+                        }
+                    }
+                }
+            }
+    for (int k = 0; k < F1; k++)
+        for (int y = 0; y < H2; y++)
+            for (int xx = 0; xx < W2; xx++) {
+                float g = dp1[(k * H2 + y) * W2 + xx];
+                if (g == 0) continue;
+                int base = (k * H + 2 * y) * W + 2 * xx, idx[4] = {base, base + 1, base + W, base + W + 1}, best = idx[0];
+                for (int q = 1; q < 4; q++)
+                    if (z->c1[idx[q]] > z->c1[best]) best = idx[q];
+                if (z->c1[best] > 0) dc1[best] += g;
+            }
+    for (int k = 0; k < F1; k++)
+        for (int y = 0; y < H; y++)
+            for (int xx = 0; xx < W; xx++) {
+                float g = dc1[(k * H + y) * W + xx];
+                if (g == 0) continue;
+                g1b[k] += g;
+                for (int dy = -1; dy <= 1; dy++)
+                    for (int dx = -1; dx <= 1; dx++) {
+                        int yy = y + dy, xc = xx + dx;
+                        if (yy >= 0 && yy < H && xc >= 0 && xc < W) g1w[k * 9 + (dy + 1) * 3 + dx + 1] += g * x[yy * W + xc];
+                    }
+            }
+}
+
 static void yeux_avant(Reseau *r, float *out, int B, int T) {
-    int C = r->cfg.largeur, D = r->taille_carreau, P = r->carreaux_lot < T ? r->carreaux_lot : T;
+    int C = r->cfg.largeur, D = r->entree, P = r->carreaux_lot < T ? r->carreaux_lot : T;
+    const float *entrees = r->images;
+    if (r->filtres) {
+        size_t n = (size_t)B * r->carreaux_lot * D;
+        if (r->traits_cap < n) {
+            free(r->traits);
+            r->traits = alloc_ok(malloc(n * sizeof(float)));
+            r->traits_cap = n;
+        }
+#pragma omp parallel
+        {
+            Filtrage *z = alloc_ok(malloc(sizeof(Filtrage)));
+#pragma omp for collapse(2)
+            for (int b = 0; b < B; b++)
+                for (int t = 0; t < P; t++)
+                    filtres_avant(r, r->images + ((size_t)b * r->carreaux_lot + t) * r->taille_carreau, z,
+                                  r->traits + ((size_t)b * r->carreaux_lot + t) * D);
+            free(z);
+        }
+        entrees = r->traits;
+    }
 #pragma omp parallel for collapse(2)
     for (int b = 0; b < B; b++)
         for (int t = 0; t < P; t++) {
             float *o = out + ((size_t)b * T + t) * C;
-            const float *x = r->images + ((size_t)b * r->carreaux_lot + t) * D, *wp = r->t[WPE] + (size_t)t * C;
+            const float *x = entrees + ((size_t)b * r->carreaux_lot + t) * D, *wp = r->t[WPE] + (size_t)t * C;
             for (int i = 0; i < C; i++) {
                 const float *w = r->t[CARW] + (size_t)i * D;
                 float s = r->t[CARB][i] + wp[i];
@@ -319,7 +509,8 @@ static void yeux_avant(Reseau *r, float *out, int B, int T) {
         }
 }
 static void yeux_arriere(Reseau *r, const float *dout, const uint16_t *inp, int B, int T) {
-    int C = r->cfg.largeur, D = r->taille_carreau, P = r->carreaux_lot < T ? r->carreaux_lot : T;
+    int C = r->cfg.largeur, D = r->entree, P = r->carreaux_lot < T ? r->carreaux_lot : T;
+    const float *entrees = r->filtres ? r->traits : r->images;
     // positions des jetons : comme d'habitude
     for (int b = 0; b < B; b++)
         for (int t = 0; t < T; t++) {
@@ -337,12 +528,48 @@ static void yeux_arriere(Reseau *r, const float *dout, const uint16_t *inp, int 
         for (int b = 0; b < B; b++)
             for (int t = 0; t < P; t++) {
                 float d = dout[((size_t)b * T + t) * C + i];
-                const float *x = r->images + ((size_t)b * r->carreaux_lot + t) * D;
+                const float *x = entrees + ((size_t)b * r->carreaux_lot + t) * D;
                 db += d;
 #pragma omp simd
                 for (int k = 0; k < D; k++) dw[k] += d * x[k];
             }
         r->g[CARB][i] += db;
+    }
+    if (!r->filtres) return;
+    // filtres : gradient des traits (CARW transposé), puis à travers les convolutions
+    size_t n1 = r->tailles[CV1W] + r->tailles[CV1B] + r->tailles[CV2W] + r->tailles[CV2B];
+#pragma omp parallel
+    {
+        Filtrage *z = alloc_ok(malloc(sizeof(Filtrage)));
+        float *loc = alloc_ok(calloc(n1, sizeof(float))), *dtr = alloc_ok(malloc(sizeof(float) * D)), *trait_tmp = alloc_ok(malloc(sizeof(float) * D));
+        float *g1w = loc, *g1b = g1w + r->tailles[CV1W], *g2w = g1b + r->tailles[CV1B], *g2b = g2w + r->tailles[CV2W];
+#pragma omp for collapse(2)
+        for (int b = 0; b < B; b++)
+            for (int t = 0; t < P; t++) {
+                const float *d = dout + ((size_t)b * T + t) * C;
+                for (int k = 0; k < D; k++) dtr[k] = 0;
+                for (int i = 0; i < C; i++) {
+                    float di = d[i];
+                    if (di == 0) continue;
+                    const float *w = r->t[CARW] + (size_t)i * D;
+#pragma omp simd
+                    for (int k = 0; k < D; k++) dtr[k] += di * w[k];
+                }
+                const float *x = r->images + ((size_t)b * r->carreaux_lot + t) * r->taille_carreau;
+                filtres_avant(r, x, z, trait_tmp);   // recalcul des valeurs intermédiaires
+                filtres_arriere(r, x, z, dtr, g1w, g1b, g2w, g2b);
+            }
+#pragma omp critical
+        {
+            for (size_t j = 0; j < r->tailles[CV1W]; j++) r->g[CV1W][j] += g1w[j];
+            for (size_t j = 0; j < r->tailles[CV1B]; j++) r->g[CV1B][j] += g1b[j];
+            for (size_t j = 0; j < r->tailles[CV2W]; j++) r->g[CV2W][j] += g2w[j];
+            for (size_t j = 0; j < r->tailles[CV2B]; j++) r->g[CV2B][j] += g2b[j];
+        }
+        free(z);
+        free(loc);
+        free(dtr);
+        free(trait_tmp);
     }
 }
 
@@ -463,8 +690,9 @@ static void matmul_arriere(float *dinp, float *dw, float *dbiais, const float *d
     }
 }
 
-// attention : chaque position regarde les positions précédentes et y puise l'information utile
-static void attention_avant(float *out, float *preatt, float *att, const float *inp, int B, int T, int C, int NH) {
+// attention : chaque position regarde les positions précédentes et y puise l'information utile.
+// Les « prefixe » premières positions (les carreaux d'image) se voient toutes entre elles.
+static void attention_avant(float *out, float *preatt, float *att, const float *inp, int B, int T, int C, int NH, int prefixe) {
     int hs = C / NH;
     float echelle = 1.0f / sqrtf((float)hs);
 #pragma omp parallel for collapse(3)
@@ -474,8 +702,9 @@ static void attention_avant(float *out, float *preatt, float *att, const float *
                 const float *q = inp + ((size_t)b * T + t) * 3 * C + h * hs;
                 float *pre = preatt + (((size_t)b * NH + h) * T + t) * T;
                 float *a = att + (((size_t)b * NH + h) * T + t) * T;
+                int fin = t < prefixe ? prefixe - 1 : t;
                 float maxi = -1e30f;
-                for (int t2 = 0; t2 <= t; t2++) {
+                for (int t2 = 0; t2 <= fin; t2++) {
                     const float *k = inp + ((size_t)b * T + t2) * 3 * C + C + h * hs;
                     float s = 0;
                     for (int i = 0; i < hs; i++) s += q[i] * k[i];
@@ -484,29 +713,30 @@ static void attention_avant(float *out, float *preatt, float *att, const float *
                     if (s > maxi) maxi = s;
                 }
                 float somme = 0;
-                for (int t2 = 0; t2 <= t; t2++) {
+                for (int t2 = 0; t2 <= fin; t2++) {
                     float e = expf(pre[t2] - maxi);
                     a[t2] = e;
                     somme += e;
                 }
                 float inv = 1.0f / somme;
-                for (int t2 = 0; t2 < T; t2++) a[t2] = t2 <= t ? a[t2] * inv : 0.0f;
+                for (int t2 = 0; t2 < T; t2++) a[t2] = t2 <= fin ? a[t2] * inv : 0.0f;
                 float *o = out + ((size_t)b * T + t) * C + h * hs;
                 for (int i = 0; i < hs; i++) o[i] = 0;
-                for (int t2 = 0; t2 <= t; t2++) {
+                for (int t2 = 0; t2 <= fin; t2++) {
                     const float *vv = inp + ((size_t)b * T + t2) * 3 * C + 2 * C + h * hs;
                     for (int i = 0; i < hs; i++) o[i] += a[t2] * vv[i];
                 }
             }
 }
 static void attention_arriere(float *dinp, float *dpreatt, float *datt, const float *dout, const float *inp,
-                              const float *att, int B, int T, int C, int NH) {
+                              const float *att, int B, int T, int C, int NH, int prefixe) {
     int hs = C / NH;
     float echelle = 1.0f / sqrtf((float)hs);
 #pragma omp parallel for collapse(2)
     for (int b = 0; b < B; b++)
         for (int h = 0; h < NH; h++)
             for (int t = 0; t < T; t++) {
+                int fin = t < prefixe ? prefixe - 1 : t;
                 const float *a = att + (((size_t)b * NH + h) * T + t) * T;
                 float *da = datt + (((size_t)b * NH + h) * T + t) * T;
                 float *dpre = dpreatt + (((size_t)b * NH + h) * T + t) * T;
@@ -514,7 +744,7 @@ static void attention_arriere(float *dinp, float *dpreatt, float *datt, const fl
                 float *dq = dinp + ((size_t)b * T + t) * 3 * C + h * hs;
                 const float *d = dout + ((size_t)b * T + t) * C + h * hs;
                 // à travers la moyenne pondérée des valeurs
-                for (int t2 = 0; t2 <= t; t2++) {
+                for (int t2 = 0; t2 <= fin; t2++) {
                     const float *vv = inp + ((size_t)b * T + t2) * 3 * C + 2 * C + h * hs;
                     float *dv = dinp + ((size_t)b * T + t2) * 3 * C + 2 * C + h * hs;
                     float s = 0;
@@ -526,10 +756,10 @@ static void attention_arriere(float *dinp, float *dpreatt, float *datt, const fl
                 }
                 // à travers le softmax
                 float somme = 0;
-                for (int t2 = 0; t2 <= t; t2++) somme += a[t2] * da[t2];
-                for (int t2 = 0; t2 <= t; t2++) dpre[t2] = a[t2] * (da[t2] - somme);
+                for (int t2 = 0; t2 <= fin; t2++) somme += a[t2] * da[t2];
+                for (int t2 = 0; t2 <= fin; t2++) dpre[t2] = a[t2] * (da[t2] - somme);
                 // à travers le produit requête · clé
-                for (int t2 = 0; t2 <= t; t2++) {
+                for (int t2 = 0; t2 <= fin; t2++) {
                     const float *k = inp + ((size_t)b * T + t2) * 3 * C + C + h * hs;
                     float *dk = dinp + ((size_t)b * T + t2) * 3 * C + C + h * hs;
                     float g = dpre[t2] * echelle;
@@ -588,6 +818,78 @@ static void softmax(float *probs, const float *logits, int BT, int V) {
 // ---------------------------------------------------------
 #define L_(x, l, n) ((x) + (size_t)(l) * (n))
 
+// CTC : sur les P premières positions (les carreaux), « rien » = jeton 0.
+// Calcule la perte (par caractère, moyenne sur le lot) et son gradient sur les scores.
+static double lse(double a, double b) {
+    if (a == -INFINITY) return b;
+    if (b == -INFINITY) return a;
+    return a > b ? a + log1p(exp(b - a)) : b + log1p(exp(a - b));
+}
+static float ctc(Reseau *r, const float *probs, int B, int T) {
+    int V = r->cfg.vocab, P = r->carreaux_lot < T ? r->carreaux_lot : T;
+    size_t n = (size_t)B * T * V;
+    if (r->ctc_cap < n) {
+        free(r->ctc_d);
+        r->ctc_d = alloc_ok(malloc(n * sizeof(float)));
+        r->ctc_cap = n;
+    }
+    memset(r->ctc_d, 0, n * sizeof(float));
+    double total = 0;
+    int comptes = 0;
+#pragma omp parallel for reduction(+ : total, comptes)
+    for (int b = 0; b < B; b++) {
+        int U = r->ctc_long[b], S = 2 * U + 1;
+        const uint16_t *y = r->ctc_cibles + (size_t)b * r->ctc_max;
+        int rep = 0;
+        for (int u = 1; u < U; u++) rep += y[u] == y[u - 1];
+        if (U <= 0 || U + rep > P) continue;             // ligne trop dense pour ses carreaux
+        double *la = malloc(sizeof(double) * P * S), *lb = malloc(sizeof(double) * P * S);
+        if (!la || !lb) { free(la); free(lb); continue; }
+#define LAB(s) ((s) % 2 ? y[(s) / 2] : 0)
+#define LP(t, k) log(fmax((double)probs[((size_t)b * T + (t)) * V + (k)], 1e-30))
+        for (int i = 0; i < P * S; i++) la[i] = lb[i] = -INFINITY;
+        la[0] = LP(0, 0);
+        if (S > 1) la[1] = LP(0, LAB(1));
+        for (int t = 1; t < P; t++)
+            for (int s2 = 0; s2 < S; s2++) {
+                double v = la[(t - 1) * S + s2];
+                if (s2 > 0) v = lse(v, la[(t - 1) * S + s2 - 1]);
+                if (s2 > 1 && LAB(s2) != 0 && LAB(s2) != LAB(s2 - 2)) v = lse(v, la[(t - 1) * S + s2 - 2]);
+                la[t * S + s2] = v == -INFINITY ? v : v + LP(t, LAB(s2));
+            }
+        lb[(P - 1) * S + S - 1] = LP(P - 1, LAB(S - 1));
+        if (S > 1) lb[(P - 1) * S + S - 2] = LP(P - 1, LAB(S - 2));
+        for (int t = P - 2; t >= 0; t--)
+            for (int s2 = S - 1; s2 >= 0; s2--) {
+                double v = lb[(t + 1) * S + s2];
+                if (s2 + 1 < S) v = lse(v, lb[(t + 1) * S + s2 + 1]);
+                if (s2 + 2 < S && LAB(s2) != 0 && LAB(s2) != LAB(s2 + 2)) v = lse(v, lb[(t + 1) * S + s2 + 2]);
+                lb[t * S + s2] = v == -INFINITY ? v : v + LP(t, LAB(s2));
+            }
+        double logp = lse(la[(P - 1) * S + S - 1], S > 1 ? la[(P - 1) * S + S - 2] : -INFINITY);
+        if (isfinite(logp)) {
+            total += -logp / U;
+            comptes++;
+            float echelle = r->ctc_poids / (float)(B * U);
+            for (int t = 0; t < P; t++) {
+                const float *p = probs + ((size_t)b * T + t) * V;
+                float *d = r->ctc_d + ((size_t)b * T + t) * V;
+                for (int k = 0; k < V; k++) d[k] = p[k] * echelle;
+                for (int s2 = 0; s2 < S; s2++) {
+                    double g = la[t * S + s2] + lb[t * S + s2] - LP(t, LAB(s2)) - logp;
+                    if (g > -60) d[LAB(s2)] -= (float)exp(g) * echelle;
+                }
+            }
+        }
+#undef LAB
+#undef LP
+        free(la);
+        free(lb);
+    }
+    r->perte_ctc = comptes ? (float)(total / comptes) : 0.0f;
+    return (float)(total / B);
+}
+
 // Calcule tout jusqu'aux probabilités. Si cibles != NULL, calcule la perte.
 static float avant(Reseau *r, Acts *a, const uint16_t *entrees, const uint16_t *cibles, int B, int T) {
     Config c = r->cfg;
@@ -596,6 +898,7 @@ static float avant(Reseau *r, Acts *a, const uint16_t *entrees, const uint16_t *
 
     plongement_avant(a->encode, entrees, r->t[WTE], r->t[WPE], B, T, C);
     if (r->carreaux_lot && r->images) yeux_avant(r, a->encode, B, T);
+    int prefixe = r->carreaux_lot && r->images ? (r->carreaux_lot < T ? r->carreaux_lot : T) : 0;
     float *courant = a->encode;   // le "courant résiduel" qui traverse les couches
     for (int l = 0; l < c.couches; l++) {
         float *ln1 = L_(a->ln1, l, btc), *qkv = L_(a->qkv, l, btc * 3), *atty = L_(a->atty, l, btc);
@@ -606,7 +909,7 @@ static float avant(Reseau *r, Acts *a, const uint16_t *entrees, const uint16_t *
         norme_avant(ln1, L_(a->ln1_moy, l, BT), L_(a->ln1_rstd, l, BT), courant,
                     L_(r->t[LN1W], l, C), L_(r->t[LN1B], l, C), BT, C);
         matmul_avant(qkv, ln1, L_(r->t[QKVW], l, (size_t)3 * C * C), L_(r->t[QKVB], l, 3 * C), BT, C, 3 * C);
-        attention_avant(atty, preatt, at, qkv, B, T, C, NH);
+        attention_avant(atty, preatt, at, qkv, B, T, C, NH, prefixe);
         matmul_avant(proj, atty, L_(r->t[PROJW], l, (size_t)C * C), L_(r->t[PROJB], l, C), BT, C, C);
         addition(res2, courant, proj, btc);
         norme_avant(ln2, L_(a->ln2_moy, l, BT), L_(a->ln2_rstd, l, BT), res2,
@@ -621,7 +924,9 @@ static float avant(Reseau *r, Acts *a, const uint16_t *entrees, const uint16_t *
     // la sortie réutilise les vecteurs des jetons ("poids liés")
     matmul_avant(a->logits, a->lnf, r->t[WTE], NULL, BT, C, V);
     softmax(a->probs, a->logits, BT, V);
+    r->dernieres_probs = a->probs;
     if (cibles == NULL) return 0.0f;
+    float perte_ctc = r->ctc_cibles && r->carreaux_lot && r->images ? r->ctc_poids * ctc(r, a->probs, B, T) : 0.0f;
     double somme = 0;
     int actifs = 0;
     for (int i = 0; i < BT; i++) {
@@ -631,7 +936,7 @@ static float avant(Reseau *r, Acts *a, const uint16_t *entrees, const uint16_t *
         a->pertes[i] = -logf(p > 1e-30f ? p : 1e-30f);
         somme += a->pertes[i];
     }
-    return actifs ? (float)(somme / actifs) : 0.0f;
+    return (actifs ? (float)(somme / actifs) : 0.0f) + perte_ctc;
 }
 
 static void arriere(Reseau *r, Acts *a, Acts *da, const uint16_t *entrees, const uint16_t *cibles, int B, int T) {
@@ -651,6 +956,8 @@ static void arriere(Reseau *r, Acts *a, Acts *da, const uint16_t *entrees, const
         for (int j = 0; j < V; j++) dl[j] = p[j] * inv;
         dl[cibles[i]] -= inv;
     }
+    if (r->ctc_cibles && r->carreaux_lot && r->images)
+        for (size_t i = 0; i < (size_t)BT * V; i++) da->logits[i] += r->ctc_d[i];
     matmul_arriere(da->lnf, r->g[WTE], NULL, da->logits, a->lnf, r->t[WTE], BT, C, V);
     float *dernier = c.couches > 0 ? L_(a->res3, c.couches - 1, btc) : a->encode;
     float *ddernier = c.couches > 0 ? L_(da->res3, c.couches - 1, btc) : da->encode;
@@ -682,7 +989,8 @@ static void arriere(Reseau *r, Acts *a, Acts *da, const uint16_t *entrees, const
         matmul_arriere(L_(da->atty, l, btc), L_(r->g[PROJW], l, (size_t)C * C), L_(r->g[PROJB], l, C), dproj,
                        L_(a->atty, l, btc), L_(r->t[PROJW], l, (size_t)C * C), BT, C, C);
         attention_arriere(L_(da->qkv, l, btc * 3), L_(da->preatt, l, att), L_(da->att, l, att), L_(da->atty, l, btc),
-                          L_(a->qkv, l, btc * 3), L_(a->att, l, att), B, T, C, NH);
+                          L_(a->qkv, l, btc * 3), L_(a->att, l, att), B, T, C, NH,
+                          r->carreaux_lot && r->images ? (r->carreaux_lot < T ? r->carreaux_lot : T) : 0);
         matmul_arriere(L_(da->ln1, l, btc), L_(r->g[QKVW], l, (size_t)3 * C * C), L_(r->g[QKVB], l, 3 * C),
                        L_(da->qkv, l, btc * 3), L_(a->ln1, l, btc), L_(r->t[QKVW], l, (size_t)3 * C * C), BT, C, 3 * C);
         norme_arriere(dcourant, L_(r->g[LN1W], l, C), L_(r->g[LN1B], l, C), L_(da->ln1, l, btc), courant,
@@ -721,7 +1029,7 @@ float reseau_apprendre(Reseau *r, const uint16_t *entrees, const uint16_t *cible
     size_t debut = 0;
     for (int ti = 0; ti < NB_TENSEURS; ti++) {
         // pas de décroissance des poids pour les biais et les normalisations
-        int avec_decroissance = ti == WTE || ti == WPE || ti == QKVW || ti == PROJW || ti == FCW || ti == FCPW || ti == CARW;
+        int avec_decroissance = ti == WTE || ti == WPE || ti == QKVW || ti == PROJW || ti == FCW || ti == FCPW || ti == CARW || ti == CV2W;
         float wd = avec_decroissance ? decroissance : 0.0f;
         size_t n = r->tailles[ti];
 #pragma omp parallel for

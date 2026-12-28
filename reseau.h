@@ -43,6 +43,13 @@ void    reseau_images(Reseau *r, const float *images, int nb_carreaux_par_image)
 int     reseau_nb_carreaux(const Reseau *r);
 int     reseau_taille_carreau(const Reseau *r);
 
+// Alignement (CTC) : en plus de la suite du texte, chaque carreau apprend à dire
+// quel caractère il voit (jeton 0 = rien). cibles : B * max caractères, longueurs : B.
+// poids 0 ou cibles NULL : désactivé. La perte d'apprentissage inclut poids * CTC.
+void    reseau_ctc(Reseau *r, const uint16_t *cibles, const int *longueurs, int max, float poids);
+float   reseau_perte_ctc(const Reseau *r);                   // CTC moyenne par caractère (dernier lot)
+const float *reseau_probs_position(const Reseau *r, int t);  // probabilités à la position t (dernier passage, B = 1)
+
 // Lecture rapide d'une seule séquence : reseau_lire_debut lit les n premiers jetons
 // (et l'image donnée par reseau_images) et renvoie les probabilités du suivant ;
 // reseau_lire_suivant ajoute un jeton en réutilisant les calculs précédents.

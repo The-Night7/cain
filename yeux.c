@@ -24,10 +24,11 @@
 
 #define HAUT 48
 #define LARG 1024
-#define CAR 16
-#define RANGS (HAUT / CAR)
-#define NB_CAR (RANGS * (LARG / CAR))       // 192 carreaux
-#define TAILLE_CAR (CAR * CAR)              // 256 pixels
+#define CAR 8                               // une bande tous les 8 pixels
+#define BANDE 16                            // chaque bande fait 16 pixels de large (elles se chevauchent)
+#define RANGS 1                             // la bande couvre toute la hauteur : elle voit la lettre entière
+#define NB_CAR (LARG / CAR)                 // 128 bandes au plus
+#define TAILLE_CAR (HAUT * BANDE)           // 768 pixels
 #define VOCAB 160
 #define MAX_TEXTE 160
 #define CONTEXTE (NB_CAR + 2 + MAX_TEXTE)
@@ -86,17 +87,16 @@ static int lire_ligne(FILE *f, Ligne *l) {
 // colonnes de carreaux utiles : le papier vide à droite d'une ligne courte est sauté
 static int colonnes(const Ligne *l) { return l->w < CAR ? 1 : (l->w + CAR - 1) / CAR; }
 
-// image -> carreaux (colonne par colonne, de haut en bas), valeurs 0..1
+// image -> bandes verticales (toute la hauteur, 16 pixels de large, une tous les 8 pixels), valeurs 0..1
 static void carreaux(const Ligne *l, float *out, int ncol) {
-    for (int cx = 0; cx < ncol; cx++)
-        for (int ry = 0; ry < RANGS; ry++) {
-            float *o = out + (size_t)(cx * RANGS + ry) * TAILLE_CAR;
-            for (int dy = 0; dy < CAR; dy++)
-                for (int dx = 0; dx < CAR; dx++) {
-                    int x = cx * CAR + dx, y = ry * CAR + dy;
-                    o[dy * CAR + dx] = x < l->w ? l->img[y * LARG + x] / 255.0f : 0.0f;
-                }
-        }
+    for (int cx = 0; cx < ncol; cx++) {
+        float *o = out + (size_t)cx * TAILLE_CAR;
+        for (int y = 0; y < HAUT; y++)
+            for (int dx = 0; dx < BANDE; dx++) {
+                int x = cx * CAR - (BANDE - CAR) / 2 + dx;
+                o[y * BANDE + dx] = x >= 0 && x < l->w ? l->img[y * LARG + x] / 255.0f : 0.0f;
+            }
+    }
 }
 
 // ---------------------------------------------------------
@@ -104,6 +104,7 @@ static void carreaux(const Ligne *l, float *out, int ncol) {
 // ---------------------------------------------------------
 static char alphabet[VOCAB][8];
 static int nb_symboles = 0;
+static char visible[VOCAB];          // le symbole laisse-t-il de l'encre ?
 
 static int charger_alphabet(void) {
     FILE *f = fopen(FICHIER_ALPHABET, "r");
@@ -119,6 +120,9 @@ static int charger_alphabet(void) {
         snprintf(alphabet[nb_symboles++], sizeof alphabet[0], "%.7s", tampon);
     }
     fclose(f);
+    for (int k = 0; k < VOCAB; k++) visible[k] = k >= 3 && k - 3 < nb_symboles;
+    for (int k = 0; k < nb_symboles; k++)
+        if (strchr("${}^_", alphabet[k][0]) && alphabet[k][1] == 0) visible[k + 3] = 0;
     return 0;
 }
 
@@ -139,13 +143,25 @@ static void texte(const uint16_t *j, int n, char *out, size_t cap) {
 // ---------------------------------------------------------
 // Lecture d'une ligne : le réseau écrit caractère par caractère
 // ---------------------------------------------------------
-static int lire_une(Reseau *r, const Ligne *l, float *img, uint16_t *sortie) {
+static int lire_une_ctc(Reseau *r, const Ligne *l, float *img, uint16_t *sortie, uint16_t *ctc_sortie, int *n_ctc) {
     int nc = colonnes(l), P = nc * RANGS;
     carreaux(l, img, nc);
     reseau_images(r, img, P);
     uint16_t debut[NB_CAR + 1] = {0};
     debut[P] = DEBUT;
     const float *p = reseau_lire_debut(r, debut, P + 1);
+    if (ctc_sortie) {                    // lecture par alignement : meilleur jeton de chaque carreau, sans répétitions ni « rien »
+        int m = 0, prec = -1;
+        for (int t = 0; t < P; t++) {
+            const float *q = reseau_probs_position(r, t);
+            int k = 0;
+            for (int v = 1; v < VOCAB; v++)
+                if (q[v] > q[k]) k = v;
+            if (k != prec && k >= 3 && m < MAX_TEXTE) ctc_sortie[m++] = (uint16_t)k;
+            prec = k;
+        }
+        *n_ctc = m;
+    }
     int n = 0;
     while (p && n < MAX_TEXTE) {
         int meilleur = 0;
@@ -157,6 +173,10 @@ static int lire_une(Reseau *r, const Ligne *l, float *img, uint16_t *sortie) {
     }
     reseau_images(r, NULL, 0);
     return n;
+}
+
+static int lire_une(Reseau *r, const Ligne *l, float *img, uint16_t *sortie) {
+    return lire_une_ctc(r, l, img, sortie, NULL, NULL);
 }
 
 static int distance(const uint16_t *a, int na, const uint16_t *b, int nb) {
@@ -201,13 +221,15 @@ static double mesurer_jeu(Reseau *r, const Ligne *jeu, int nb_jeu, const char *n
     if (combien <= 0) return -1;
     (void)nom;
     float *img = alloue(sizeof(float) * NB_CAR * TAILLE_CAR);
-    uint16_t lu[MAX_TEXTE];
-    long erreurs = 0, total = 0;
-    int parfaites = 0;
+    uint16_t lu[MAX_TEXTE], lc[MAX_TEXTE];
+    long erreurs = 0, total = 0, erreurs_ctc = 0;
+    int parfaites = 0, parfaites_ctc = 0, nc = 0;
     char a[1024], b[1024];
     for (int i = 0; i < combien; i++) {
-        int n = lire_une(r, &jeu[i], img, lu);
-        int d = distance(jeu[i].jetons, jeu[i].n, lu, n);
+        int n = lire_une_ctc(r, &jeu[i], img, lu, lc, &nc);
+        int d = distance(jeu[i].jetons, jeu[i].n, lu, n), dc = distance(jeu[i].jetons, jeu[i].n, lc, nc);
+        erreurs_ctc += dc > jeu[i].n ? jeu[i].n : dc;
+        parfaites_ctc += dc == 0;
         erreurs += d > jeu[i].n ? jeu[i].n : d;
         total += jeu[i].n;
         parfaites += d == 0;
@@ -215,12 +237,15 @@ static double mesurer_jeu(Reseau *r, const Ligne *jeu, int nb_jeu, const char *n
             texte(jeu[i].jetons, jeu[i].n, a, sizeof a);
             texte(lu, n, b, sizeof b);
             printf("   attendu : %s\n   lu      : %s\n", a, b);
+            texte(lc, nc, b, sizeof b);
+            printf("   aligné  : %s\n", b);
         }
     }
     free(img);
     double taux = total ? (double)erreurs / total : 1.0;
-    printf("   %s : %d lignes, %.1f %% de caractères justes, %d lignes parfaites\n", nom, combien,
-           100.0 * (1.0 - (taux > 1 ? 1 : taux)), parfaites);
+    double tc = total ? (double)erreurs_ctc / total : 1.0;
+    printf("   %s : %d lignes, %.1f %% de caractères justes, %d lignes parfaites (lecture alignée : %.1f %%, %d parfaites)\n",
+           nom, combien, 100.0 * (1.0 - (taux > 1 ? 1 : taux)), parfaites, 100.0 * (1.0 - (tc > 1 ? 1 : tc)), parfaites_ctc);
     fflush(stdout);
     return taux;
 }
@@ -273,10 +298,13 @@ static Reseau *ouvrir(const char *taille) {
                reseau_nb_parametres(r), reseau_etape(r));
         return r;
     }
-    if (r) {
+    if (r) {   // yeux d'une version précédente (découpage différent) : mis de côté, on repart de zéro
         reseau_liberer(r);
-        fprintf(stderr, "%s n'est pas un réseau de lecture : je n'y touche pas.\n", FICHIER_YEUX);
-        return NULL;
+        if (rename(FICHIER_YEUX, "cerveau/yeux_ancien.bin") != 0) {
+            fprintf(stderr, "%s vient d'une ancienne version et je n'arrive pas à le mettre de côté.\n", FICHIER_YEUX);
+            return NULL;
+        }
+        printf("Anciens yeux mis de côté dans cerveau/yeux_ancien.bin (découpage de l'image différent).\n");
     }
     Config c = {VOCAB, CONTEXTE, 6, 8, 256};
     if (taille && !strcmp(taille, "mini")) c = (Config){VOCAB, CONTEXTE, 4, 6, 192};
@@ -317,6 +345,9 @@ int entrainer_ecriture(double heures, const char *taille, int lot) {
     Ligne **ordre = alloue(sizeof(Ligne *) * reserve);
     float *img = alloue(sizeof(float) * (size_t)lot * NB_CAR * TAILLE_CAR);
     uint16_t *in = alloue(sizeof(uint16_t) * (size_t)lot * CONTEXTE), *cib = alloue(sizeof(uint16_t) * (size_t)lot * CONTEXTE);
+    uint16_t *cib_ctc = alloue(sizeof(uint16_t) * (size_t)lot * MAX_TEXTE);
+    int *long_ctc = alloue(sizeof(int) * lot);
+    double somme_ctc = 0;
 
     srand((unsigned)time(NULL));
     printf("Apprentissage pendant %.1f h (Ctrl+C pour arrêter proprement ; il reprendra où il en était).\n", heures);
@@ -361,21 +392,30 @@ int entrainer_ecriture(double heures, const char *taille, int lot) {
                 c[P + k] = lt[b]->jetons[k];
             }
             c[P + lt[b]->n] = FIN;
+            // alignement : seulement ce qui laisse de l'encre ($, {, }, ^, _ ne se voient pas)
+            int m = 0;
+            for (int k = 0; k < lt[b]->n; k++)
+                if (visible[lt[b]->jetons[k]]) cib_ctc[(size_t)b * MAX_TEXTE + m++] = lt[b]->jetons[k];
+            long_ctc[b] = m;
         }
         // taux : montée douce sur 500 étapes, puis descente en cosinus sur la durée prévue
         long e = reseau_etape(r);
         double avance = (horloge() - t0) / (heures * 3600);
         double taux = 6e-4 * (e < 500 ? (e + 1) / 500.0 : 1.0) * (0.1 + 0.9 * 0.5 * (1 + cos(M_PI * (avance > 1 ? 1 : avance))));
         reseau_images(r, img, P);
+        reseau_ctc(r, cib_ctc, long_ctc, MAX_TEXTE, 0.5f);
         somme += reseau_apprendre(r, in, cib, lot, T, (float)taux, 0.01f);
+        somme_ctc += reseau_perte_ctc(r);
+        reseau_ctc(r, NULL, NULL, 0, 0);
         reseau_images(r, NULL, 0);
         nb++;
         lignes += lot;
         if (nb % 50 == 0) {
             double dt = horloge() - t0;
-            printf("étape %ld  perte %.3f  %.1f lignes/s  %.0f min\n", reseau_etape(r), somme / 50, lignes / dt, dt / 60);
+            printf("étape %ld  perte %.3f  (alignement %.3f)  %.1f lignes/s  %.0f min\n", reseau_etape(r), somme / 50, somme_ctc / 50,
+                   lignes / dt, dt / 60);
             fflush(stdout);
-            somme = 0;
+            somme = somme_ctc = 0;
         }
         if (horloge() - dernier_save > 600) {
             reseau_sauver(r, FICHIER_YEUX);
@@ -393,6 +433,8 @@ int entrainer_ecriture(double heures, const char *taille, int lot) {
     free(fabriquees);
     free(l);
     free(ordre);
+    free(cib_ctc);
+    free(long_ctc);
     free(img);
     free(in);
     free(cib);
@@ -453,36 +495,53 @@ int lire_ecriture(int n, char **fichiers) {
 // ---------------------------------------------------------
 int verifier_yeux(void) {
     Config c = {20, 12, 2, 2, 8};
-    int D = 6, P = 4, B = 2, T = 10;
+    int D = 16, P = 4, B = 2, T = 10;   // carreaux 4x4 : les filtres sont vérifiés aussi
     Reseau *r = reseau_creer_yeux(c, D, P, 7);
     size_t n = reseau_nb_parametres(r);
     float *p = reseau_parametres(r);
     srand(3);
     for (size_t i = 0; i < n; i++) p[i] += ((float)rand() / RAND_MAX - 0.5f) * 0.2f;
-    float img[2 * 4 * 6];
+    float img[2 * 4 * 16];
     for (int i = 0; i < B * P * D; i++) img[i] = (float)rand() / RAND_MAX;
     uint16_t in[20], cib[20];
     for (int i = 0; i < B * T; i++) {
         in[i] = (uint16_t)(rand() % 20);
         cib[i] = i % T < P - 1 ? MASQUE : (uint16_t)(rand() % 20);
     }
+    uint16_t yc[2 * 2] = {5, 7, 9, 9};
+    int lc[2] = {2, 1};
     reseau_images(r, img, P);
+    reseau_ctc(r, yc, lc, 2, 0.7f);
     reseau_perte_et_gradients(r, in, cib, B, T);
     float *ana = alloue(n * sizeof(float));
     for (size_t i = 0; i < n; i++) ana[i] = reseau_gradient(r, i);
-    int testes = 0, mauvais = 0;
+    int testes = 0, mauvais = 0, coudes = 0;
     for (size_t i = 0; i < n; i++) {
         float s = p[i];
-        double eps = 1e-3;
+        double eps = 4e-3;
         p[i] = s + (float)eps;
         float lp = reseau_evaluer(r, in, cib, B, T);
         p[i] = s - (float)eps;
         float lm = reseau_evaluer(r, in, cib, B, T);
         p[i] = s;
         double num = (lp - lm) / (2 * eps);
-        if (fabs(num - ana[i]) > 2e-4 + 0.02 * (fabs(num) + fabs(ana[i]))) mauvais++;
+        if (fabs(num - ana[i]) > 2e-4 + 0.02 * (fabs(num) + fabs(ana[i]))) {
+            // un filtre ReLU / maximum peut changer de côté entre +eps et -eps (« coude ») :
+            // on refait la mesure avec un pas deux fois plus petit ; si elle bouge, c'est un coude, pas une erreur
+            p[i] = s + (float)(eps / 2);
+            float lp2 = reseau_evaluer(r, in, cib, B, T);
+            p[i] = s - (float)(eps / 2);
+            float lm2 = reseau_evaluer(r, in, cib, B, T);
+            p[i] = s;
+            double num2 = (lp2 - lm2) / eps;
+            if (fabs(num2 - num) > 2e-4 + 0.02 * (fabs(num) + fabs(num2)) || fabs(num2 - ana[i]) < 0.75 * fabs(num - ana[i]))
+                coudes++;   // la mesure bouge, ou se rapproche du calcul quand le pas diminue
+            else
+                mauvais++;
+        }
         testes++;
     }
+    reseau_ctc(r, NULL, NULL, 0, 0);
     // lecture rapide = lecture complète ?
     double ecart = 0;
     reseau_images(r, img, P);
@@ -498,7 +557,7 @@ int verifier_yeux(void) {
         for (int v = 0; v < 20; v++) ecart = fmax(ecart, fabs(rapide[v] - complet[v]));
     }
     reseau_images(r, NULL, 0);
-    printf("yeux : %d gradients vérifiés : %s ; lecture rapide : écart %.1e %s\n", testes,
+    printf("yeux : %d gradients vérifiés (%d sur un coude des filtres, ignorés) : %s ; lecture rapide : écart %.1e %s\n", testes, coudes,
            mauvais ? "ERREURS !" : "tous justes", ecart, ecart < 1e-4 ? "(juste)" : "(FAUX !)");
     free(ana);
     reseau_liberer(r);

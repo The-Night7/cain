@@ -147,12 +147,13 @@ ce classement ne vérifie pas les faits.
 
 ## Lire ton écriture (les yeux de Cain)
 
-Cain apprend à lire tes copies manuscrites et à les écrire en LaTeX. Il n'appelle aucun modèle extérieur : c'est le même réseau C, avec en plus des « yeux » (`yeux.c`). Chaque ligne d'écriture est découpée en carreaux de 16×16 pixels, et chaque carreau entre dans le réseau comme un jeton. Le réseau écrit ensuite le texte caractère par caractère.
+Cain apprend à lire tes copies manuscrites et à les écrire en LaTeX. Il n'appelle aucun modèle extérieur : c'est le même réseau C, avec en plus des « yeux » (`yeux.c`). Chaque ligne d'écriture est découpée en bandes verticales de toute la hauteur (16 pixels de large, une tous les 8 pixels). De petits filtres y repèrent les traits, puis chaque bande entre dans le réseau comme un jeton. Le réseau écrit ensuite le texte caractère par caractère. Pendant l'apprentissage, chaque bande apprend aussi à dire quelle lettre elle voit (alignement) : c'est ce qui oblige Cain à vraiment regarder l'image.
 
 Il faut Python avec numpy, pillow, matplotlib et pymupdf :
 
 ```
-python3 -m pip install --user numpy pillow matplotlib pymupdf
+sudo pacman -S --needed python-numpy python-pillow python-matplotlib python-pymupdf   # Arch
+python3 -m pip install --user numpy pillow matplotlib pymupdf                       # ailleurs
 ```
 
 ```
@@ -162,7 +163,7 @@ python3 -m pip install --user numpy pillow matplotlib pymupdf
 ```
 
 - **D'où viennent les lignes d'entraînement.** `ecriture/synthese.py` les fabrique sans fin, avec un texte connu d'avance. Les textes viennent de tes fiches de cours (`ecriture/corpus/`) et d'une grammaire de phrases et de formules du programme. Ils sont écrits avec 25 polices manuscrites libres (`ecriture/polices/`, licence OFL), puis déformés : inclinaison, épaisseur, ligne de base qui ondule, papier à carreaux, bouts des lignes voisines. Pour en voir des exemples : `python3 ecriture/synthese.py --apercu 24`.
-- **Comment on mesure.** 300 lignes tirées au hasard dans tes documents ont été transcrites à la main (`ecriture/controle.tsv`, 230 utilisables). Elles ne servent jamais à l'entraînement, seulement à mesurer : toutes les 30 minutes, puis à la fin, Cain affiche le pourcentage de caractères justes sur TON écriture.
+- **Comment on mesure.** 300 lignes tirées au hasard dans tes documents ont été transcrites à la main (`ecriture/controle.tsv`, 230 utilisables). Elles ne servent jamais à l'entraînement, seulement à mesurer : toutes les 15 minutes, puis à la fin, Cain affiche le pourcentage de caractères justes sur TON écriture, ainsi que l'« apport de l'image » (proche de 0 : il devine ; plus c'est grand, plus il lit).
 - **Sur tes vraies copies.** `ecriture/decouper.py` découpe tes copies en lignes (`python3 ecriture/decouper.py ecriture/copies/*.pdf`). Ces lignes serviront à l'auto-apprentissage : Cain lit tes lignes non transcrites, garde ce dont il est sûr, et réapprend dessus. Tes copies et les lignes découpées restent hors de git.
 - `cerveau/yeux.bin` contient les poids appris. L'entraînement reprend où il en était.
 
