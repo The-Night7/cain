@@ -33,7 +33,7 @@ jobs:
           CAIN_BOT_TOKEN: ${{ secrets.CAIN_BOT_TOKEN }}
           CLE_BOT: ${{ secrets.CLE_BOT }}
         run: |
-          git config user.name "The-Night7"
-          git config user.email "The-Night7@users.noreply.github.com"
+          git config --global user.name "The-Night7"
+          git config --global user.email "The-Night7@users.noreply.github.com"
           if [ -n "$CLE_BOT" ]; then echo "$CLE_BOT" > ecriture/.cle_bot; fi
           ./cain entrainer-ecriture --heures "${{ github.event.inputs.heures || '0.9' }}" --taille petit
