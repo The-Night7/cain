@@ -488,7 +488,7 @@ int entrainer_ecriture(double heures, const char *taille, int lot) {
         if (pris >= reserve) {
             for (int b = 0; b < reserve && ok; b++) ok = lire_ligne(flux, &l[b]);
             if (!ok) {
-                fprintf(stderr, "Le générateur de lignes s'est arrêté (python3, numpy, pillow et matplotlib sont-ils installés ?)\n");
+                if (!arret) fprintf(stderr, "Le générateur de lignes s'est arrêté (python3, numpy, pillow et matplotlib sont-ils installés ?)\n");
                 break;
             }
             // ton écriture avec le bon texte : 15 % des lignes
