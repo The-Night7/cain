@@ -1820,3 +1820,102 @@ TD3_Series_p5_L5.png	$\sum\frac{1}{n^2}$ est une série de Riemann cvgte $(\alph
 TD3_Series_p5_L6.png	Alors $\sum f_n$ cvn, cva, cvu, cvs.
 TD3_Series_p5_L7.png	3. $f_n(x)=\frac{(-1)^n}{n+x^2}$ sur $E=\mathbb{R}$
 TD3_Series_p5_L8.png	Soit $x$ fixé $f_n(x)=(-1)^n\frac{1}{n+x^2}$
+TD3_Series_p5_L10.png	1. alternante
+TD3_Series_p5_L11.png	2. termes $\oplus$
+TD3_Series_p5_L12.png	3. décroissante $\lim\rightarrow0$
+TD3_Series_p5_L13.png	la série de $(-1)^na_n$ cv et $|R_n|\le a_{n+1}$
+TD3_Series_p5_L14.png	par le cours, la série cvs sur $\mathbb{R}$.
+TD3_Series_p5_L15.png	soit $x\in\mathbb{R}$ (fixé), $|f_n(x)|=\frac{1}{n+x^2}\sim_{+\infty}\frac{1}{n}$
+TD3_Series_p5_L16.png	or $\sum\frac{1}{n}$ série harmonique divergente donc pas de
+TD3_Series_p5_L17.png	cva ni de cvn.
+TD3_Series_p5_L18.png	* convergence uniforme :
+TD3_Series_p5_L19.png	$\forall x\in\mathbb{R}$, $|R_n(x)|\le\frac{1}{n+1+x^2}$ (TSSA) $\le\frac{1}{n}$
+TD3_Series_p6_L1.png	Donc $(R_n)$ cvu vers $0$.
+TD3_Series_p6_L2.png	Donc $\sum f_n$ cvu.
+TD3_Series_p6_L5.png	$x=\frac{1}{\sqrt{n}}$, $f_n(\frac{1}{\sqrt{n}})=e^{-1}\not\rightarrow0$
+TD3_Series_p6_L6.png	$\Rightarrow\sup|f_n(x)|\not\rightarrow0\Rightarrow\sum\|f_n\|_{\infty,\mathbb{R}_+}$ diverge grossièrement
+TD3_Series_p6_L7.png	donc pas de cvn
+TD3_Series_p6_L8.png	cvs et cva :
+TD3_Series_p6_L9.png	soit $x\in\mathbb{R}_+$ (fixé),
+TD3_Series_p6_L10.png	$\cdot\lim_{n\rightarrow+\infty}n^2f_n(x)=0$
+TD3_Series_p6_L11.png	Par le critère de Riemann, $\sum f_n(x)$ cv
+TD3_Series_p6_L12.png	Donc $\sum f_n$ cv absolument et simplement.
+TD3_Series_p6_L13.png	cvu sur $\mathbb{R}_+$ :
+TD3_Series_p6_L14.png	$\|f_n-f\|_\infty\longrightarrow0$ et $\mathcal{C}^0$
+TD3_Series_p6_L15.png	or $f$ fonction nulle : $\|f_n\|_\infty\longrightarrow0$
+TD3_Series_p6_L16.png	$\|f_n\|_{\infty,\mathbb{R}_+}=4e^{-2}\not\rightarrow0$.
+TD3_Series_p7_L1.png	Par le cours, $\sum f_n$ ne cvu pas.
+TD3_Series_p7_L8.png	1. pour $x=0$, $f_n(0)=1$ donc la série $\sum1$ dv.g
+TD3_Series_p7_L10.png	terme général d'une série de Riemann convergente $(\alpha=2>1)$.
+TD3_Series_p7_L11.png	sur $[a,+\infty[$ avec $a>0$, on majore $|f_n(x)|\le\frac{1}{1+n^2a^2}\le\frac{1}{n^2a^2}$
+TD3_Series_p7_L12.png	comme $\sum\frac{1}{n^2a^2}$ converge, la série converge normalement,
+TD3_Series_p7_L13.png	donc uniformément, sur $[a,+\infty[$.
+TD3_Series_p7_L14.png	Domaine de cv : $]0,+\infty[$ ; cvu surtout sur tout $[a,+\infty[$
+TD3_Series_p7_L15.png	avec $a>0$.
+TD3_Series_p7_L16.png	2. Pour $\lim_{x\rightarrow+\infty}S(x)$ comme la cvgence est uniforme sur tout $[a,+\infty[$,
+TD3_Series_p7_L18.png	$\sum_{n=1}\lim_{x\rightarrow+\infty}\frac{1}{1+n^2x^2}=\sum0=0$
+TD3_Series_p7_L19.png	Pour $\lim_{x\rightarrow0^+}S(x)$, la série ne converge pas uniformément au
+TD3_Series_p7_L20.png	voisinage de $0$, donc on ne peut pas simplement échanger.
+TD3_Series_p8_L1.png	$\lim_{x\rightarrow+\infty}S(x)=0$ et $\lim_{x\rightarrow0^+}S(x)=+\infty$.
+TD3_Series_p8_L2.png	3. On écrit $xS(x)=x\sum_{n=1}^\infty\frac{1}{1+n^2x^2}$.
+TD3_Series_p8_L3.png	On reconnaît une somme de Riemann pour la fonction
+TD3_Series_p8_L4.png	$f(t)=\frac{1}{1+t^2}$ sur l'intervalle $\mathbb{R}_+^*$ avec $t=nx$.
+TD3_Series_p9_L8.png	1. Mq $\sum f_n$ cvu, $S(x)=(1-x)e^x$
+TD3_Series_p9_L9.png	Soit $f_n(x)=\frac{x^n}{n!}(1-x)$.
+TD3_Series_p9_L10.png	$\sum_{n\ge0}f_n(x)=\sum_{n\ge0}\frac{x^n}{n!}\cdot(1-x)=(1-x)\sum_{n\ge0}\frac{x^n}{n!}$
+TD3_Series_p9_L11.png	$=(1-x)e^x$
+TD3_Series_p9_L12.png	$\forall n\in\mathbb{N}$, $\forall x\in[0,1]$, on a :
+TD3_Series_p9_L13.png	$|f_n(x)|=\frac{1}{n!}x^n(1-x)\le\frac{1}{n!}$
+TD3_Series_p9_L14.png	$\sum\frac{1}{n!}=e^1$ : donc cvgte
+TD3_Series_p9_L15.png	Par conséquent $\sum f_n$ cvn sur $[0,1]$.
+TD3_Series_p9_L16.png	Donc $\sum f_n$ cvu sur $[0,1]$.
+TD3_Series_p9_L17.png	$S(x)=\sum_{n=0}^{+\infty}f_n(x)=\sum_{n=0}^{+\infty}\frac{x^n}{n!}(1-x)$
+TD3_Series_p9_L18.png	$=(1-x)\sum_{n=0}^{+\infty}\frac{x^n}{n!}=(1-x)e^x$
+TD3_Series_p10_L1.png	2. Thm d'interversion somme-intégrale
+TD3_Series_p10_L5.png	Par le thm d'interversion intégrale-somme :
+TD3_Series_p10_L6.png	$\sum\int_0^1f_n(x)dx=\int_0^1\sum f_n(x)dx=\int_0^1(1-x)e^xdx$
+TD3_Series_p10_L7.png	$=[(1-x)e^x]_0^1+\int_0^1e^xdx$
+TD3_Series_p10_L8.png	$=-1+[e^x]_0^1=e-2$
+TD3_Series_p10_L9.png	D'où $\sum_{n=0}^{+\infty}\int_0^1f_n(x)dx=e-2$
+TD3_Series_p10_L10.png	3. Soit $n\in\mathbb{N}$ fixé.
+TD3_Series_p10_L11.png	$\int_0^1f_n(x)dx=\frac{1}{n!}(\frac{1}{(n+1)(n+2)})=\frac{1}{(n+2)!}$
+TD3_Series_p10_L12.png	$\sum_{n=0}^{+\infty}\frac{1}{(n+2)!}=e-2$
+TD3_Series_p11_L4.png	1. Le domaine de définition dépend du domaine de cvge
+TD3_Series_p11_L5.png	or : si $x<0$, la fonction diverge (absolument)
+TD3_Series_p11_L7.png	Alors $\sum f_n$ cvn sur $[0,+\infty[$.
+TD3_Series_p11_L8.png	Ainsi $D=\mathbb{R}_+$ : le domaine de définition de $f$.
+TD3_Series_p11_L9.png	2. soit $[a,b]\subset\mathbb{R}_+^*$ :
+TD3_Series_p11_L10.png	$g_n'(x)=\frac{-ne^{-nx}}{n^2+1}\le0$ $\forall x\in[a,b]$
+TD3_Series_p11_L13.png	$g_n''(x)=\frac{n^2e^{-nx}}{n^2+1}$
+TD3_Series_p11_L15.png	$\forall x\in[a,b]$, $|f_n'(x)|=\frac{ne^{-nx}}{n^2+1}\le\frac{ne^{-na}}{n^2+1}$
+TD3_Series_p12_L1.png	alors par le Thm de domination $\sum\frac{ne^{-na}}{n^2+1}$ cv.
+TD3_Series_p12_L2.png	Donc $\sum f_n'$ cvn $\Rightarrow\sum f_n'$ cvu. (1)
+TD3_Series_p12_L3.png	(2) Tous les $(f_n)$ sont de classe $\mathcal{C}^1$ sur $[a,b]$ (2)
+TD3_Series_p12_L4.png	(3) pour $x_0=1$, on a $\sum|f_n(x_0)|=\sum\frac{e^{-n}}{n^2+1}$ est une série cvgte
+TD3_Series_p12_L5.png	alors $\sum f_n(x_0)$ cvA $\Rightarrow\sum f_n(x_0)$ cv (3)
+TD3_Series_p12_L6.png	Par le thm d'interversion : (1) + (2) + (3), on a
+TD3_Series_p12_L7.png	$f$ est dérivable et $f'(x)=\sum_{n=0}^{+\infty}f_n'(x)=\sum_{n=0}^{+\infty}\frac{(-1)^{n+1}e^{-nx}}{n^2+1}$
+TD3_Series_p12_L12.png	1. Entre $0$ et $1$, $\ln(x)<0$ donc $f_n(x)<0$.
+TD3_Series_p12_L13.png	soit $g_n(x)=\frac{x^n\ln(x)}{n}$, $g_n$ est dérivable et $x\in]0,1]$
+TD3_Series_p12_L14.png	$g_n'(x)=\frac{nx^{n-1}\ln(x)+x^{n-1}}{n}=\frac{x^{n-1}(n\ln(x)+1)}{n}$
+TD3_Series_p12_L15.png	$g_n'(x)=0\Leftrightarrow n\ln(x)+1=0$
+TD3_Series_p12_L16.png	$\Leftrightarrow\ln(x)=-\frac{1}{n}\Leftrightarrow x=e^{-\frac{1}{n}}$
+TD3_Series_p12_L17.png	TV. de $g_n$ :
+TD3_Series_p13_L1.png	$\sum\frac{e^{-1}}{n^2}=e^{-1}\sum\frac{1}{n^2}$ est une série de Riemann cvgte,
+TD3_Series_p13_L2.png	alors $\sum f_n$ cvn sur $[0,1]$.
+TD3_Series_p13_L5.png	$\lim_{x\rightarrow0^+}\frac{x^n\ln(x)}{n}=0=f_n(0)$
+TD3_Series_p13_L6.png	Donc $\forall n\in\mathbb{N}^*$, $f_n$ est continue sur $[0,1]$.
+TD3_Series_p13_L8.png	or $\int_0^1f_n(x)dx=\int_0^1\frac{x^n\ln(x)}{n}dx$
+TD3_Series_p13_L9.png	$=\frac{1}{n}\int_0^1x^n\ln(x)dx$
+TD3_Series_p13_L10.png	Par IPP $=\frac{1}{n(n+1)}[[\ln(x)x^{n+1}]_0^1-\int_0^1x^ndx]$
+TD3_Series_p13_L11.png	$=0-\frac{1}{n(n+1)^2}[x^{n+1}]_0^1=-\frac{1}{n(n+1)^2}$
+TD3_Series_p13_L12.png	D'où $\int_0^1\sum_{n=1}^{+\infty}f_n(x)dx=-\sum_{n=1}^{+\infty}\frac{1}{n(n+1)^2}$
+TD3_Series_p13_L14.png	Par le principe de D.E.S
+TD3_Series_p13_L15.png	$\exists(\alpha,\beta,\gamma)\in\mathbb{R}^3$ tq, $\frac{1}{n(n+1)^2}=\frac{\alpha}{n}+\frac{\beta}{n+1}+\frac{\gamma}{(n+1)^2}$
+TD3_Series_p14_L1.png	$=-\sum_{n=1}^{+\infty}(-\frac{1}{n}+\frac{1}{n+1})-\sum_{n=1}^{+\infty}\frac{1}{(n+1)^2}$
+TD3_Series_p14_L2.png	$=1-\sum_{n=1}^{+\infty}\frac{1}{(n+1)^2}$
+TD3_Series_p14_L3.png	$=1-(\sum_{n=1}^{+\infty}\frac{1}{(n+1)^2})$
+TD3_Series_p14_L4.png	$=1-(\sum_{n=2}^{+\infty}\frac{1}{n^2})$
+TD3_Series_p14_L5.png	$=1-(\sum_{n=1}^{+\infty}\frac{1}{n^2}-1)$
+TD3_Series_p14_L6.png	$=1-\frac{\pi^2}{6}-1$
+TD3_Series_p14_L7.png	$=2-\frac{\pi^2}{6}$
