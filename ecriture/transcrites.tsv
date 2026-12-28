@@ -2618,3 +2618,126 @@ TD_Analyse_dans_RN_p68_L5.png	Pas DPC $=\Rightarrow$ DPC pas $\mathcal{C}^0$
 TD_Analyse_dans_RN_p68_L6.png	Donc on ne sais pas, peut-être $\mathcal{C}^0$ ou pas.
 TD_Analyse_dans_RN_p68_L7.png	Sur $\mathcal{C}^2$ on peu encore moins dire car m si les DPC
 TD_Analyse_dans_RN_p68_L8.png	sont égales ça ne dit rien de la $\mathcal{C}^0$.
+TD_Analyse_dans_RN_p69_L5.png	En $(0,0)$ :
+TD_Analyse_dans_RN_p69_L6.png	$\tilde{f}(\rho,\theta)=\frac{\rho^4(\cos^2\theta-\sin^2\theta)^2}{\rho^2}=\rho^2(\cos^2\theta-\sin^2\theta)^2$
+TD_Analyse_dans_RN_p69_L7.png	$\underset{\rho\rightarrow0}{\longrightarrow}0=f(0,0)$ donc $\lim f(x,y)=f(0,0)=0$
+TD_Analyse_dans_RN_p69_L8.png	Donc $f$ est $\mathcal{C}^0$ en $(0,0)$.
+TD_Analyse_dans_RN_p69_L9.png	$\partial_xf(0,0)=\lim_{t\rightarrow0}\frac{f(t,0)-f(0,0)}{t}=\lim\frac{t^4}{t^3}=0$
+TD_Analyse_dans_RN_p69_L10.png	$\partial_yf(0,0)=\lim_{t\rightarrow0}\frac{f(0,t)-f(0,0)}{t}=\lim_{t\rightarrow0}\frac{t^4}{t^3}=0$
+TD_Analyse_dans_RN_p69_L15.png	$\tilde{g}(\rho,\theta)=\rho(4\cos^5\theta-4\cos\theta\sin^4\theta-2\sin\theta\cos^4\theta-2\sin^5\theta)$
+TD_Analyse_dans_RN_p69_L16.png	$\mathcal{C}^1$ ok $\checkmark$
+TD_Analyse_dans_RN_p69_L17.png	$\mathcal{C}^2$ ? Calcul des dérivées croisées.
+TD_Analyse_dans_RN_p70_L4.png	En passant en polaire :
+TD_Analyse_dans_RN_p70_L5.png	$\frac{\partial^2f}{\partial y\partial x}\Big|_{(x,y)}=\frac{\rho^6P_1(\cos\theta,\sin\theta)+\rho^6P_2(\cos\theta,\sin\theta)}{\rho^6}$
+TD_Analyse_dans_RN_p70_L8.png	$u'v-v'u$
+TD_Analyse_dans_RN_p70_L9.png	$\partial_x(xy^2)=y^2+0\cdot x\leftarrow u'_x$
+TD_Analyse_dans_RN_p70_L10.png	$\partial_y(xy^2)=0+2xy\leftarrow u'_y$
+TD_Analyse_dans_RN_p70_L11.png	$\partial_x(x^2+(y-x^2)^2)=2x+0-4xy+4x^3\leftarrow v'$
+TD_Analyse_dans_RN_p70_L12.png	$\partial_y(x^2+y^2-2x^2y+x^4)=0+2y-2x^2+0\leftarrow v'$
+TD_Analyse_dans_RN_p70_L15.png	$\frac{\partial f}{\partial x}\Big|_{(0,0)}=\lim_{t\rightarrow0}\frac{f(t,0)-f(0,0)}{t}=0$
+TD_Analyse_dans_RN_p71_L1.png	$\frac{\partial f}{\partial y}\Big|_{(0,0)}=\lim_{t\rightarrow0}\frac{1}{t}[f(0,t)-f(0,0)]=0$
+TD_Analyse_dans_RN_p72_L5.png	1. $U=\mathbb{R}^2$ : $\partial^2_{x^2}f-\partial^2_{y^2}f=0$ ; $(u,v)=(x+y,x-y)$
+TD_Analyse_dans_RN_p72_L6.png	Bijection : $A=\begin{pmatrix}1&1\\1&-1\end{pmatrix}$ $\det A_\varphi=-2\neq0$
+TD_Analyse_dans_RN_p72_L8.png	donc $\mathrm{Im}\varphi=\mathbb{R}^2$
+TD_Analyse_dans_RN_p72_L9.png	$\varphi$ réalise une bijection de $\mathbb{R}^2\rightarrow\mathbb{R}^2$
+TD_Analyse_dans_RN_p72_L10.png	Une application linéaire $\mathcal{C}^\infty$ donc $\mathcal{C}^2$ ainsi $f$ est $\mathcal{C}^2$-diff
+TD_Analyse_dans_RN_p72_L11.png	$\partial_x=\partial_uf\partial_xu+\partial_vf\partial_xv$
+TD_Analyse_dans_RN_p73_L1.png	2. $U=\mathbb{R}^*_+\times\mathbb{R}$ : $x^2\frac{\partial^2f}{\partial x^2}+2xy\frac{\partial^2f}{\partial x\partial y}+y^2\frac{\partial^2f}{\partial y^2}=0$ ; $(u,v)=(x,\frac{y}{x})$
+TD_Analyse_dans_RN_p73_L2.png	$\varphi$ est $\mathcal{C}^1$ sur $U$ si ses applications composantes,
+TD_Analyse_dans_RN_p73_L3.png	$u(x,y)=x$ et $v(x,y)=\frac{y}{x}$, sont $\mathcal{C}^2$ sur $U$. Or $u$ et $v$ sont $\mathcal{C}^1$
+TD_Analyse_dans_RN_p73_L5.png	denomination ne s'annule jamais sur $U$.
+TD_Analyse_dans_RN_p74_L7.png	1. $f(x,y)=x^2+xy+y^2-3x-6y$
+TD_Analyse_dans_RN_p74_L8.png	$f'(x,y)=2x+y+x+2y-3-6=3x+3y-9$
+TD_Analyse_dans_RN_p74_L13.png	$3y=9$
+TD_Analyse_dans_RN_p74_L14.png	si $y=3$ $x=0\Rightarrow$ pts crit : $(0,3)$
+TD_Analyse_dans_RN_p74_L15.png	$y=3$
+TD_Analyse_dans_RN_p74_L17.png	$\partial^2_xf=2>0$ $\partial^2_yf=2>0$ $\partial^2_{xy}f=1>0$
+TD_Analyse_dans_RN_p74_L18.png	Point critique $(0,3)$ et minimum local.
+TD_Analyse_dans_RN_p74_L19.png	2. $f(x,y)=x^2+2y^2-2xy-2y+5$
+TD_Analyse_dans_RN_p74_L20.png	$\partial_xf=2x-2y$ $\partial_yf=4y-2x-2$
+TD_Analyse_dans_RN_p75_L2.png	$\partial^2_{x^2}f=2>0$ $\partial^2_{y^2}f=4>0$ $\partial^2_{xy}f=\partial^2_{yx}f=-2$
+TD_Analyse_dans_RN_p75_L3.png	$H=\begin{bmatrix}2&-2\\-2&4\end{bmatrix}$ $\det H=8-4=4>0$
+TD_Analyse_dans_RN_p75_L4.png	Pts crit $(1,1)$ et min local
+TD_Analyse_dans_RN_p75_L6.png	$\partial_xf=3x^2$ $\partial_yf=3y^2$
+TD_Analyse_dans_RN_p75_L11.png	$\partial_xf=2(x-y)+3(x+y)^2$ $\partial_yf=-2(x-y)+3(x+y)^2$
+TD_Analyse_dans_RN_p76_L1.png	$\partial^2_{x^2}f=2+6(x+y)$
+TD_Analyse_dans_RN_p76_L2.png	$\partial^2_{y^2}f=-2+6(x+y)$
+TD_Analyse_dans_RN_p76_L3.png	$\partial^2_{xy}f=-2+6(x+y)$ $\partial^2_{yx}f=-2+6(x+y)$
+TD_Analyse_dans_RN_p76_L5.png	$-2+6(x+y)$ $-2+6(x+y)$
+TD_Analyse_dans_RN_p76_L6.png	$\det(H)=(2+6(x+y))\times(-2+6(x+y))-(-2+6(x+y))(-2+6(x+y))$
+TD_Analyse_dans_RN_p76_L8.png	$=-4+36(x+y)^2-4+24(x+y)+36(x+y)^2$
+TD_Analyse_dans_RN_p76_L9.png	$=-8+24(x+y)+72(x+y)^2$
+TD_Analyse_dans_RN_p76_L10.png	Pts selle $(0,0)$
+TD_Analyse_dans_RN_p76_L11.png	5. $f(x,y)=x^3+y^3-3xy$
+TD_Analyse_dans_RN_p76_L12.png	$\partial_xf=3x^2-3y$ $\partial_y=3y^2-3x$
+TD_Analyse_dans_RN_p76_L14.png	Pts critiques : $(0,0)$ et $(1,1)$
+TD_Analyse_dans_RN_p76_L15.png	$\partial^2_{x^2}f=6x$ $\partial^2_{y^2}f=6y$
+TD_Analyse_dans_RN_p76_L16.png	$\partial^2_{xy}f=-3$ $\partial^2_{yx}f=-3$
+TD_Analyse_dans_RN_p76_L18.png	$=36xy-9$
+TD_Analyse_dans_RN_p76_L19.png	Au point $(1,1)$ : $\det H=36-9=27>0$
+TD_Analyse_dans_RN_p77_L1.png	Au point $(0,0)$ : $\det H=0-9=-9<0$
+TD_Analyse_dans_RN_p77_L2.png	donc pts selle en $(0,0)$ et minimum local en $(1,1)$.
+TD_Analyse_dans_RN_p77_L3.png	6. $f(x,y)=x(\ln^2(x)+y^2)$
+TD_Analyse_dans_RN_p77_L8.png	Pts crit $(1,0)$ et $(e^{-2},0)$
+TD_Analyse_dans_RN_p77_L9.png	$r=\partial^2_{x^2}f=\frac{2\ln(x)+2}{x}$
+TD_Analyse_dans_RN_p77_L11.png	$t=\partial^2_{y^2}f=2x$
+TD_Analyse_dans_RN_p77_L13.png	$=4\ln x+4-4y^2$
+TD_Analyse_dans_RN_p77_L14.png	en $(1,0)$ : $rt-s^2=4\ln(1)+4-4(0)^2$
+TD_Analyse_dans_RN_p77_L15.png	$=4>0$
+TD_Analyse_dans_RN_p77_L16.png	$r>0$ : minimum local
+TD_Analyse_dans_RN_p77_L17.png	en $(e^{-2},0)$ : $rt-s^2=4\ln(e^{-2})+4-4(0)^2$
+TD_Analyse_dans_RN_p77_L18.png	$=-8+4=-4<0$
+TD_Analyse_dans_RN_p77_L19.png	$r>0$ : point col
+TD_Analyse_dans_RN_p78_L1.png	le minimum local est global pas de maximum : $f(1,y)=y^2\longrightarrow+\infty$
+TD_Analyse_dans_RN_p78_L10.png	$\partial_xf=-6xy+8x^3$ $\partial_{x^2}f=-6y+24x^2$
+TD_Analyse_dans_RN_p78_L11.png	$\partial_yf=-3x^2+0$ $\partial_{y^2}f=0$
+TD_Analyse_dans_RN_p78_L15.png	tout les pts critiques $\det H=0$ :
+TD_Analyse_dans_RN_p78_L18.png	$f(0,y)=0$ $-3y^2+2x^2<0$
+TD_Analyse_dans_RN_p78_L19.png	$2x^2<3y$ $\frac{2}{2}x^2<y$
+TD_Analyse_dans_RN_p79_L1.png	donc on a un maximum local pour $(0,y)$ avec $y>0$
+TD_Analyse_dans_RN_p79_L2.png	Et $(0,0)$ ?
+TD_Analyse_dans_RN_p79_L3.png	$f_1(x,y)=-3x^2y+2x^4=x^2(-3y+2x^2)$
+TD_Analyse_dans_RN_p79_L4.png	$f(x,0)=2x^4>0$
+TD_Analyse_dans_RN_p79_L5.png	$f(x,x^2)=x^2(-3x^2+2x^2)=-x^4<0$ donc $f(x,x^2)\underset{x\rightarrow0}{\longrightarrow}$
+TD_Analyse_dans_RN_p79_L7.png	Points critiques :
+TD_Analyse_dans_RN_p79_L8.png	$\partial_xf=-2x(y^2-2x^2)-4x(y^2-x^2)=-2x(3y^2-4x^2)$
+TD_Analyse_dans_RN_p79_L9.png	$\partial_yf=2y(y^2-2x^2)+2y(y^2-x^2)=2y(2y^2-3x^2)$
+TD_Analyse_dans_RN_p79_L10.png	Si $x=0$, la seconde donne $4y^3=0$ donc $y=0$.
+TD_Analyse_dans_RN_p79_L11.png	Si $x\neq0$, il faut $3y^2=4x^2$, donc $y\neq0$, puis $2y^2=3x^2$ :
+TD_Analyse_dans_RN_p79_L13.png	critique : $(0,0)$, $f_2(0,0)=0$.
+TD_Analyse_dans_RN_p79_L14.png	Nature
+TD_Analyse_dans_RN_p79_L15.png	$f_2$ est un polynôme de degré 4, donc toutes ses dérivées secondes
+TD_Analyse_dans_RN_p79_L16.png	sont nulles en $(0,0)$ : $rt-s^2=0$. On étudie le signe.
+TD_Analyse_dans_RN_p79_L17.png	Le long de $y=kx$ : $f_2(x,kx)=x^4(k^2-1)(k^2-2)$
+TD_Analyse_dans_RN_p79_L18.png	$\cdot$ $k=0$ : $f_2(x,0)=2x^4>0$
+TD_Analyse_dans_RN_p79_L19.png	$\cdot$ $k^2=\frac{3}{2}$ (entre 1 et 2) : $f_2=x^4\cdot\frac{1}{2}\cdot(-\frac{1}{2})=-\frac{x^4}{4}<0$
+TD_Analyse_dans_RN_p80_L1.png	Donc $f_2$ prend des deux signes dans tout voisinage de l'origine.
+TD_Analyse_dans_RN_p80_L4.png	3. $f_3(x,y)=(x+y)^2-(x^4+y^4)$
+TD_Analyse_dans_RN_p80_L7.png	En soustrayant : $x^3=y^3$, donc $x=y$. Alors $4x-4x^3=0$, soit
+TD_Analyse_dans_RN_p80_L8.png	$x(1-x^2)=0$. Point critiques : $(0,0)$, $(1,1)$, $(-1,-1)$
+TD_Analyse_dans_RN_p80_L9.png	$\partial^2_{x^2}f_3=2-12x^2$ $\partial^2_{xy}f_3=2=\partial^2_{yx}f_3$
+TD_Analyse_dans_RN_p80_L10.png	$\partial^2_{y^2}f_3=2-12y^2$
+TD_Analyse_dans_RN_p80_L12.png	$rt-s^2$ avec $r=2-12x^2$ $t=2-12y^2$ $s=2$
+TD_Analyse_dans_RN_p80_L13.png	$(2-12x^2)(2-12y^2)-2^2=4-24y^2-24x^2+144x^2y^2$
+TD_Analyse_dans_RN_p80_L14.png	$=4-24(y^2+x^2)+144x^2y^2$
+train6_p1_L1.png	Réunion des délégués 3 novembre 2026
+train6_p1_L4.png	Devoir d'électromagnétisme $\rightarrow$ par la rue derrière
+train6_p1_L7.png	Journées PO : 18/11 + 30/01
+train6_p1_L8.png	$\rightarrow$ stand Maths MEF condorcet
+train6_p1_L11.png	Le Jeudi 17/12 $\rightarrow$ réu d'info sur l'alternance
+train6_p1_L13.png	Bien 3 semaines de vacances en décembre $\rightarrow$ 11 janvier
+train6_p2_L1.png	MI4 info cours d'info le mercredi férié décaler
+train6_p2_L4.png	GI $\rightarrow$ S1 $\rightarrow$ prog C $\rightarrow$ UNIX
+train6_p2_L7.png	GM $\rightarrow$ S1 $\longrightarrow$
+train6_p2_L8.png	Alt $\rightarrow$ pas les m partiels
+train6_p2_L11.png	$\rightarrow$ l'entreprise ne vaut rien
+train6_p2_L12.png	Redoublement $\rightarrow$ changement de cycle
+train6_p2_L13.png	$\rightarrow$ passage à ing
+train6_p2_L14.png	TOEIC $\longrightarrow$ nécessaire au diplome
+train6_p2_L15.png	4 mois à l'étranger
+train6_p3_L2.png	Boursiers $\longrightarrow$ stats de présence
+train6_p3_L3.png	ChatGPT en lettre de motiv
+train6_p3_L5.png	FISA $\leftarrow$ GI ALT
+train6_p3_L6.png	Difficile de trouver une entreprise
+train6_p3_L10.png	assiduité $\longleftarrow$ aménagements
+train6_p3_L14.png	Y'a un gars qui veut redoubler
