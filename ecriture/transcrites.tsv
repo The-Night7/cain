@@ -1461,3 +1461,122 @@ TD1_Series_p12_L14.png	Ainsi $\sum u_n$ diverge.
 TD1_Series_p13_L1.png	2. $\sum_{n\ge1}(-1)^n\cdot\sqrt{n}\cdot\sin(\frac{1}{n})$ $u_n=(-1)^n\cdot\sqrt{n}\cdot\sin(\frac{1}{n})$
 TD1_Series_p13_L5.png	$\sqrt{n}\sin(\frac{1}{n})=\frac{1}{\sqrt{n}}-\frac{1}{6n^{3/2}}+o(\frac{1}{n^{3/2}})$
 TD1_Series_p13_L6.png	$\Rightarrow u_n=(-1)^n\sqrt{n}\sin\frac{1}{n}=\frac{(-1)^n}{\sqrt{n}}\frac{(-1)^n}{6n^{3/2}}+o(\frac{1}{n^{3/2}})$
+TD1_Series_p13_L7.png	$=\frac{(-1)^n}{\sqrt{n}}+O(\frac{1}{n^{3/2}})$
+TD1_Series_p13_L8.png	$\rightarrow\sum\frac{(-1)^n}{\sqrt{n}}$ est une série de Riemann alternée convergente
+TD1_Series_p13_L9.png	$\rightarrow\sum O(\frac{1}{n^{3/2}})$ converge abs (car $\sum\frac{1}{n^{3/2}}$ cv abs)
+TD1_Series_p13_L10.png	Alors $\sum u_n$ converge.
+TD1_Series_p13_L11.png	3. $\sum_{n\ge0}\frac{(-1)^n}{n+(-1)^n}$ $u_n=\frac{(-1)^n}{n+(-1)^n}=\frac{(-1)^n}{n}\cdot\frac{1}{1+\frac{(-1)^n}{n}}$
+TD1_Series_p13_L12.png	$\frac{1}{1+x}=1-x+x^2+o(x^2)$
+TD1_Series_p13_L14.png	$\frac{1}{1+\frac{(-1)^n}{n}}=1-\frac{(-1)^n}{n}+\frac{(-1)^{2n}}{n^2}+o(\frac{1}{n^2})=1-\frac{(-1)^n}{n}+\frac{1}{n^2}+o(\frac{1}{n^2})$
+TD1_Series_p14_L2.png	$\rightarrow\sum\frac{(-1)^n}{n^2}$ est une série de Riemann alternée convergente
+TD1_Series_p14_L3.png	$\rightarrow\sum\frac{1}{n^3}$ est une série de Riemann convergente
+TD1_Series_p14_L9.png	1. $u_n=(-1)^n\frac{n^3}{n!}$
+TD1_Series_p14_L11.png	soit $a_n=\frac{n^3}{n!}$ par la règle de d'Alembert :
+TD1_Series_p14_L13.png	$\frac{1}{n+1}\longrightarrow0<1$
+TD1_Series_p14_L15.png	2. $u_n=\frac{a^n}{n!}$
+TD1_Series_p15_L1.png	3. $u_n=na^{n-1}$
+TD1_Series_p15_L2.png	$|\frac{u_{n+1}}{u_n}|=|\frac{(n+1)a^n}{na^{n-1}}|=\frac{n+1}{n}\cdot|a|\longrightarrow|a|$
+TD1_Series_p15_L4.png	si $|a|>1\longrightarrow\sum u_n$ dv
+TD1_Series_p16_L1.png	6. $u_n=n\ln(1+\frac{1}{n})-\cos(\frac{1}{\sqrt{n}})$
+TD1_Series_p16_L2.png	$a_n=n(\frac{1}{n}-\frac{1}{2n^2}+\frac{1}{3n^3}+o(\frac{1}{n^3}))=1-\frac{1}{2n}+\frac{1}{3n^2}+o(\frac{1}{n^2})$
+TD1_Series_p16_L3.png	$b_n=1-\frac{1}{2n}+\frac{1}{24n^2}+o(\frac{1}{n^2})$
+TD1_Series_p16_L4.png	Donc $u_n=(\frac{1}{3}-\frac{1}{24})\frac{1}{n^2}+o(\frac{1}{n^2})=(\frac{8}{24}-\frac{1}{24})\frac{1}{n^2}+o(\frac{1}{n^2})$
+TD1_Series_p16_L8.png	Exercice : Montrer que :
+TD1_Series_p16_L10.png	Alors $\sum u_n$ et $\sum v_n$ sont de m nature.
+TD1_Series_p16_L11.png	Indication : $u_n\sim v_n\Leftrightarrow\lim_{n\rightarrow+\infty}\frac{u_n}{v_n}=1$
+TD1_Series_p16_L12.png	(déf de la limite)
+TD1_Series_p17_L4.png	Soit $a_n=\frac{1}{n+1}$, $n\ge0$
+TD1_Series_p17_L5.png	$(a_n)_{n\in\mathbb{N}}$ est une suite à termes positifs
+TD1_Series_p17_L6.png	décroissante $(a_{n+1}-a_n\le0)$
+TD1_Series_p17_L7.png	$\lim a_n=0$
+TD1_Series_p17_L10.png	$\int_0^1\frac{dt}{1+t}-(-1)^{n+1}\int_0^1\frac{t^{n+1}}{1+t}dt$
+TD1_Series_p17_L11.png	$=\int_0^1\frac{1-(-1)^{n+1}t^{n+1}}{1+t}dt$
+TD1_Series_p17_L12.png	$=\int_0^1\frac{1-(-t)^{n+1}}{1-(-t)}dt$
+TD1_Series_p17_L13.png	$=\int_0^1\sum_{k=0}^n(-t)^kdt$
+TD1_Series_p17_L14.png	$=\sum_{k=0}^n(-1)^k[\frac{t^{k+1}}{k+1}]_0^1$
+TD1_Series_p17_L15.png	$=\sum_{k=0}^n(-1)^k(\frac{1}{k+1}-0)$
+TD1_Series_p17_L16.png	$=\sum_{k=0}^n\frac{(-1)^k}{k+1}$
+TD1_Series_p18_L4.png	$\Leftrightarrow0\le\int_0^1\frac{t^{n+1}}{1+t}dt\le[\frac{1}{n+2}t^{n+2}]_0^1=\frac{1}{n+2}$
+TD1_Series_p18_L7.png	Je sais que $\frac{1}{n+2}\xrightarrow{n\rightarrow+\infty}0\Rightarrow\int_0^1\frac{t^{n+1}}{1+t}dt\xrightarrow{n\rightarrow+\infty}0$
+TD1_Series_p18_L8.png	Je sais que $\int_0^1\frac{1}{1+t}dt-(-1)^{n+1}\int_0^1\frac{t^{n+1}}{1+t}dt=\sum_{k=0}^n\frac{(-1)^k}{k+1}$
+TD1_Series_p18_L9.png	(1) $\Rightarrow\int_0^1\frac{1}{1+t}dt=\sum_{k=0}^n\frac{(-1)^k}{k+1}$
+TD1_Series_p18_L10.png	avec $\int_0^1\frac{1}{1+t}dt=\ln(2)$ on a $\sum_{k=0}^n\frac{(-1)^k}{k+1}=\ln(2)$
+TD1_Series_p18_L12.png	2) $\Rightarrow|S_n-\ln(2)|=|-(-1)^{n+1}\int_0^1\frac{t^{n+1}}{1+t}dt|=|\int_0^1\frac{t^{n+1}}{1+t}dt|\le\frac{1}{n+2}$
+TD1_Series_p18_L14.png	$\Leftrightarrow n+2\ge10^3\Leftrightarrow n\ge998$
+TD1_Series_p18_L15.png	donc $S_{998}$ est une valeur approchée de $\ln(2)$ à la précision $10^{-3}$.
+TD1_Series_p19_L2.png	$\rightarrow|\frac{a_{n+1}}{a_n}|=|\frac{n!}{(n+1)!}|=|\frac{1}{n+1}|\xrightarrow{n\rightarrow+\infty}0<1$
+TD1_Series_p19_L3.png	Par la règle de d'Alembert $\sum a_n$ cvabs donc $\sum b_n$ cva
+TD1_Series_p19_L6.png	$\rightarrow|\frac{a_{n+1}}{a_n}|=|\frac{n!}{(n+1)!}|=|\frac{1}{n+1}|\xrightarrow{n\rightarrow+\infty}0<1$
+TD1_Series_p19_L9.png	$\sum u_n=\sum a_n\cdot\sum b_n=\sum_{n=0}^{+\infty}\sum_{k=0}^n\frac{(-1)^{n-k}}{k!2^{n-k}}=e\times\frac{2}{3}=\frac{2e}{3}$
+TD2_Series_p1_L1.png	TD 2 - Suites de fonctions
+TD2_Series_p1_L7.png	1. $f_n(x)=\frac{x}{1+nx}$, $E=[0,1]$
+TD2_Series_p1_L8.png	a) C.S :
+TD2_Series_p1_L9.png	soit $x\in[0,1]$ fixé
+TD2_Series_p1_L10.png	$\lim_{n\rightarrow+\infty}f_n(x)=\lim\frac{x}{1+nx}=0$
+TD2_Series_p1_L11.png	alors $f_n\xrightarrow{cv.s}f$ sur $[0,1]$
+TD2_Series_p1_L12.png	avec $f:[0,1]\rightarrow\mathbb{R}$
+TD2_Series_p1_L13.png	$x\longrightarrow f(x)=0$
+TD2_Series_p1_L14.png	b) C.U :
+TD2_Series_p1_L15.png	$|f_n(x)-f(x)|=|\frac{x}{1+nx}-0|$
+TD2_Series_p1_L16.png	$=\frac{x}{1+nx}$
+TD2_Series_p1_L17.png	on pose $g_n(x)=\frac{x}{1+nx}$, $x\in[0,1]$
+TD2_Series_p1_L18.png	$g_n$ est dérivable et $g_n'(x)=\frac{(1+nx)-nx}{1+nx}=\frac{1}{1+nx}>0$
+TD2_Series_p2_L1.png	D'après le Tableau de variations, on a :
+TD2_Series_p2_L2.png	$g_n(x)\le g_n(1)=\frac{1}{1+n}$
+TD2_Series_p2_L3.png	$\Rightarrow\forall x\in[0,1]$, $|f_n(x)-f(x)|\le\frac{1}{1+n}$
+TD2_Series_p2_L5.png	D'où $f_n\xrightarrow{cv.u}f$ sur $[0,1]$.
+TD2_Series_p2_L6.png	2. $f_n(x)=\frac{x^n-1}{x^n+1}$, $E=\mathbb{R}_+$
+TD2_Series_p2_L8.png	Alors $f_n\xrightarrow{cvs}f$ sur $E$ avec
+TD2_Series_p2_L11.png	Par définition, $(f_n)$ ne converge pas uniformément
+TD2_Series_p2_L13.png	pour $x>1$, on a $|f_n(x)-f(x)|=|\frac{x^n-1}{x^n+1}-1|$
+TD2_Series_p3_L1.png	pour $x=\sqrt[n]{2}$, on a $|f_n(x)-f(x)|=\frac{2}{3}\not\xrightarrow{n\rightarrow+\infty}0$
+TD2_Series_p3_L2.png	Ainsi $\sup|f_n(x)-f(x)|\not\xrightarrow{n\rightarrow+\infty}0$
+TD2_Series_p3_L3.png	Donc $f_n\not\xrightarrow{cvu}f$ sur $\mathbb{R}$.
+TD2_Series_p3_L4.png	3. $f_n(x)=\frac{ne^{-x}+x^2}{n+x}$, $E=[0,1]$, $n\neq0$.
+TD2_Series_p3_L7.png	donc $f_n\xrightarrow{cvs}f$
+TD2_Series_p3_L8.png	avec $f:[0,1]\rightarrow\mathbb{R}$
+TD2_Series_p3_L9.png	$x\longrightarrow f(x)=e^{-x}$
+TD2_Series_p4_L1.png	$|f_n(x)-f(x)|=|\frac{ne^{-x}+x^2}{n+x}-e^{-x}|$
+TD2_Series_p4_L8.png	Donc $\sup|f_n(x)-f(x)|\xrightarrow{n\rightarrow+\infty}0$
+TD2_Series_p4_L9.png	en effet :
+TD2_Series_p4_L10.png	$\forall x\in[0,1]$, $x^2\le1$
+TD2_Series_p4_L11.png	$0\le x\le1\Rightarrow-1\le-x\le0$
+TD2_Series_p4_L12.png	$\Rightarrow e^{-x}\le e^0=1$
+TD2_Series_p4_L13.png	$\Rightarrow|e^{-x}|\le1$
+TD2_Series_p4_L14.png	$\Rightarrow|xe^{-x}|\le1$
+TD2_Series_p5_L1.png	4. $f_n(x)=e^{-nx}\sin(nx)$, $E=\mathbb{R}_+$
+TD2_Series_p5_L2.png	a) Soit $x\in E$ fixé.
+TD2_Series_p5_L3.png	$\lim_{n\rightarrow+\infty}f_n(x)=0$ car pour $n\rightarrow+\infty$ $e^{-nx}\searrow$
+TD2_Series_p5_L6.png	Donc $f_n\xrightarrow{cvs}f$ sur $E$
+TD2_Series_p5_L7.png	b) $|f_n(x)-f(x)|\longrightarrow|e^{-nx}\sin(nx)-0|$
+TD2_Series_p5_L8.png	$=|e^{-nx}\sin(nx)|$
+TD2_Series_p5_L10.png	avec $\sin(nx)$ borné $1>|\sin(nx)|>0$
+TD2_Series_p5_L11.png	$\Rightarrow e^{-nx}>e^{-nx}|\sin(nx)|$
+TD2_Series_p5_L14.png	soit $g(x)=e^{-x}\sin(x)\Rightarrow f_n(x)-f(x)=g(nx)$
+TD2_Series_p5_L16.png	$g'(x)=0\Leftrightarrow\sin(x)=\cos(x)$
+TD2_Series_p5_L17.png	$\Leftrightarrow X=\frac{\pi}{4}+2k\pi$
+TD2_Series_p6_L3.png	$\Rightarrow\sup|f_n(x)-f(x)|=f_n(\frac{\pi}{4n})=e^{-\frac{\pi}{4}}\sin(\frac{\pi}{4})$
+TD2_Series_p6_L4.png	$=\frac{\sqrt{2}}{2}e^{-\frac{\pi}{4}}\not\rightarrow0$
+TD2_Series_p6_L5.png	Ainsi $f_n\not\xrightarrow{cvu}f$ sur $\mathbb{R}_+$
+TD2_Series_p6_L6.png	5. $f_n(x)=\frac{nx}{1+n^2x^2}$, $E=\mathbb{R}_+$, puis $F=[a,+\infty[$ avec $a>0$
+TD2_Series_p6_L8.png	$f_n(x)\sim_{+\infty}\frac{nx}{n^2x^2}=\frac{1}{nx}\xrightarrow{n\rightarrow+\infty}0$
+TD2_Series_p6_L9.png	Donc $f_n\xrightarrow{cv.s}f$, avec $f:x\longrightarrow0$
+TD2_Series_p6_L11.png	a) soit $x\in F$ fixé.
+TD2_Series_p6_L12.png	b)
+TD2_Series_p7_L5.png	1. a) cv.S
+TD2_Series_p7_L6.png	pour $x$ fixé, $\lim_{n\rightarrow+\infty}\frac{x^p}{x^2+n}=0$
+TD2_Series_p7_L7.png	donc $f_n\xrightarrow{cvs}f$ sur $\mathbb{R}$ avec
+TD2_Series_p7_L8.png	$f:\mathbb{R}\rightarrow\mathbb{R}$
+TD2_Series_p7_L9.png	$x\rightarrow f(x)=0$
+TD2_Series_p7_L10.png	b) cvu sur $\mathbb{R}$
+TD2_Series_p7_L11.png	si $p$ est pair, $f$ est paire
+TD2_Series_p7_L12.png	si $p$ est impaire, $f$ est impaire
+TD2_Series_p7_L13.png	soit $g_n(x)=|f_n(x)-f(x)|=\frac{x^p}{x^2+n}$, $x\in\mathbb{R}_+$
+TD2_Series_p7_L14.png	$\rightarrow g_n'(x)=\frac{px^{p-1}(x^2+n)-2x\cdot x^p}{(x^2+n)^2}$
+TD2_Series_p7_L19.png	si $p=1$ :
+TD2_Series_p7_L20.png	$g_n'(x)=\frac{-x^2+n}{(x^2+n)^2}$, alors $g_n'(x)=0\Leftrightarrow x=\sqrt{n}$
+TD2_Series_p8_L7.png	1. Pour $x$ fixé sur $[-1,1]$
+TD2_Series_p8_L8.png	$\lim\sin(nx)e^{-nx^2}+\sqrt{1-x^2}$
+TD2_Series_p8_L10.png	En effet, $\sin(nx)$ est bornée et $\lim e^{-nx^2}=0$
+TD2_Series_p8_L11.png	donc $\lim$
+TD2_Series_p9_L6.png	1. Pour $x=0$, on a $f_n(0)=1$
