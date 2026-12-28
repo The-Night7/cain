@@ -188,6 +188,17 @@ def main():
     sol, *_ = np.linalg.lstsq(A, y, rcond=None)
     moy = np.median(sol[sol > 0]) if (sol > 0).any() else 10
     largeur = {c: (sol[i] if sol[i] > 2 else moy) for c, i in index.items()}
+    # largeurs figées : les lettres déjà vérifiées à l'œil restent coupées exactement pareil
+    import json
+    fl = os.path.join(ICI, "largeurs_lettres.json")
+    if os.path.exists(fl):
+        figees = json.load(open(fl, encoding="utf-8"))
+        largeur = {c: figees.get(c, w) for c, w in largeur.items()}
+        figees.update({c: w for c, w in largeur.items() if c not in figees})
+    else:
+        figees = dict(largeur)
+    if os.environ.get("MORCEAUX_FIGER", "1") == "1":
+        json.dump({c: float(w) for c, w in figees.items()}, open(fl, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     lettres = []
     for im, m, ident in simples:
         coupes = lettres_dun_mot(im, m, largeur)
@@ -196,18 +207,22 @@ def main():
         for j, ((a, b), c) in enumerate(zip(coupes, m)):
             if b - a >= 3:
                 lettres.append((im[:, max(0, a - 1):b + 1], c, f"{ident}:{j}"))
+    toutes = list(lettres)
     lettres = trier(lettres)
     # mots isolés d'un seul signe (x, X, =, 1, ...) : déjà des lettres
     lettres += [(im, m, i) for im, m, i in mots_images if len(m) == 1 or (len(m) == 3 and m[0] == m[2] == "$")]
     # vérification à l'œil : seules les lettres validées (ecriture/morceaux_verifies.txt) sont gardées
-    bonnes = set()
+    bonnes, vues = set(), set()
     fv = os.path.join(ICI, "morceaux_verifies.txt")
     if os.path.exists(fv):
         for l in open(fv, encoding="utf-8"):
-            if l.startswith("ok\t"):
-                bonnes.add(l.rstrip("\n")[3:])
-    candidates = lettres
-    lettres = [x for x in lettres if x[2] in bonnes]
+            etat, _, ident = l.rstrip("\n").partition("\t")
+            vues.add(ident)
+            if etat == "ok":
+                bonnes.add(ident)
+    seuls = [(im, m, i) for im, m, i in mots_images if len(m) == 1 or (len(m) == 3 and m[0] == m[2] == "$")]
+    candidates = [x for x in lettres if x[2] not in vues]          # à vérifier
+    lettres = [x for x in toutes + seuls if x[2] in bonnes]
     os.makedirs(os.path.dirname(SORTIE), exist_ok=True)
     with open(SORTIE + ".tmp", "wb") as f:
         for im, m, _ in lettres + mots_images:
@@ -215,7 +230,7 @@ def main():
                 commun.ecrire(f, im, commun.encoder(m))
     os.replace(SORTIE + ".tmp", SORTIE)
     print(f"{n_lignes} lignes : {gardees} coupées en mots ; {len(mots_images)} mots et "
-          f"{len(lettres)} lettres vérifiées ({len(candidates)} candidates) dans {SORTIE}", file=sys.stderr)
+          f"{len(lettres)} lettres vérifiées ({len(candidates)} nouvelles à vérifier) dans {SORTIE}", file=sys.stderr)
     if planche:
         planches(candidates, planche)
     return 0
