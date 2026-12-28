@@ -38,7 +38,8 @@ struct Reseau {
     int filtres, fh, fl;                       // filtres : 1 = convolutions avant la couche linéaire ; fh x fl = forme du carreau
     int entree;                                // taille du vecteur qui entre dans CARW (pixels ou traits détectés)
     float *traits;                             // B * carreaux_lot * entree (sortie des filtres, gardée pour l'arrière)
-    size_t traits_cap;
+    size_t traits_cap, dtraits_cap;
+    float *dtraits;                            // gradient des traits des carreaux (B*P*D)
     const float *images;                       // B * carreaux_lot * taille_carreau, ou NULL
     int carreaux_lot;                          // carreaux par image dans le lot courant (<= nb_carreaux)
     // alignement (CTC) : chaque carreau dit aussi quel caractère il voit (ou « rien »)
@@ -181,6 +182,7 @@ void reseau_liberer(Reseau *r) {
     free(r->tampon);
     free(r->ctc_d);
     free(r->traits);
+    free(r->dtraits);
     free(r);
 }
 
@@ -356,47 +358,120 @@ static void plongement_arriere(float *dwte, float *dwpe, const float *dout, cons
 // Filtres sur un carreau (H x W) : 3x3 -> ReLU -> max 2x2 -> 3x3 -> ReLU -> max 2x2.
 // z garde les valeurs intermédiaires pour le passage arrière.
 #define MAXPIX (48 * 32)
+// ---------------------------------------------------------
+// Produit de matrices rapide : Cm[M][N] += Am[M][K] * Bm[K][N] (tout rangé ligne par ligne).
+// Le cœur calcule un bloc de 6 lignes x 16 colonnes qui reste dans les registres du
+// processeur : chaque nombre lu sert 6 ou 16 fois au lieu d'une seule.
+// ---------------------------------------------------------
+#define GM 6
+#define GN 16
+#define GK 256                                  // tranche de K (reste dans le cache)
+static void gemm_coeur(int m, int K, const float *A, int lda, const float *Bm, int ldb, float *Cm, int ldc) {
+    float acc[GM][GN];
+    for (int q = 0; q < GM; q++)
+        for (int jj = 0; jj < GN; jj++) acc[q][jj] = q < m ? Cm[(size_t)q * ldc + jj] : 0.0f;
+    for (int k = 0; k < K; k++) {
+        const float *b = Bm + (size_t)k * ldb;
+        for (int q = 0; q < GM; q++) {
+            float a = q < m ? A[(size_t)q * lda + k] : 0.0f;
+#pragma omp simd
+            for (int jj = 0; jj < GN; jj++) acc[q][jj] += a * b[jj];
+        }
+    }
+    for (int q = 0; q < m; q++)
+        for (int jj = 0; jj < GN; jj++) Cm[(size_t)q * ldc + jj] = acc[q][jj];
+}
+static void gemm_bloc(int M, int N, int K, const float *A, int lda, const float *Bm, int ldb, float *Cm, int ldc, int parallele) {
+    int bm = (M + GM - 1) / GM, bn = N / GN;
+#pragma omp parallel for collapse(2) schedule(static) if (parallele)
+    for (int ib = 0; ib < bm; ib++)
+        for (int jb = 0; jb < bn; jb++) {
+            int i0 = ib * GM, m = M - i0 < GM ? M - i0 : GM, j0 = jb * GN;
+            for (int k0 = 0; k0 < K; k0 += GK)
+                gemm_coeur(m, K - k0 < GK ? K - k0 : GK, A + (size_t)i0 * lda + k0, lda, Bm + (size_t)k0 * ldb + j0, ldb,
+                           Cm + (size_t)i0 * ldc + j0, ldc);
+        }
+    if (N % GN) {                                // colonnes qui restent (jamais le cas avec les tailles de Cain)
+        int j0 = bn * GN;
+#pragma omp parallel for schedule(static) if (parallele)
+        for (int i = 0; i < M; i++)
+            for (int j = j0; j < N; j++) {
+                float s = Cm[(size_t)i * ldc + j];
+                for (int k = 0; k < K; k++) s += A[(size_t)i * lda + k] * Bm[(size_t)k * ldb + j];
+                Cm[(size_t)i * ldc + j] = s;
+            }
+    }
+}
+static void gemm(int M, int N, int K, const float *A, int lda, const float *Bm, int ldb, float *Cm, int ldc) {
+    gemm_bloc(M, N, K, A, lda, Bm, ldb, Cm, ldc, 1);
+}
+// même chose dans un seul fil (appelé depuis du code déjà réparti sur les cœurs)
+static void gemm_seul(int M, int N, int K, const float *A, int lda, const float *Bm, int ldb, float *Cm, int ldc) {
+    gemm_bloc(M, N, K, A, lda, Bm, ldb, Cm, ldc, 0);
+}
+
+static float *tampon_t = NULL;                  // transposées (une par fil d'appel : appels jamais simultanés)
+static size_t tampon_t_cap = 0;
+static float *transposee(const float *m, int lignes, int cols) {
+    size_t n = (size_t)lignes * cols;
+    if (tampon_t_cap < n) {
+        free(tampon_t);
+        tampon_t = alloc_ok(malloc(n * sizeof(float)));
+        tampon_t_cap = n;
+    }
+#pragma omp parallel for schedule(static)
+    for (int c = 0; c < cols; c++)
+        for (int l = 0; l < lignes; l++) tampon_t[(size_t)c * lignes + l] = m[(size_t)l * cols + c];
+    return tampon_t;
+}
+
 typedef struct {
     float c1[F1 * MAXPIX], p1[F1 * MAXPIX / 4], c2[F2 * MAXPIX / 4];
 } Filtrage;
 
+// colonnes de pixels voisins (3x3) : col[j*9 + (dy+1)*3 + dx+1][y*W + x] = src[j][y+dy][x+dx] (0 hors de l'image)
+static void voisinages(const float *src, int nj, int H, int W, float *col) {
+    for (int j = 0; j < nj; j++)
+        for (int dy = -1; dy <= 1; dy++)
+            for (int dx = -1; dx <= 1; dx++) {
+                float *o = col + (size_t)(j * 9 + (dy + 1) * 3 + dx + 1) * H * W;
+                for (int y = 0; y < H; y++) {
+                    int yy = y + dy;
+                    float *ol = o + y * W;
+                    if (yy < 0 || yy >= H) {
+                        memset(ol, 0, sizeof(float) * W);
+                        continue;
+                    }
+                    const float *sl = src + ((size_t)j * H + yy) * W;
+                    for (int x = 0; x < W; x++) {
+                        int xc = x + dx;
+                        ol[x] = xc >= 0 && xc < W ? sl[xc] : 0.0f;
+                    }
+                }
+            }
+}
+
 static void filtres_avant(const Reseau *r, const float *x, Filtrage *z, float *sortie) {
+    // chaque couche de filtres = un produit de matrices (filtres x voisinages de pixels)
     int H = r->fh, W = r->fl, H2 = H / 2, W2 = W / 2, H4 = H / 4, W4 = W / 4;
     const float *w1 = r->t[CV1W], *b1 = r->t[CV1B], *w2 = r->t[CV2W], *b2 = r->t[CV2B];
+    static _Thread_local float col[F1 * 9 * MAXPIX / 4 > 9 * MAXPIX ? F1 * 9 * MAXPIX / 4 : 9 * MAXPIX];
+    voisinages(x, 1, H, W, col);
     for (int k = 0; k < F1; k++)
-        for (int y = 0; y < H; y++)
-            for (int xx = 0; xx < W; xx++) {
-                float s = b1[k];
-                for (int dy = -1; dy <= 1; dy++)
-                    for (int dx = -1; dx <= 1; dx++) {
-                        int yy = y + dy, xc = xx + dx;
-                        if (yy >= 0 && yy < H && xc >= 0 && xc < W) s += w1[k * 9 + (dy + 1) * 3 + dx + 1] * x[yy * W + xc];
-                    }
-                z->c1[(k * H + y) * W + xx] = s > 0 ? s : 0;
-            }
+        for (int i = 0; i < H * W; i++) z->c1[k * H * W + i] = b1[k];
+    gemm_seul(F1, H * W, 9, w1, 9, col, H * W, z->c1, H * W);
+    for (int i = 0; i < F1 * H * W; i++) z->c1[i] = z->c1[i] > 0 ? z->c1[i] : 0;
     for (int k = 0; k < F1; k++)
         for (int y = 0; y < H2; y++)
             for (int xx = 0; xx < W2; xx++) {
                 const float *c = z->c1 + (k * H + 2 * y) * W + 2 * xx;
                 z->p1[(k * H2 + y) * W2 + xx] = fmaxf(fmaxf(c[0], c[1]), fmaxf(c[W], c[W + 1]));
             }
+    voisinages(z->p1, F1, H2, W2, col);
     for (int k = 0; k < F2; k++)
-        for (int y = 0; y < H2; y++)
-            for (int xx = 0; xx < W2; xx++) {
-                float s = b2[k];
-                for (int j = 0; j < F1; j++) {
-                    const float *w = w2 + ((size_t)k * F1 + j) * 9, *p = z->p1 + j * H2 * W2;
-                    for (int dy = -1; dy <= 1; dy++) {
-                        int yy = y + dy;
-                        if (yy < 0 || yy >= H2) continue;
-                        for (int dx = -1; dx <= 1; dx++) {
-                            int xc = xx + dx;
-                            if (xc >= 0 && xc < W2) s += w[(dy + 1) * 3 + dx + 1] * p[yy * W2 + xc];
-                        }
-                    }
-                }
-                z->c2[(k * H2 + y) * W2 + xx] = s > 0 ? s : 0;
-            }
+        for (int i = 0; i < H2 * W2; i++) z->c2[k * H2 * W2 + i] = b2[k];
+    gemm_seul(F2, H2 * W2, F1 * 9, w2, F1 * 9, col, H2 * W2, z->c2, H2 * W2);
+    for (int i = 0; i < F2 * H2 * W2; i++) z->c2[i] = z->c2[i] > 0 ? z->c2[i] : 0;
     for (int k = 0; k < F2; k++)
         for (int y = 0; y < H4; y++)
             for (int xx = 0; xx < W4; xx++) {
@@ -425,29 +500,40 @@ static void filtres_arriere(const Reseau *r, const float *x, const Filtrage *z, 
                     if (z->c2[idx[q]] > z->c2[best]) best = idx[q];
                 if (z->c2[best] > 0) dc2[best] += g;
             }
-    // 2e couche de filtres
-    for (int k = 0; k < F2; k++)
-        for (int y = 0; y < H2; y++)
-            for (int xx = 0; xx < W2; xx++) {
-                float g = dc2[(k * H2 + y) * W2 + xx];
-                if (g == 0) continue;
-                g2b[k] += g;
-                for (int j = 0; j < F1; j++) {
-                    float *gw = g2w + ((size_t)k * F1 + j) * 9;
-                    const float *w = w2 + ((size_t)k * F1 + j) * 9, *p = z->p1 + j * H2 * W2;
-                    float *dp = dp1 + j * H2 * W2;
-                    for (int dy = -1; dy <= 1; dy++) {
+    // 2e couche de filtres, en produits de matrices :
+    //   g2w += dc2 . voisinages(p1)^T   et   dp1 <- (w2^T . dc2) remis à leur place
+    {
+        static _Thread_local float col[F1 * 9 * MAXPIX / 4], colt[F1 * 9 * MAXPIX / 4], dcol[F1 * 9 * MAXPIX / 4],
+            w2t[F1 * 9 * F2];
+        int np = H2 * W2, kk = F1 * 9;
+        voisinages(z->p1, F1, H2, W2, col);
+        for (int q = 0; q < kk; q++)
+            for (int i = 0; i < np; i++) colt[i * kk + q] = col[q * np + i];
+        for (int k = 0; k < F2; k++) {
+            float sb = 0;
+            for (int i = 0; i < np; i++) sb += dc2[k * np + i];
+            g2b[k] += sb;
+        }
+        gemm_seul(F2, kk, np, dc2, np, colt, kk, g2w, kk);
+        for (int k = 0; k < F2; k++)
+            for (int q = 0; q < kk; q++) w2t[q * F2 + k] = w2[(size_t)k * kk + q];
+        memset(dcol, 0, sizeof(float) * kk * np);
+        gemm_seul(kk, np, F2, w2t, F2, dc2, np, dcol, np);
+        for (int j = 0; j < F1; j++)
+            for (int dy = -1; dy <= 1; dy++)
+                for (int dx = -1; dx <= 1; dx++) {
+                    const float *o = dcol + (size_t)(j * 9 + (dy + 1) * 3 + dx + 1) * np;
+                    for (int y = 0; y < H2; y++) {
                         int yy = y + dy;
                         if (yy < 0 || yy >= H2) continue;
-                        for (int dx = -1; dx <= 1; dx++) {
+                        float *dl = dp1 + ((size_t)j * H2 + yy) * W2;
+                        for (int xx = 0; xx < W2; xx++) {
                             int xc = xx + dx;
-                            if (xc < 0 || xc >= W2) continue;
-                            gw[(dy + 1) * 3 + dx + 1] += g * p[yy * W2 + xc];
-                            dp[yy * W2 + xc] += g * w[(dy + 1) * 3 + dx + 1];
+                            if (xc >= 0 && xc < W2) dl[xc] += o[y * W2 + xx];
                         }
                     }
                 }
-            }
+    }
     for (int k = 0; k < F1; k++)
         for (int y = 0; y < H2; y++)
             for (int xx = 0; xx < W2; xx++) {
@@ -458,18 +544,24 @@ static void filtres_arriere(const Reseau *r, const float *x, const Filtrage *z, 
                     if (z->c1[idx[q]] > z->c1[best]) best = idx[q];
                 if (z->c1[best] > 0) dc1[best] += g;
             }
-    for (int k = 0; k < F1; k++)
-        for (int y = 0; y < H; y++)
-            for (int xx = 0; xx < W; xx++) {
-                float g = dc1[(k * H + y) * W + xx];
-                if (g == 0) continue;
-                g1b[k] += g;
-                for (int dy = -1; dy <= 1; dy++)
-                    for (int dx = -1; dx <= 1; dx++) {
-                        int yy = y + dy, xc = xx + dx;
-                        if (yy >= 0 && yy < H && xc >= 0 && xc < W) g1w[k * 9 + (dy + 1) * 3 + dx + 1] += g * x[yy * W + xc];
-                    }
+    {
+        static _Thread_local float col1[9 * MAXPIX];
+        int np = H * W;
+        voisinages(x, 1, H, W, col1);
+        for (int k = 0; k < F1; k++) {
+            const float *g = dc1 + (size_t)k * np;
+            float sb = 0;
+            for (int i = 0; i < np; i++) sb += g[i];
+            g1b[k] += sb;
+            for (int q = 0; q < 9; q++) {
+                const float *c = col1 + (size_t)q * np;
+                float acc = 0;
+#pragma omp simd reduction(+ : acc)
+                for (int i = 0; i < np; i++) acc += g[i] * c[i];
+                g1w[k * 9 + q] += acc;
             }
+        }
+    }
 }
 
 static void yeux_avant(Reseau *r, float *out, int B, int T) {
@@ -498,15 +590,12 @@ static void yeux_avant(Reseau *r, float *out, int B, int T) {
     for (int b = 0; b < B; b++)
         for (int t = 0; t < P; t++) {
             float *o = out + ((size_t)b * T + t) * C;
-            const float *x = entrees + ((size_t)b * r->carreaux_lot + t) * D, *wp = r->t[WPE] + (size_t)t * C;
-            for (int i = 0; i < C; i++) {
-                const float *w = r->t[CARW] + (size_t)i * D;
-                float s = r->t[CARB][i] + wp[i];
-#pragma omp simd reduction(+ : s)
-                for (int k = 0; k < D; k++) s += w[k] * x[k];
-                o[i] = s;
-            }
+            const float *wp = r->t[WPE] + (size_t)t * C;
+            for (int i = 0; i < C; i++) o[i] = r->t[CARB][i] + wp[i];
         }
+    const float *wt = transposee(r->t[CARW], C, D);       // wt[k][i]
+    for (int b = 0; b < B; b++)
+        gemm(P, C, D, entrees + (size_t)b * r->carreaux_lot * D, D, wt, C, out + (size_t)b * T * C, C);
 }
 static void yeux_arriere(Reseau *r, const float *dout, const uint16_t *inp, int B, int T) {
     int C = r->cfg.largeur, D = r->entree, P = r->carreaux_lot < T ? r->carreaux_lot : T;
@@ -521,40 +610,38 @@ static void yeux_arriere(Reseau *r, const float *dout, const uint16_t *inp, int 
             float *dwe = r->g[WTE] + (size_t)inp[b * T + t] * C;
             for (int i = 0; i < C; i++) dwe[i] += d[i];
         }
-    // carreaux : gradient de la couche linéaire
-#pragma omp parallel for
-    for (int i = 0; i < C; i++) {
-        float *dw = r->g[CARW] + (size_t)i * D, db = 0;
-        for (int b = 0; b < B; b++)
-            for (int t = 0; t < P; t++) {
-                float d = dout[((size_t)b * T + t) * C + i];
-                const float *x = entrees + ((size_t)b * r->carreaux_lot + t) * D;
-                db += d;
-#pragma omp simd
-                for (int k = 0; k < D; k++) dw[k] += d * x[k];
-            }
-        r->g[CARB][i] += db;
+    // carreaux : gradient de la couche linéaire (dCARW += dout^T . entrées)
+    for (int b = 0; b < B; b++) {
+        const float *dt = transposee(dout + (size_t)b * T * C, P, C);     // dt[i][t]
+        gemm(C, D, P, dt, P, entrees + (size_t)b * r->carreaux_lot * D, D, r->g[CARW], D);
+        for (int i = 0; i < C; i++) {
+            float db = 0;
+            for (int t = 0; t < P; t++) db += dt[(size_t)i * P + t];
+            r->g[CARB][i] += db;
+        }
     }
     if (!r->filtres) return;
+    // gradient des traits de chaque carreau : dtr = dout . CARW
+    size_t ntr = (size_t)B * P * D;
+    if (r->dtraits_cap < ntr) {
+        free(r->dtraits);
+        r->dtraits = alloc_ok(malloc(ntr * sizeof(float)));
+        r->dtraits_cap = ntr;
+    }
+    memset(r->dtraits, 0, ntr * sizeof(float));
+    for (int b = 0; b < B; b++)
+        gemm(P, D, C, dout + (size_t)b * T * C, C, r->t[CARW], D, r->dtraits + (size_t)b * P * D, D);
     // filtres : gradient des traits (CARW transposé), puis à travers les convolutions
     size_t n1 = r->tailles[CV1W] + r->tailles[CV1B] + r->tailles[CV2W] + r->tailles[CV2B];
 #pragma omp parallel
     {
         Filtrage *z = alloc_ok(malloc(sizeof(Filtrage)));
-        float *loc = alloc_ok(calloc(n1, sizeof(float))), *dtr = alloc_ok(malloc(sizeof(float) * D)), *trait_tmp = alloc_ok(malloc(sizeof(float) * D));
+        float *loc = alloc_ok(calloc(n1, sizeof(float))), *trait_tmp = alloc_ok(malloc(sizeof(float) * D));
         float *g1w = loc, *g1b = g1w + r->tailles[CV1W], *g2w = g1b + r->tailles[CV1B], *g2b = g2w + r->tailles[CV2W];
 #pragma omp for collapse(2)
         for (int b = 0; b < B; b++)
             for (int t = 0; t < P; t++) {
-                const float *d = dout + ((size_t)b * T + t) * C;
-                for (int k = 0; k < D; k++) dtr[k] = 0;
-                for (int i = 0; i < C; i++) {
-                    float di = d[i];
-                    if (di == 0) continue;
-                    const float *w = r->t[CARW] + (size_t)i * D;
-#pragma omp simd
-                    for (int k = 0; k < D; k++) dtr[k] += di * w[k];
-                }
+                const float *dtr = r->dtraits + ((size_t)b * P + t) * D;
                 const float *x = r->images + ((size_t)b * r->carreaux_lot + t) * r->taille_carreau;
                 filtres_avant(r, x, z, trait_tmp);   // recalcul des valeurs intermédiaires
                 filtres_arriere(r, x, z, dtr, g1w, g1b, g2w, g2b);
@@ -568,7 +655,6 @@ static void yeux_arriere(Reseau *r, const float *dout, const uint16_t *inp, int 
         }
         free(z);
         free(loc);
-        free(dtr);
         free(trait_tmp);
     }
 }
@@ -615,79 +701,27 @@ static void norme_arriere(float *dinp, float *dw, float *db, const float *dout, 
 }
 
 // produit matriciel : out[i][o] = biais[o] + somme_c inp[i][c] * w[o][c]
-// (les lignes sont traitées par 4 : chaque ligne de poids lue sert 4 fois, bien plus rapide)
 static void matmul_avant(float *out, const float *inp, const float *w, const float *biais, int BT, int C, int OC) {
-    int blocs = (BT + 3) / 4;
 #pragma omp parallel for schedule(static)
-    for (int ib = 0; ib < blocs; ib++) {
-        int i0 = ib * 4, n = BT - i0 < 4 ? BT - i0 : 4;
-        const float *x0 = inp + (size_t)i0 * C;
-        const float *x1 = n > 1 ? x0 + C : x0, *x2 = n > 2 ? x0 + 2 * (size_t)C : x0, *x3 = n > 3 ? x0 + 3 * (size_t)C : x0;
-        for (int j = 0; j < OC; j++) {
-            const float *wr = w + (size_t)j * C;
-            float b = biais ? biais[j] : 0.0f, s0 = 0, s1 = 0, s2 = 0, s3 = 0;
-#pragma omp simd reduction(+ : s0, s1, s2, s3)
-            for (int k = 0; k < C; k++) {
-                float wk = wr[k];
-                s0 += x0[k] * wk;
-                s1 += x1[k] * wk;
-                s2 += x2[k] * wk;
-                s3 += x3[k] * wk;
-            }
-            float s[4] = {s0, s1, s2, s3};
-            for (int q = 0; q < n; q++) out[(size_t)(i0 + q) * OC + j] = s[q] + b;
-        }
-    }
+    for (int i = 0; i < BT; i++)
+        for (int j = 0; j < OC; j++) out[(size_t)i * OC + j] = biais ? biais[j] : 0.0f;
+    const float *wt = transposee(w, OC, C);      // wt[c][o]
+    gemm(BT, OC, C, inp, C, wt, OC, out, OC);
 }
 static void matmul_arriere(float *dinp, float *dw, float *dbiais, const float *dout, const float *inp,
                            const float *w, int BT, int C, int OC) {
-    // gradient des entrées (4 lignes à la fois)
-    int blocs = (BT + 3) / 4;
+    // gradient des entrées : dinp[i][c] += somme_o dout[i][o] * w[o][c]
+    gemm(BT, C, OC, dout, OC, w, C, dinp, C);
+    // gradient des poids : dw[o][c] += somme_i dout[i][o] * inp[i][c] ; biais : somme des dout
+    const float *dt = transposee(dout, BT, OC);  // dt[o][i]
+    gemm(OC, C, BT, dt, BT, inp, C, dw, C);
+    if (dbiais)
 #pragma omp parallel for schedule(static)
-    for (int ib = 0; ib < blocs; ib++) {
-        int i0 = ib * 4, n = BT - i0 < 4 ? BT - i0 : 4;
-        for (int q = 0; q < n; q++) {
-            const float *d = dout + (size_t)(i0 + q) * OC;
-            float *di = dinp + (size_t)(i0 + q) * C;
-            int j = 0;
-            for (; j + 4 <= OC; j += 4) {
-                const float *w0 = w + (size_t)j * C, *w1 = w0 + C, *w2 = w1 + C, *w3 = w2 + C;
-                float d0 = d[j], d1 = d[j + 1], d2 = d[j + 2], d3 = d[j + 3];
-#pragma omp simd
-                for (int k = 0; k < C; k++) di[k] += d0 * w0[k] + d1 * w1[k] + d2 * w2[k] + d3 * w3[k];
-            }
-            for (; j < OC; j++) {
-                const float *wr = w + (size_t)j * C;
-                float dj = d[j];
-#pragma omp simd
-                for (int k = 0; k < C; k++) di[k] += dj * wr[k];
-            }
+        for (int j = 0; j < OC; j++) {
+            float sb = 0;
+            for (int i = 0; i < BT; i++) sb += dt[(size_t)j * BT + i];
+            dbiais[j] += sb;
         }
-    }
-    // gradient des poids et des biais (4 lignes d'entrée à la fois)
-#pragma omp parallel for schedule(static)
-    for (int j = 0; j < OC; j++) {
-        float *dwr = dw + (size_t)j * C;
-        float sb = 0;
-        int i = 0;
-        for (; i + 4 <= BT; i += 4) {
-            const float *x0 = inp + (size_t)i * C, *x1 = x0 + C, *x2 = x1 + C, *x3 = x2 + C;
-            float d0 = dout[(size_t)i * OC + j], d1 = dout[(size_t)(i + 1) * OC + j];
-            float d2 = dout[(size_t)(i + 2) * OC + j], d3 = dout[(size_t)(i + 3) * OC + j];
-            sb += d0 + d1 + d2 + d3;
-            if (d0 == 0 && d1 == 0 && d2 == 0 && d3 == 0) continue;
-#pragma omp simd
-            for (int k = 0; k < C; k++) dwr[k] += d0 * x0[k] + d1 * x1[k] + d2 * x2[k] + d3 * x3[k];
-        }
-        for (; i < BT; i++) {
-            const float *x = inp + (size_t)i * C;
-            float dj = dout[(size_t)i * OC + j];
-            sb += dj;
-#pragma omp simd
-            for (int k = 0; k < C; k++) dwr[k] += dj * x[k];
-        }
-        if (dbiais) dbiais[j] += sb;
-    }
 }
 
 // attention : chaque position regarde les positions précédentes et y puise l'information utile.
@@ -943,7 +977,12 @@ static void arriere(Reseau *r, Acts *a, Acts *da, const uint16_t *entrees, const
     Config c = r->cfg;
     int C = c.largeur, NH = c.tetes, V = c.vocab, BT = B * T;
     size_t btc = (size_t)BT * C, att = (size_t)B * NH * T * T;
-    memset(r->dact, 0, r->taille_act * sizeof(float));
+    {   // on remet à zéro seulement la partie utilisée par ce lot (pas toute la réserve)
+        Acts tmp;
+        size_t n = decouper_acts(&tmp, NULL, r->cfg, (size_t)B * T, (size_t)B * c.tetes * T * T);
+#pragma omp parallel for schedule(static)
+        for (size_t i = 0; i < n; i += 4096) memset(r->dact + i, 0, (n - i < 4096 ? n - i : 4096) * sizeof(float));
+    }
 
     // perte -> scores : (probabilités - 1 sur le bon jeton) / nombre de positions
     int actifs = 0;
