@@ -1079,3 +1079,79 @@ Révisions_CC1_-_Analyse_p1_L8.png	est fermée.
 Révisions_CC1_-_Analyse_p1_L15.png	1. $N_1(x,y)=|3x+y|+|x+y|$
 Révisions_CC1_-_Analyse_p1_L16.png	Soit $(x,y)\rightarrow(0,0)$ : $N_1(x,y)\rightarrow0$
 Révisions_CC1_-_Analyse_p1_L17.png	Et les termes de $N_1$ sont positifs par la positivité de $|\cdot|$.
+Révisions_CC1_-_Analyse_p1_L18.png	Soit $X=(x,y)$ et $X'=(x',y')$,
+Révisions_CC1_-_Analyse_p2_L1.png	Ainsi $N_1$ est une norme.
+Révisions_CC1_-_Analyse_p2_L2.png	CC1 - 2627 - SupMéca
+Révisions_CC1_-_Analyse_p2_L3.png	Ex 1.
+Révisions_CC1_-_Analyse_p2_L4.png	Part 1
+Révisions_CC1_-_Analyse_p2_L6.png	$\Rightarrow3x-y+5x+y=0\rightarrow8x=0\rightarrow x=0$
+Révisions_CC1_-_Analyse_p2_L7.png	$\rightarrow3x-y=0\rightarrow3x=y\rightarrow0=y\rightarrow y=0$
+Révisions_CC1_-_Analyse_p2_L9.png	$\Rightarrow\theta(0,0)=0$
+Révisions_CC1_-_Analyse_p2_L10.png	Homogénéité : Pour $\lambda\in\mathbb{R}$, $3\lambda x-\lambda$
+Révisions_CC1_-_Analyse_p2_L11.png	$\theta(\lambda x,\lambda y)=\max(|3\lambda x+\lambda y|,|5\lambda x+y|)$
+Révisions_CC1_-_Analyse_p2_L12.png	$=\max(|\lambda||3x+y|,|\lambda||5x+y|)$
+Révisions_CC1_-_Analyse_p2_L14.png	$=|\lambda|\theta(x,y)$
+Révisions_CC1_-_Analyse_p2_L16.png	$\mathbb{R}$, $|3(x+x')-(y+y')|\le|3x-y|+|3x'-y'|\le\theta(x,y)+\theta(x',y')$,
+Révisions_CC1_-_Analyse_p3_L1.png	$\Gamma$ n'est pas une norme.
+Révisions_du_CC2_p1_L1.png	DS2 - 2425
+Révisions_du_CC2_p1_L5.png	a) $x^2-y^2=(x-y)(x+y)\neq0$ donc $D_f=\{(x,y)\in\mathbb{R}^2|y\neq x$ et $y\neq-x\}$.
+Révisions_du_CC2_p1_L6.png	$(0,0)\notin D_f$ mais $(0,0)$ est adhérant à $D_f$.
+Révisions_du_CC2_p1_L7.png	Sur l'axe $y=0$, inclus dans $D_f$ pour $x\neq0$ :
+Révisions_du_CC2_p1_L9.png	Donc $f$ n'admet pas de limite finie en $(0,0)$.
+Révisions_du_CC2_p1_L10.png	b) $D_g=\{(x,y):y\neq0\}$. Sur $y=x$ $(x\neq0)$ : $g(x,x)=\frac{\sin x^2}{x}$ et
+Révisions_du_CC2_p1_L11.png	$\sin x^2\sim x^2$,
+Révisions_du_CC2_p2_L3.png	1. $f(x,y)=\{\frac{xy^2}{|x|+|y|}$ si $(x,y)\neq(0,0)$ $0$ si $(x,y)=(0,0)$
+Révisions_du_CC2_p2_L5.png	$\partial_yf(0,0)=\lim_{t\rightarrow0}\frac{f(0,t)-f(0,0)}{t}=0$
+Révisions_du_CC2_p2_L6.png	2. $f(x,y)=\{\frac{x^3y^2}{x^4+y^6}$ si $(x,y)\neq(0,0)$ $0$ sinon
+Révisions_du_CC2_p3_L6.png	1. $f_1(x,y)=x^5+3x^3y^2+3xy^4$
+Révisions_du_CC2_p3_L7.png	$\partial_xf_1(x,y)=5x^4+3\times3x^2y^2+3y^4$
+Révisions_du_CC2_p3_L8.png	$=5x^4+9x^2y^2+3y^4$
+Révisions_du_CC2_p3_L9.png	$\partial_yf_1(x,y)=0+6x^3y+12xy^3$
+Révisions_du_CC2_p3_L10.png	2. $f_2(x,y)$
+Révisions_du_CC2_p4_L8.png	1. $\varphi(u,v)=(u,v+u^2)$
+Révisions_du_CC2_p4_L11.png	$\varphi$ est de $\mathcal{C}^1$ car ses composantes sont des
+Révisions_du_CC2_p4_L12.png	polynômes.
+Révisions_du_CC2_p4_L13.png	2. $\varphi^{-1}$
+S-SER-00_p1_L2.png	1. $f_n\xrightarrow{cvs}f$ ssi $\lim_{n\rightarrow+\infty}f_n=l$ $(l=f)$
+S-SER-00_p1_L5.png	4. $\sum_{n\in\mathbb{N}}f_n\xrightarrow{cvN}S$ ssi $f_n\xrightarrow{cvu}l$
+S-SER-00_p1_L6.png	5. Si il est $\mathcal{C}^0$ $(f_n)$ et différentiable
+S-SER-00_p1_L8.png	2. TD1 Ex 1
+S-SER-00_p1_L9.png	$\sum_{n\ge1}(1+\frac{1}{n})^n$ soit $f_n=(1+\frac{1}{n})^n$
+S-SER-00_p1_L10.png	on a $\ln((1+\frac{1}{n})^n)=n\ln(1+\frac{1}{n})=n(\frac{1}{n}+o(\frac{1}{n^2}))$
+S-SER-00_p1_L11.png	$=1+o(1)\rightarrow1$
+S-SER-00_p1_L12.png	or $1\neq0$ donc la série est divergente grossièrement.
+S-SER-00_p1_L13.png	TD2 Ex 2
+S-SER-00_p1_L15.png	Limite simple : $f_n(0)=0$ et pour $x>0$, $f_n(x)\rightarrow0$.
+S-SER-00_p1_L17.png	$=\frac{1}{1+n}\rightarrow0$
+S-SER-00_p1_L18.png	convergence simple :
+S-SER-00_p1_L19.png	Pour $x=0$, $f_n(0)=0$, pour $x>0$, $|f_n(x)|\le e^{-nx}\rightarrow0$.
+S-SER-00_p1_L20.png	La limite simple est $f=0$ sur $\mathbb{R}_+$.
+S-SER-00_p2_L2.png	$\|f_n-0\|_\infty\ge e^{-\frac{\pi}{2}}\not\rightarrow0$.
+S-SER-00_p2_L3.png	TD3 Ex 1
+S-SER-00_p2_L4.png	$f_n'(x)=e^{-nx^2}(1-2nx^2)$ s'annule en $x=\frac{1}{\sqrt{2n}}$, où $f_n$ est maximale
+S-SER-00_p2_L5.png	$\|f_n\|_\infty=\frac{1}{\sqrt{2n}}e^{-\frac{1}{2}}=\frac{1}{\sqrt{2en}}$. Comme $\sum\frac{1}{\sqrt{n}}$ dv (Riemann)
+S-SER-00_p2_L6.png	$\sum\|f_n\|_\infty$ dv : pas de cvN sur $\mathbb{R}_+$.
+S-SER-00_p2_L7.png	TD4 Ex 1
+S-SER-00_p2_L8.png	Posons $a_n=(1+\frac{1}{n})^n$. Règle de Cauchy : $|a_n|^{\frac{1}{n}}=1+\frac{1}{n}\rightarrow1$,
+S-SER-00_p2_L9.png	donc $R=1$.
+S-SER-01_p1_L2.png	ou équivalence genre thm de domination
+S-SER-01_p1_L3.png	(2) $\sum\frac{1}{n^\alpha}$ avec $\alpha>1\rightarrow$ cv et $\alpha<1\rightarrow$ dv
+S-SER-01_p1_L5.png	Bertrand JSP
+S-SER-01_p1_L6.png	(3) Leibniz (TSSA) $\sum(-1)^na_n$ avec $a_n\ge0$ et
+S-SER-01_p1_L7.png	décroissant et tends vers $0$ alors cv.
+S-SER-01_p1_L11.png	on a : $\lim_{n\rightarrow+\infty}\cos(\frac{1}{n^2})=\cos(0)=1\neq0$
+S-SER-01_p1_L12.png	Donc la série dvg.
+S-SER-01_p1_L13.png	2. $\sum_{n\ge0}\frac{(-1)^nn}{n+1}$ avec $u_n=(-1)^n\frac{n}{n+1}$ avec $a_n=\frac{n}{n+1}$
+S-SER-01_p1_L15.png	donc la série dv.g.
+S-SER-01_p1_L16.png	3. $\sum_{n\ge1}(1+\frac{1}{n})^n$ avec $u_n=(1+\frac{1}{n})^n$
+S-SER-01_p1_L17.png	$\ln(u_n)=n\ln(1+\frac{1}{n})=n(\frac{1}{n}+o(\frac{1}{n}))$
+S-SER-01_p1_L19.png	donc $(1+\frac{1}{n})^n\rightarrow e^1\neq0\Rightarrow$ dv.g
+S-SER-01_p2_L1.png	4. $\sum_{n\ge1}(\cos\frac{1}{n})^{n^2}$ avec $u_n=(\cos\frac{1}{n})^{n^2}$
+S-SER-01_p2_L2.png	$\ln(u_n)=n^2(\ln(\cos\frac{1}{n}))=n^2(\ln(1-\frac{1}{2n^2}+o(\frac{1}{n^2})))$
+S-SER-01_p2_L3.png	$=n^2(-\frac{1}{2n^2}+o(\frac{1}{n^2}))$
+S-SER-01_p2_L4.png	$=-\frac{1}{2}+o(1)\rightarrow-\frac{1}{2}$
+S-SER-01_p2_L5.png	donc $(\cos\frac{1}{n})^{n^2}\rightarrow\frac{1}{\sqrt{e}}\neq0$
+S-SER-01_p2_L6.png	La série dvg
+S-SER-01_p2_L7.png	Exercice 2
+S-SER-01_p2_L8.png	Pas fait
+S-SER-01_p2_L9.png	Exercice 3
