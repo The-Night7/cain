@@ -213,6 +213,21 @@ static void charger_controle(void) {
     fclose(f);
 }
 
+// Moitié des lignes transcrites (une sur deux) pour apprendre ton écriture avec le bon texte ;
+// l'autre moitié reste pour mesurer (jamais apprise).
+static Ligne *transcrites = NULL;
+static int nb_transcrites = 0;
+static void partager_controle(void) {
+    if (nb_controle < 2) return;
+    transcrites = alloue(sizeof(Ligne) * (nb_controle / 2 + 1));
+    int garde = 0;
+    for (int i = 0; i < nb_controle; i++) {
+        if (i % 2 == 0) transcrites[nb_transcrites++] = controle[i];
+        else controle[garde++] = controle[i];
+    }
+    nb_controle = garde;
+}
+
 static Ligne *fabriquees = NULL;      // lignes fabriquées mises de côté (jamais apprises)
 static int nb_fabriquees = 0;
 
@@ -428,6 +443,8 @@ int entrainer_ecriture(double heures, const char *taille, int lot) {
     Reseau *r = ouvrir(taille);
     if (!r) return 1;
     charger_controle();
+    partager_controle();
+    if (nb_transcrites) printf("%d de tes lignes transcrites pour apprendre ton écriture\n", nb_transcrites);
     if (nb_controle) printf("%d lignes de contrôle (jamais apprises, seulement pour mesurer)\n", nb_controle);
     else printf("Pas de lignes de contrôle : pas de mesure sur ton écriture (voir ecriture/preparer.py).\n");
     charger_vraies();
@@ -474,6 +491,10 @@ int entrainer_ecriture(double heures, const char *taille, int lot) {
                 fprintf(stderr, "Le générateur de lignes s'est arrêté (python3, numpy, pillow et matplotlib sont-ils installés ?)\n");
                 break;
             }
+            // ton écriture avec le bon texte : 15 % des lignes
+            if (nb_transcrites)
+                for (int b = 0; b < reserve; b++)
+                    if (rand() % 100 < 15) l[b] = transcrites[rand() % nb_transcrites];
             // auto-apprentissage : jusqu'à 30 % de vraies lignes, lues avec assurance
             if (nb_sures >= 20)
                 for (int b = 0; b < reserve; b++) {
@@ -577,7 +598,8 @@ int lire_ecriture(int n, char **fichiers) {
     }
     if (n == 1 && !strcmp(fichiers[0], "--controle")) {
         charger_controle();
-        double t = mesurer(r, nb_controle, nb_controle);
+        partager_controle();             // seulement la moitié jamais apprise
+        double t = mesurer(r, nb_controle, 5);
         reseau_liberer(r);
         return t < 0;
     }
