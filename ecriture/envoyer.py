@@ -11,7 +11,7 @@ Deux machines apprennent (ton PC et GitHub Actions) : c'est toujours le cerveau 
    commit + push : Vercel met le bot à jour et Cain lit tes copies avec ce cerveau.
 Utilise tes identifiants git habituels. Une erreur est affichée, jamais bloquante.
 """
-import os, struct, subprocess, sys
+import os, shutil, struct, subprocess, sys
 
 ICI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CERVEAU = os.path.join(ICI, "cerveau", "yeux.bin")
@@ -94,8 +94,9 @@ def main():
         os.makedirs(os.path.dirname(dest), exist_ok=True)
         with open(dest, "wb") as f:
             f.write(d[:44 + 4 * n])
-        git(BOT, "add", "cain/yeux.bin")
-        git(BOT, "commit", "-q", "-m", f"Cerveau de Cain : étape {etape}", "--", "cain/yeux.bin")
+        shutil.copyfile(os.path.join(ICI, "ecriture", "alphabet.txt"), os.path.join(BOT, "cain", "alphabet.txt"))
+        git(BOT, "add", "cain/yeux.bin", "cain/alphabet.txt")
+        git(BOT, "commit", "-q", "-m", f"Cerveau de Cain : étape {etape}", "--", "cain/yeux.bin", "cain/alphabet.txt")
         git(BOT, "push", "-q")
         print(f"Envoi : cerveau (étape {etape}) mis dans le bot ; Vercel le met en ligne dans 1 à 2 minutes.")
     except Exception as e:

@@ -122,8 +122,6 @@ static int charger_alphabet(void) {
     }
     fclose(f);
     for (int k = 0; k < VOCAB; k++) visible[k] = k >= 3 && k - 3 < nb_symboles;
-    for (int k = 0; k < nb_symboles; k++)
-        if (strchr("${}^_", alphabet[k][0]) && alphabet[k][1] == 0) visible[k + 3] = 0;
     return 0;
 }
 
@@ -162,6 +160,9 @@ static int lire_une_ctc(Reseau *r, const Ligne *l, float *img, uint16_t *sortie,
             prec = k;
         }
         *n_ctc = m;
+        if (sortie) memcpy(sortie, ctc_sortie, sizeof(uint16_t) * m);   // la lecture, c'est l'alignement
+        reseau_images(r, NULL, 0);
+        return m;
     }
     int n = 0;
     while (p && n < MAX_TEXTE) {
@@ -299,17 +300,16 @@ static double mesurer_jeu(Reseau *r, const Ligne *jeu, int nb_jeu, const char *n
         parfaites += d == 0;
         if (i < exemples) {
             texte(jeu[i].jetons, jeu[i].n, a, sizeof a);
-            texte(lu, n, b, sizeof b);
-            printf("   attendu : %s\n   lu      : %s\n", a, b);
             texte(lc, nc, b, sizeof b);
-            printf("   aligné  : %s\n", b);
+            printf("   attendu : %s\n   lu      : %s\n", a, b);
         }
     }
     free(img);
     double taux = total ? (double)erreurs / total : 1.0;
     double tc = total ? (double)erreurs_ctc / total : 1.0;
-    printf("   %s : %d lignes, %.1f %% de caractères justes, %d lignes parfaites (lecture alignée : %.1f %%, %d parfaites)\n",
-           nom, combien, 100.0 * (1.0 - (taux > 1 ? 1 : taux)), parfaites, 100.0 * (1.0 - (tc > 1 ? 1 : tc)), parfaites_ctc);
+    (void)parfaites;
+    printf("   %s : %d lignes, %.1f %% de caractères justes, %d lignes parfaites\n",
+           nom, combien, 100.0 * (1.0 - (tc > 1 ? 1 : tc)), parfaites_ctc);
     fflush(stdout);
     return taux;
 }
@@ -404,7 +404,9 @@ static int lecture_sure(const uint16_t *lu, int n, const uint16_t *lc, int nc) {
 // Relit toutes les vraies lignes. Sur les lignes de contrôle (dont on connaît le texte),
 // vérifie aussi que les lectures jugées sûres sont vraiment justes.
 static void etiqueter(Reseau *r) {
-    if (!nb_vraies) return;
+    // En pause : il faut d'abord qu'il lise juste tes lignes de contrôle, sinon il apprendrait ses propres fautes.
+    nb_sures = 0;
+    if (nb_vraies >= 0) return;
     double t0 = horloge();
     float *img = alloue(sizeof(float) * NB_CAR * TAILLE_CAR);
     Ligne *l = alloue(sizeof(Ligne));
@@ -577,19 +579,15 @@ int entrainer_ecriture(double heures, const char *taille, int lot) {
             if (lt[b]->n > maxn) maxn = lt[b]->n;
             if (colonnes(lt[b]) > nc) nc = colonnes(lt[b]);
         }
-        int P = nc * RANGS, T = P + 1 + maxn;
+        // Cain lit par alignement seulement : chaque bande de l'image voit toute la ligne et dit quel
+        // signe elle porte. Plus de texte écrit à la suite (il apprenait à deviner au lieu de lire,
+        // et coûtait la moitié du calcul) : T = P.
+        (void)maxn;
+        int P = nc * RANGS, T = P;
         for (int b = 0; b < lot; b++) {
             carreaux(lt[b], img + (size_t)b * P * TAILLE_CAR, nc);
             uint16_t *e = in + (size_t)b * T, *c = cib + (size_t)b * T;
             for (int t = 0; t < T; t++) e[t] = RIEN, c[t] = MASQUE;
-            e[P] = DEBUT;
-            for (int k = 0; k < lt[b]->n; k++) {
-                // un caractère précédent sur 4 est caché : impossible de deviner la suite, il faut lire l'image
-                e[P + 1 + k] = rand() % 4 ? lt[b]->jetons[k] : RIEN;
-                c[P + k] = lt[b]->jetons[k];
-            }
-            c[P + lt[b]->n] = FIN;
-            // alignement : seulement ce qui laisse de l'encre ($, {, }, ^, _ ne se voient pas)
             int m = 0;
             for (int k = 0; k < lt[b]->n; k++)
                 if (visible[lt[b]->jetons[k]]) cib_ctc[(size_t)b * MAX_TEXTE + m++] = lt[b]->jetons[k];
@@ -600,16 +598,16 @@ int entrainer_ecriture(double heures, const char *taille, int lot) {
         double avance = (horloge() - t0) / (heures * 3600);
         double taux = 6e-4 * (e < 500 ? (e + 1) / 500.0 : 1.0) * (0.1 + 0.9 * 0.5 * (1 + cos(M_PI * (avance > 1 ? 1 : avance))));
         reseau_images(r, img, P);
-        reseau_ctc(r, cib_ctc, long_ctc, MAX_TEXTE, 0.5f);
+        reseau_ctc(r, cib_ctc, long_ctc, MAX_TEXTE, 1.0f);   // la lecture par alignement est la lecture principale
         somme += reseau_apprendre(r, in, cib, lot, T, (float)taux, 0.01f);
         somme_ctc += reseau_perte_ctc(r);
         reseau_ctc(r, NULL, NULL, 0, 0);
         reseau_images(r, NULL, 0);
         nb++;
         lignes += lot;
-        if (nb % 50 == 0) {
+        if (nb % 20 == 0) {
             double dt = horloge() - t0;
-            printf("étape %ld  perte %.3f  (alignement %.3f)  %.1f lignes/s  %.0f min\n", reseau_etape(r), somme / 50, somme_ctc / 50,
+            printf("étape %ld  perte %.3f  (alignement %.3f)  %.1f lignes/s  %.0f min\n", reseau_etape(r), somme / 20, somme_ctc / 20,
                    lignes / dt, dt / 60);
             fflush(stdout);
             somme = somme_ctc = 0;

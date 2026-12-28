@@ -20,16 +20,28 @@ MAX_TEXTE = 160           # caractères au plus par ligne
 VOCAB = 160               # taille fixe du vocabulaire du réseau
 DEBUT, FIN = 1, 2
 
-ALPHABET = ([chr(c) for c in range(32, 127)] +
-            list("àâäçéèêëîïôöùûüÿœæÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŒÆ«»’…°µ€"))
-assert len(ALPHABET) + 3 <= VOCAB
+# Cain apprend à lire ce qui est DESSINÉ, pas le LaTeX : « \\partial » (8 caractères) est un seul
+# signe ∂ sur la feuille. Les cases des caractères qui ne se dessinent jamais ($ ^ _ ` ~ @ &)
+# et des majuscules accentuées jamais écrites servent aux signes mathématiques.
+_ANCIEN = ([chr(c) for c in range(32, 127)] +
+           list("àâäçéèêëîïôöùûüÿœæÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŒÆ«»’…°µ€"))
+MATHS = list("→∑∈∞√≤∂≥‖∀·⇒λθε∫⇔⊂α∼∃≠ρφπ×∉∪β∅δ∩ℓ∘←↦γℝℕℤℚℂ") + ["𝒞"]
+_LIBRES = list("$^_`~@&€ÀÂÄËÎÏÔÖÙÛÜŒÆ«»")
+ALPHABET = list(_ANCIEN)
+_m = iter(MATHS)
+for _i, _c in enumerate(ALPHABET):
+    if _c in _LIBRES:
+        ALPHABET[_i] = next(_m, _c)
+ALPHABET += list(_m)
+assert len(ALPHABET) + 3 <= VOCAB and len(set(ALPHABET)) == len(ALPHABET)
 CODE = {c: i + 3 for i, c in enumerate(ALPHABET)}
 REMPLACE = {"‘": "'", "“": '"', "”": '"', "–": "-", "—": "-", "\u00a0": " ", "\t": " ",
             "−": "-", "×": "\\times ", "≤": "\\le ", "≥": "\\ge ", "→": "\\rightarrow "}
 
 
 def encoder(texte):
-    t = "".join(REMPLACE.get(c, c) for c in texte)
+    """Texte (avec LaTeX) -> jetons de ce qui est dessiné (voir visible)."""
+    t = visible("".join(REMPLACE.get(c, c) for c in texte))
     return [CODE.get(c, CODE["?"]) for c in t][:MAX_TEXTE]
 
 
@@ -61,6 +73,105 @@ def canonique(texte):
     t = "".join(REMPLACE.get(c, c) for c in texte.strip())
     t = re.sub(r"\$([^$]*)\$", _maths, t)
     t = re.sub(r"\$\s*\$", "", t)                 # $a$$b$ -> $ab$
+    return re.sub(r"\s+", " ", t).strip()
+
+
+# --------------------------------------------------------------------------
+# Ce qui est dessiné : le LaTeX devient les signes tels qu'ils sont sur la feuille
+# --------------------------------------------------------------------------
+SIGNES = {
+    "rightarrow": "→", "to": "→", "longrightarrow": "→", "hookrightarrow": "→", "searrow": "→",
+    "Rightarrow": "⇒", "Longrightarrow": "⇒", "implies": "⇒", "Leftrightarrow": "⇔", "iff": "⇔",
+    "leftarrow": "←", "longleftarrow": "←", "Leftarrow": "←", "mapsto": "↦", "longmapsto": "↦",
+    "sum": "∑", "in": "∈", "notin": "∉", "infty": "∞", "le": "≤", "leq": "≤", "ge": "≥", "geq": "≥",
+    "partial": "∂", "|": "‖", "Vert": "‖", "forall": "∀", "exists": "∃", "cdot": "·", "times": "×",
+    "lambda": "λ", "theta": "θ", "varepsilon": "ε", "epsilon": "ε", "int": "∫", "subset": "⊂",
+    "subseteq": "⊂", "subsetneq": "⊂", "sim": "∼", "simeq": "∼", "approx": "∼", "neq": "≠", "ne": "≠",
+    "rho": "ρ", "varphi": "φ", "phi": "φ", "pi": "π", "alpha": "α", "beta": "β", "delta": "δ",
+    "gamma": "γ", "eta": "n", "mu": "µ", "cup": "∪", "cap": "∩", "emptyset": "∅", "varnothing": "∅",
+    "ell": "ℓ", "circ": "∘", "dots": "…", "ldots": "…", "cdots": "…", "setminus": "\\",
+    "{": "{", "}": "}", "%": "%", "#": "#", "&": "&", "checkmark": "v",
+}
+_DOUBLES = {"R": "ℝ", "N": "ℕ", "Z": "ℤ", "Q": "ℚ", "C": "ℂ"}
+_CONTENU = {"sqrt": "√", "overline": "", "bar": "", "tilde": "", "hat": "", "mathring": "", "vec": "",
+            "souligne": "", "barre": "", "underline": "", "mathrm": "", "text": "", "textbf": "",
+            "mathbf": "", "operatorname": "", "boxed": ""}
+_RIEN = {"left", "right", "big", "Big", "bigg", "Bigg", "displaystyle", "not", "quad", "qquad",
+         "limits", "nolimits", ",", ";", "!", " ", "\\", "begin", "end", "square"}
+
+
+def _groupe(s, i):
+    """Argument qui commence en s[i] : {…} ou un seul signe. Renvoie (contenu, fin)."""
+    while i < len(s) and s[i] == " ":
+        i += 1
+    if i >= len(s):
+        return "", i
+    if s[i] == "{":
+        prof, j = 1, i + 1
+        while j < len(s) and prof:
+            prof += {"{": 1, "}": -1}.get(s[j], 0)
+            j += 1
+        return s[i + 1:j - 1], j
+    if s[i] == "\\":
+        m = re.match(r"\\([A-Za-z]+|.)", s[i:])
+        return m.group(0), i + len(m.group(0))
+    return s[i], i + 1
+
+
+def _formule(s):
+    sortie, i = [], 0
+    while i < len(s):
+        c = s[i]
+        if c == "\\":
+            m = re.match(r"\\([A-Za-z]+|.)", s[i:])
+            nom = m.group(1) if m else ""
+            i += len(m.group(0)) if m else 1
+            if nom in ("begin", "end"):
+                _, i = _groupe(s, i)
+            elif nom == "frac" or nom == "dfrac" or nom == "tfrac":
+                a, i = _groupe(s, i)
+                b, i = _groupe(s, i)
+                sortie.append(_formule(a) + "/" + _formule(b))
+            elif nom in ("underset", "overset", "stackrel"):
+                a, i = _groupe(s, i)
+                b, i = _groupe(s, i)
+                sortie.append(_formule(b) + _formule(a))
+            elif nom in ("xrightarrow", "xRightarrow"):
+                dessous = ""
+                if s[i:i + 1] == "[":                # \xrightarrow[dessous]{dessus}
+                    j = s.find("]", i)
+                    j = len(s) if j < 0 else j
+                    dessous, i = _formule(s[i + 1:j]), j + 1
+                a, i = _groupe(s, i)
+                a = a + dessous
+                sortie.append(_formule(a) + ("→" if nom == "xrightarrow" else "⇒"))
+            elif nom == "mathbb":
+                a, i = _groupe(s, i)
+                sortie.append("".join(_DOUBLES.get(x, x) for x in _formule(a)))
+            elif nom == "mathcal":
+                a, i = _groupe(s, i)
+                sortie.append("".join("𝒞" if x == "C" else x for x in _formule(a)))
+            elif nom in _CONTENU:
+                a, i = _groupe(s, i)
+                sortie.append(_CONTENU[nom] + _formule(a))
+            elif nom in SIGNES:
+                sortie.append(SIGNES[nom])
+            elif nom in _RIEN:
+                pass
+            else:                                    # \ln, \sin, \lim, \max… : les lettres écrites
+                sortie.append(nom)
+        elif c in "{}^_$~& ":                     # dans une formule, les espaces ne se voient pas
+            i += 1
+        else:
+            sortie.append(c)
+            i += 1
+    return "".join(sortie)
+
+
+def visible(texte):
+    """Texte tel qu'il est dessiné : '$\\partial_x f \\le 2$' -> '∂xf≤2'. Déjà visible : inchangé."""
+    t = re.sub(r"\$([^$]*)\$", lambda m: _formule(m.group(1)), texte)
+    t = t.replace("$", "").replace("\\{", "{").replace("\\}", "}")
     return re.sub(r"\s+", " ", t).strip()
 
 
