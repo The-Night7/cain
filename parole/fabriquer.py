@@ -6,7 +6,7 @@
 Sources libres (Hugging Face) :
   - angeluriot/french_instruct (licence MIT) : ~175 000 conversations en français (sans les exercices de logique traduits) ;
   - OpenAssistant/oasst2 (licence Apache 2.0) : conversations écrites par des bénévoles, gardées en français.
-Plus les échanges de conversations.tsv (qui est Cain), répétés pour qu'il les retienne.
+Plus les échanges de conversations.tsv (qui est Cain) et tes corrections (parole/apprises.tsv), répétés pour qu'il les retienne.
 Format appris par Cain : « Utilisateur : ...\\nCain : ...\\n », une ligne vide entre deux conversations.
 Les réponses qui parlent d'un autre assistant (ChatGPT, OpenAI...) sont écartées : Cain dit qui il est, lui.
 """
@@ -72,10 +72,20 @@ def identite():
         yield f"Utilisateur : {p[-2]}\nCain : {p[-1]}\n\n"
 
 
+def apprises():
+    """Les réponses que tu as corrigées dans le bot (parole/conversations_bot.py)."""
+    f = os.path.join(ICI, "apprises.tsv")
+    if not os.path.exists(f): return
+    for l in open(f, encoding="utf-8"):
+        if "\t" in l:
+            q, r = l.rstrip("\n").split("\t", 1)
+            yield f"Utilisateur : {q}\nCain : {r}\n\n"
+
+
 def main():
     telecharger()
     random.seed(1)
-    tout = list(french_instruct()) + list(oasst()) * 3 + list(identite()) * 30
+    tout = list(french_instruct()) + list(oasst()) * 3 + list(identite()) * 30 + list(apprises()) * 50
     random.shuffle(tout)
     with open(os.path.join(ICI, "dialogues.txt"), "w", encoding="utf-8") as f: f.write("".join(tout))
     print(f"parole/dialogues.txt : {len(tout)} conversations, {sum(map(len, tout)) / 1e6:.0f} Mo.")

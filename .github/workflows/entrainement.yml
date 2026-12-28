@@ -37,4 +37,5 @@ jobs:
           git config --global user.name "The-Night7"
           git config --global user.email "The-Night7@users.noreply.github.com"
           if [ -n "$CLE_BOT" ]; then echo "$CLE_BOT" > ecriture/.cle_bot; fi
+          python3 parole/conversations_bot.py
           ./cain entrainer-ecriture --heures "${{ github.event.inputs.heures || '0.9' }}" --taille petit
