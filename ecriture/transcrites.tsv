@@ -2246,3 +2246,82 @@ TD_Analyse_dans_RN_p22_L15.png	$\cdot$ $\mathring{D}\subset C$ ?
 TD_Analyse_dans_RN_p22_L16.png	$\Leftrightarrow\forall x\in D\setminus C$, $\forall r>0$, $B(x,r)\not\subset D$.
 TD_Analyse_dans_RN_p22_L17.png	Ici $D\setminus C=\{2\}$
 TD_Analyse_dans_RN_p22_L18.png	donc $\mathring{D}\subset C\Leftrightarrow$ Pour $x=2$, $\forall r>0$, $B(x,r)\not\subset D=]0,1[\cup\{2\}$
+TD_Analyse_dans_RN_p22_L20.png	Soit $y=2+\frac{r}{2}\in B(x=2,r)$.
+TD_Analyse_dans_RN_p23_L1.png	Alors $\forall r>0$, $y>2$ donc $y\notin D$
+TD_Analyse_dans_RN_p23_L2.png	Donc $\forall r>0$, $B(x,r)\not\subset D$
+TD_Analyse_dans_RN_p23_L3.png	donc $\mathring{D}\subset C$ donc $\mathring{D}=C=]0,1[$.
+TD_Analyse_dans_RN_p23_L4.png	$\overline{D}$ ?
+TD_Analyse_dans_RN_p23_L5.png	$C=[0,1]\cup\{2\}$
+TD_Analyse_dans_RN_p23_L6.png	Or d'après le cours l'union de deux fermés est un
+TD_Analyse_dans_RN_p23_L7.png	fermé et des ensembles de la forme $[a,b]$ sont des
+TD_Analyse_dans_RN_p23_L8.png	fermés et les singletons $\{a\}$ sont des fermés.
+TD_Analyse_dans_RN_p23_L9.png	donc $C=[0,1]\cup\{2\}$ fermé
+TD_Analyse_dans_RN_p23_L10.png	De plus, $C=D\cup\{0\}\cup\{1\}$ donc $D\subset C$.
+TD_Analyse_dans_RN_p23_L11.png	D'après le TD on a donc $\overline{D}\subset C$.
+TD_Analyse_dans_RN_p23_L12.png	Montrons que $C\subset\overline{D}\Leftrightarrow\forall x\in C\setminus D$, $\forall r>0$, $B(x,r)\cap D\neq\emptyset$
+TD_Analyse_dans_RN_p23_L16.png	Soit $x=0$. Soit $r>0$. Soit $B(x,r)=]-r,r[$
+TD_Analyse_dans_RN_p23_L17.png	Soit $y=\frac{r}{2}\in B(x,r)$.
+TD_Analyse_dans_RN_p23_L18.png	Or $\forall r\underset{r>0}{\longrightarrow}0$, $y\in]0,1[\subset D$.
+TD_Analyse_dans_RN_p23_L19.png	Donc $\forall r\underset{r>0}{\longrightarrow}0$, $B(x=0,r)\cap D\neq\emptyset$ donc $\{0\}\subset\overline{D}$
+TD_Analyse_dans_RN_p23_L20.png	Pour $x=1$ la démo que $\{1\}\subset\overline{D}$ est de m nature que
+TD_Analyse_dans_RN_p24_L1.png	$C\subset\overline{D}$ donc $\overline{D}=C=[0,1]\cup\{2\}$
+TD_Analyse_dans_RN_p24_L2.png	4. $E=\mathbb{N}$
+TD_Analyse_dans_RN_p24_L5.png	donc $C$ ouvert,
+TD_Analyse_dans_RN_p24_L6.png	De plus $\emptyset\subset E$.
+TD_Analyse_dans_RN_p24_L7.png	D'après le TD, $C\subset\mathring{E}$ $(\emptyset\subset\mathring{E})$
+TD_Analyse_dans_RN_p24_L8.png	Mq $\mathring{E}\subset C=\emptyset\Leftrightarrow\forall x\in E\setminus C$, $\forall r>0$, $B(x,r)\not\subset E$
+TD_Analyse_dans_RN_p24_L9.png	Ici $E\setminus C=\mathbb{N}$
+TD_Analyse_dans_RN_p24_L10.png	$\forall x\in\mathbb{N}$, $\forall r>0$, $B(x,r)\not\subset E$
+TD_Analyse_dans_RN_p24_L12.png	Soit $x=a\in\mathbb{N}$
+TD_Analyse_dans_RN_p24_L13.png	Soit $r>0$. Soit $B(x,r)=]a-r,a+r[$
+TD_Analyse_dans_RN_p24_L14.png	Soit $y=a+\frac{r}{2}\in B(x,r)$.
+TD_Analyse_dans_RN_p24_L17.png	$r>0$
+TD_Analyse_dans_RN_p24_L18.png	Vraie $\forall a\in\mathbb{N}$ Donc $\mathring{E}\subset C$. Donc $\mathring{E}=C=\emptyset$
+TD_Analyse_dans_RN_p24_L19.png	5. $F=\{(x,y)\in\mathbb{R}^2|x^2+y^2<4\}$
+TD_Analyse_dans_RN_p24_L20.png	$B_{\|\cdot\|_2}((0,0),r=2)$
+TD_Analyse_dans_RN_p24_L21.png	$\mathring{F}$ ? D'après le cours :
+TD_Analyse_dans_RN_p25_L1.png	prop 1 : une boule ouverte est un ouvert
+TD_Analyse_dans_RN_p25_L2.png	prop 2 : $\mathring{A}=A\Leftrightarrow A$ ouvert
+TD_Analyse_dans_RN_p25_L3.png	Donc $\mathring{F}=F$ puisque $F$ est une boule ouverte et donc un
+TD_Analyse_dans_RN_p25_L4.png	ouvert.
+TD_Analyse_dans_RN_p25_L5.png	$\overline{F}$ : $C=\overline{B}((0,0),r=2)$
+TD_Analyse_dans_RN_p25_L7.png	donc $C$ fermé.
+TD_Analyse_dans_RN_p25_L8.png	De plus $B((0,0),r=2)\subset\overline{B}((0,0),r=2)$
+TD_Analyse_dans_RN_p25_L11.png	Montrons maintenant que $C\subset\overline{F}$
+TD_Analyse_dans_RN_p25_L12.png	$\Leftrightarrow\forall x\in S((0,0),r)$, $\forall\varepsilon>0$
+TD_Analyse_dans_RN_p25_L15.png	est la boule fermé.
+TD_Analyse_dans_RN_p25_L16.png	$\overline{F}=\overline{B}_{\|\cdot\|_2}((0,0),r=2)$
+TD_Analyse_dans_RN_p25_L17.png	6. $G=\{(x,y)\in\mathbb{R}^2|x^2+y^2\le2\}$
+TD_Analyse_dans_RN_p25_L18.png	$=\overline{B}_{\|\cdot\|_2}((0,0),r)$
+TD_Analyse_dans_RN_p27_L1.png	TD 4 : Suites et topologie
+TD_Analyse_dans_RN_p27_L9.png	1. $x_n=n\rightarrow(n)$
+TD_Analyse_dans_RN_p27_L10.png	2. $x_n=\frac{1}{n}\rightarrow(\frac{1}{n})$
+TD_Analyse_dans_RN_p27_L11.png	3. $x_n=(-1)^n\rightarrow(-1,1,-1,1,\dots)$
+TD_Analyse_dans_RN_p27_L13.png	5. $x_{2n}=0$ et $x_{2n+1}=n\rightarrow(0,1,0,3,0,5,\dots)$
+TD_Analyse_dans_RN_p27_L16.png	Posons $z_n=u_n-v_n\underset{+\infty}{\longrightarrow}0$.
+TD_Analyse_dans_RN_p27_L17.png	Soit $l$ une valeur d'adhérence de $(u_n)$ : il existe $\varphi$
+TD_Analyse_dans_RN_p27_L18.png	strictement croissante telle que $u_{\varphi(n)}\rightarrow l$. La suite
+TD_Analyse_dans_RN_p27_L19.png	extraite $z_{\varphi(n)}$ d'une suite qui converge vers $0$ converge aussi
+TD_Analyse_dans_RN_p27_L20.png	vers $0$. Donc $v_{\varphi(n)}=u_{\varphi(n)}\rightarrow l-0=l$ et $l$ est une valeur
+TD_Analyse_dans_RN_p27_L21.png	d'adhérence de $(v_n)$.
+TD_Analyse_dans_RN_p27_L22.png	En échangeant les rôles de $u$ et $v$ (car $v_n-u_n=-z_n\rightarrow0$ aussi),
+TD_Analyse_dans_RN_p27_L23.png	toute valeur d'adhérence de $(v_n)$ est une valeur d'adhérence de
+TD_Analyse_dans_RN_p27_L24.png	$(u_n)$. Les deux suites ont donc les mêmes valeurs d'adhérence.
+TD_Analyse_dans_RN_p28_L1.png	TD 5 : Limites et Continuités
+TD_Analyse_dans_RN_p28_L6.png	1. Pour $x\neq0$, $f(x,\lambda x)=\frac{|\lambda|}{|x|}e^{-|\lambda|/|x|}$ (et $f(0,0)=0$)
+TD_Analyse_dans_RN_p28_L7.png	$\cdot$ Si $\lambda=0$, $f_\lambda$ est nulle.
+TD_Analyse_dans_RN_p28_L8.png	$\cdot$ Si $\lambda\neq0$, posons $t=\frac{|\lambda|}{|x|}$, qui tend vers $+\infty$ quand $x\rightarrow0$.
+TD_Analyse_dans_RN_p28_L9.png	Par cc, $te^{-t}\rightarrow0$.
+TD_Analyse_dans_RN_p28_L10.png	Dans tout les cas, $\lim_{(0,0)}f_\lambda=0$ : le long de toute droite
+TD_Analyse_dans_RN_p28_L12.png	(Sur l'axe $x=0$, qui n'est pas de la forme $A_\lambda$, $f$ est
+TD_Analyse_dans_RN_p28_L13.png	nulle aussi)
+TD_Analyse_dans_RN_p28_L14.png	2. Pour $x\neq0$, $f(x,x^2)=\frac{x^2}{x^2}e^{-x^2/x^2}=e^{-1}$. Donc $\lim_{(0,0)}g=\frac{1}{e}$
+TD_Analyse_dans_RN_p28_L17.png	de la parabole $y=x^2$ : $f$ n'a pas de limite en $(0,0)$,
+TD_Analyse_dans_RN_p28_L18.png	et n'y est donc pas continue.
+TD_Analyse_dans_RN_p29_L5.png	1. $0\le(|x|-|y|)^2=x^2+y^2-2|xy|$, donc $2|xy|\le x^2+y^2$.
+TD_Analyse_dans_RN_p29_L6.png	2. a) Notons $\|\cdot\|=\|(x,y)\|_2$. Par inégalité triangulaire,
+TD_Analyse_dans_RN_p29_L7.png	$|f(x,y)|\le\frac{3x^2}{\|(x,y)\|}+\frac{|xy|}{\|(x,y)\|}$
+TD_Analyse_dans_RN_p29_L8.png	or $x^2\le x^2+y^2=\|(x,y)\|^2$. Donc
+TD_Analyse_dans_RN_p29_L9.png	$|f(x,y)|\le\frac{3\|(x,y)\|^2}{\|(x,y)\|}+\frac{\|(x,y)\|^2}{2\|(x,y)\|}=\frac{7}{2}\|(x,y)\|$
+TD_Analyse_dans_RN_p29_L10.png	2. b) Quand $(x,y)\rightarrow(0,0)$, $\|(x,y)\|\rightarrow0$, donc
+TD_Analyse_dans_RN_p29_L11.png	$|f(x,y)-0|\le\frac{7}{2}\|(x,y)\|\rightarrow0$ : $\lim_{(0,0)}f=0$
