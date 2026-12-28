@@ -20,3 +20,9 @@ ecriture/donnees/*
 ecriture/apercu_synthese.png
 ecriture/.cle_bot
 !ecriture/donnees/transcrites.bin
+
+# Parole : données téléchargées et corpus découpé (refaits par parole/fabriquer.py)
+/parole/sources/
+/parole/dialogues.txt
+/cerveau/corpus.bin
+/cerveau/*.tmp

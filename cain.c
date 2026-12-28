@@ -100,11 +100,46 @@ static uint16_t *charger_corpus(size_t *n) {
     return jetons;
 }
 
+// ./cain preparer --livres conversations.txt : un seul fichier texte, gardé tel quel (sauts de ligne compris).
+// Sert aux conversations « Utilisateur : ...\nCain : ...\n\n » : Cain apprend à parler dans ce format.
+// Si cerveau/jetons.bin existe déjà, il est gardé (le cerveau reste compatible) ; sinon il est appris.
+static int preparer_texte(const char *chemin, int vocab) {
+    FILE *f = fopen(chemin, "rb");
+    if (!f) { perror(chemin); return 1; }
+    fseek(f, 0, SEEK_END);
+    long n = ftell(f);
+    fseek(f, 0, SEEK_SET);
+    char *texte = alloc_ok(malloc((size_t)n + 1));
+    if (fread(texte, 1, (size_t)n, f) != (size_t)n) { fclose(f); free(texte); perror(chemin); return 1; }
+    fclose(f);
+    texte[n] = 0;
+    printf("1. %s : %.1f Mo de texte.\n", chemin, n / 1048576.0);
+    Jetons *j = jetons_charger(FICHIER_JETONS);
+    if (j) printf("2. Vocabulaire existant gardé (%d jetons).\n", jetons_taille(j));
+    else {
+        size_t l = (size_t)n < ECHANTILLON_BPE ? (size_t)n : ECHANTILLON_BPE;
+        printf("2. Cain apprend son vocabulaire (%d jetons) sur %.0f Mo...\n", vocab, l / 1048576.0);
+        j = jetons_apprendre(texte, l, vocab);
+        if (jetons_sauver(j, FICHIER_JETONS) != 0) { fprintf(stderr, "Impossible d'écrire %s\n", FICHIER_JETONS); return 1; }
+    }
+    printf("3. Découpage en jetons...\n");
+    uint16_t *jetons;
+    size_t nb = jetons_encoder(j, texte, (size_t)n, &jetons);
+    free(texte);
+    if (sauver_corpus(jetons, nb) != 0) { fprintf(stderr, "Impossible d'écrire %s\n", FICHIER_CORPUS); return 1; }
+    printf("   %zu jetons (%.1f octets par jeton). Lance :  ./cain entrainer --heures 1 --taille moyen\n", nb, (double)n / nb);
+    free(jetons);
+    jetons_liberer(j);
+    return 0;
+}
+
 // ---------------------------------------------------------
 // ./cain preparer
 // ---------------------------------------------------------
 static int preparer(const char *dossier, int vocab) {
     mkdir(DOSSIER_CERVEAU, 0755);
+    struct stat st;
+    if (stat(dossier, &st) == 0 && S_ISREG(st.st_mode)) return preparer_texte(dossier, vocab);
     printf("1. Lecture des livres de %s/...\n", dossier);
     Bibliotheque *b = biblio_charger(dossier);
     int nb = biblio_nb_passages(b);
@@ -383,7 +418,7 @@ static int entrainer(double heures, const char *nom_taille) {
                 val += reseau_evaluer(r, entrees, cibles, B, T) / 8;
             }
             printf("\n" GRIS "  Erreur sur des pages jamais lues : %.3f. Ce qu'il écrit maintenant :\n  " NORMAL, val);
-            ecrire(r, j, "Il", 40, 0.8f, false);
+            ecrire(r, j, "Utilisateur : Bonjour, tu peux m\u2019expliquer ce qu\u2019est une dérivée ?\nCain :", 60, 0.7f, false);
             printf("\n\n");
             dernier_bilan = t;
         }

@@ -1,4 +1,4 @@
-# Cain s'entraîne seul sur un serveur GitHub, chaque nuit, sans ton PC.
+# Cain s'entraîne seul sur un serveur GitHub, chaque nuit, sans ton PC : d'abord à lire ton écriture, puis à parler.
 # Au début : il prend le cerveau le plus avancé (GitHub ou ton PC). À la fin : cerveau -> dépôt cain et -> bot (Vercel).
 # Secrets (Settings > Secrets and variables > Actions) :
 #   CAIN_BOT_TOKEN : clé GitHub qui peut écrire dans revisions-bot (pour mettre le cerveau dans le bot)
@@ -10,8 +10,11 @@ on:
   workflow_dispatch:
     inputs:
       heures:
-        description: "Durée d'apprentissage (heures, 5.5 au plus)"
-        default: "0.9"
+        description: "Lecture : durée d'apprentissage (heures)"
+        default: "0.55"
+      parole:
+        description: "Parole : durée d'apprentissage (heures)"
+        default: "0.35"
 concurrency:
   group: entrainement
   cancel-in-progress: false
@@ -36,4 +39,20 @@ jobs:
           git config --global user.name "The-Night7"
           git config --global user.email "The-Night7@users.noreply.github.com"
           if [ -n "$CLE_BOT" ]; then echo "$CLE_BOT" > ecriture/.cle_bot; fi
-          ./cain entrainer-ecriture --heures "${{ github.event.inputs.heures || '0.9' }}" --taille petit
+          ./cain entrainer-ecriture --heures "${{ github.event.inputs.heures || '0.55' }}" --taille petit
+      - uses: actions/cache@v4
+        if: success() || failure()
+        with:
+          path: parole/sources
+          key: parole-sources-v1
+      - name: Parole
+        if: success() || failure()
+        env:
+          CAIN_BOT_TOKEN: ${{ secrets.CAIN_BOT_TOKEN }}
+        run: |
+          pip install -q pyarrow
+          python3 parole/envoyer.py --recuperer
+          python3 parole/fabriquer.py
+          ./cain preparer --livres parole/dialogues.txt
+          ./cain entrainer --heures "${{ github.event.inputs.parole || '0.35' }}" --taille petit | tr '\r' '\n' | grep -v '^Étape' || true
+          python3 parole/envoyer.py
