@@ -4,7 +4,7 @@
     python3 parole/fabriquer.py      (télécharge ~240 Mo la première fois, dans parole/sources/)
 
 Sources libres (Hugging Face) :
-  - angeluriot/french_instruct (licence MIT) : ~230 000 conversations en français ;
+  - angeluriot/french_instruct (licence MIT) : ~175 000 conversations en français (sans les exercices de logique traduits) ;
   - OpenAssistant/oasst2 (licence Apache 2.0) : conversations écrites par des bénévoles, gardées en français.
 Plus les échanges de conversations.tsv (qui est Cain), répétés pour qu'il les retienne.
 Format appris par Cain : « Utilisateur : ...\\nCain : ...\\n », une ligne vide entre deux conversations.
@@ -23,6 +23,9 @@ INTERDIT = re.compile(r"OpenAI|ChatGPT|GPT-?[34]|Open ?Assistant|LAION|en tant q
                       r"|modèle de langage|Anthropic|Claude|Bard|Google AI", re.I)
 
 
+ECARTES = {"Logic Inference OA (translated)"}     # exercices de logique traduits mot à mot : du bruit pour parler
+
+
 def net(t): return re.sub(r"[ \t]+", " ", re.sub(r"\s*\n\s*", " ", t)).strip()
 
 
@@ -36,10 +39,10 @@ def telecharger():
 
 def french_instruct():
     import pyarrow.parquet as pq
-    t = pq.read_table(os.path.join(SRC, "french_instruct.parquet"), columns=["conversation", "code"])
+    t = pq.read_table(os.path.join(SRC, "french_instruct.parquet"), columns=["conversation", "code", "source"])
     for row in t.to_pylist():
         c = row["conversation"]
-        if row["code"] or len(c) < 2 or any(m["role"] not in ("user", "assistant") for m in c): continue
+        if row["source"] in ECARTES or row["code"] or len(c) < 2 or any(m["role"] not in ("user", "assistant") for m in c): continue
         if any(INTERDIT.search(m["text"]) for m in c): continue
         txt = "".join(("Utilisateur : " if m["role"] == "user" else "Cain : ") + net(m["text"]) + "\n" for m in c)
         if len(txt) <= 2400: yield txt + "\n"
