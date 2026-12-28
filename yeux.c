@@ -308,6 +308,8 @@ static int nb_vraies = 0, nb_sures = 0;
 
 static void charger_vraies(void) {
     struct stat st;
+    fflush(stdout);
+    if (system("python3 ecriture/copies_bot.py") != 0) { /* jamais bloquant */ }   // copies envoyées au bot -> vraies lignes
     if (stat(FICHIER_VRAIES, &st) != 0 && system("python3 ecriture/preparer.py --vraies") != 0) return;
     FILE *f = fopen(FICHIER_VRAIES, "rb");
     if (!f) return;
