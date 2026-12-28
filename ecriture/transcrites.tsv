@@ -2168,3 +2168,81 @@ TD_Analyse_dans_RN_p16_L18.png	(car toutes boules ouvertes est un ouvert)
 TD_Analyse_dans_RN_p16_L20.png	$F$ est fermé ? Non, car $F\neq\mathbb{R}^2$ et $F\neq\emptyset$ et $F$ ouvert
 TD_Analyse_dans_RN_p17_L1.png	et fermé à la fois si $\emptyset\subsetneq E\subsetneq\mathbb{R}^2$)
 TD_Analyse_dans_RN_p17_L2.png	6. $G=\{(x,y)\in\mathbb{R}^2:x^2+y^2\le2\}$
+TD_Analyse_dans_RN_p17_L3.png	$x^2+y^2\le2\Leftrightarrow\sqrt{x^2+y^2}\le\sqrt{2}\Leftrightarrow\|(x,y)\|_2\le\sqrt{2}$
+TD_Analyse_dans_RN_p17_L4.png	$\Leftrightarrow\|(0,0)-(x,y)\|_2\le\sqrt{2}$
+TD_Analyse_dans_RN_p17_L5.png	$G=\overline{B}_{\|\cdot\|_2}((0,0),\sqrt{2})$ fermé (car toute boule fermée est un
+TD_Analyse_dans_RN_p17_L6.png	fermé)
+TD_Analyse_dans_RN_p17_L7.png	7. $H=\{(x,y)\in\mathbb{R}^2|0<|x-1|<1\}$
+TD_Analyse_dans_RN_p17_L8.png	Soit $(x,y)\in H$ et $r=\min(|x-0|,|x-1|,|x-2|)>0$.
+TD_Analyse_dans_RN_p17_L9.png	Tout pt $(x',y')$ de $B_2((x,y),r)$ vérifie $|x'-x|<r$, donc $x'$ reste
+TD_Analyse_dans_RN_p17_L10.png	dans le m intervalle que $x$ : $B_2((x,y),r)\subset H$.
+TD_Analyse_dans_RN_p17_L11.png	8. $I=\{(x,y)\in\mathbb{R}^2/|x|<1$ et $|y|\le1\}$
+TD_Analyse_dans_RN_p17_L12.png	$\cdot$ $I$ est ouvert ?
+TD_Analyse_dans_RN_p17_L14.png	boule $B(i,r)$ avec $r>0$. Alors $y=(0,1+\frac{r}{2})\in B(i,r)$.
+TD_Analyse_dans_RN_p17_L16.png	$\cdot$ $I$ est fermé ?
+TD_Analyse_dans_RN_p17_L17.png	$p=(-1,0)\in I$. Pour tout $r\in]0,2[$, $q=(-1+\frac{r}{2},0)$ est dans
+TD_Analyse_dans_RN_p17_L18.png	$B_2(p,r)$ et dans $I$. Aucune boule centrée en $p$ n'est contenue dans
+TD_Analyse_dans_RN_p17_L19.png	le complémentaire : $I$ n'est pas fermé.
+TD_Analyse_dans_RN_p18_L3.png	Soit $E$ un ensemble majoré alors, $\exists M\in\mathbb{R}^+$, tel que pour tout
+TD_Analyse_dans_RN_p18_L4.png	$x\in E$, $\|x\|\le M$.
+TD_Analyse_dans_RN_p18_L5.png	On dit que $M$ est le majorant de $E$. Ici, $A\subset\mathbb{R}$.
+TD_Analyse_dans_RN_p18_L6.png	Donc il existe $M$ tel que pour tout $x$ de $\mathbb{R}$ : $|x|\le M\Leftrightarrow-M\le x\le M$
+TD_Analyse_dans_RN_p18_L7.png	$\Leftrightarrow x\in[-M,M]$.
+TD_Analyse_dans_RN_p18_L8.png	Or $A$ est un ouvert de $\mathbb{R}$ et est donc de la forme $A=]\alpha,\beta[$,
+TD_Analyse_dans_RN_p18_L9.png	avec $\alpha$ et $\beta$ deux réels. Il faut donc que $A$ s'écrive $A=]-M,M[$ et
+TD_Analyse_dans_RN_p18_L10.png	donc $A$ ne contient pas sa borne supérieure $M$.
+TD_Analyse_dans_RN_p18_L12.png	Soit $M$ la borne supérieure de $A$. Si $M\in A$, alors en tant qu'ouvert,
+TD_Analyse_dans_RN_p18_L13.png	$A$ est un voisinage de $M$.
+TD_Analyse_dans_RN_p18_L14.png	Donc il existe $\alpha>0$ tel que $B(M,\alpha)\subset A$, c'est à dire
+TD_Analyse_dans_RN_p18_L15.png	$]M-\alpha;M+\alpha[\subset A$. Ce qui implique que $M+\alpha\subset A$. Or $M$ était
+TD_Analyse_dans_RN_p18_L16.png	censé être la borne supérieure de $A$, d'où une contradiction.
+TD_Analyse_dans_RN_p18_L17.png	Donc $A$ ne contient pas sa borne supérieure.
+TD_Analyse_dans_RN_p19_L1.png	TD 3 : Intérieur et Adhérence
+TD_Analyse_dans_RN_p19_L7.png	1. Soit $B$ un fermé $\Leftrightarrow C_EB$ ouvert $\Leftrightarrow\forall x\in C_EB$, $\exists r>0$ tel
+TD_Analyse_dans_RN_p19_L8.png	que $B(x,r)\cap B=\emptyset$ or $A\subset B$ donc $B(x,r)\cap A=\emptyset$.
+TD_Analyse_dans_RN_p19_L9.png	Finalement, $\forall x\in C_EB$, $\exists r>0|B(x,r)\cap A=\emptyset$.
+TD_Analyse_dans_RN_p19_L10.png	2. On a montré que $A\subset B$. Mais $B$ peut être trop grand.
+TD_Analyse_dans_RN_p19_L11.png	Ainsi, $B\subset A$ si et seulement si $\forall x\in B\setminus A$, on a : $\forall r>0$,
+TD_Analyse_dans_RN_p19_L12.png	$B(x,r)\cap A\neq\emptyset$. Et on a alors $B=A$.
+TD_Analyse_dans_RN_p19_L19.png	1. Soit $B$ un ouvert : $\forall x\in B$, $\exists r>0$ tel que $B(x,r)\subset B$.
+TD_Analyse_dans_RN_p19_L20.png	Comme $B\subset A$, on a $B(x,r)\subset A$.
+TD_Analyse_dans_RN_p19_L21.png	2. Je sais que tout point $B$ est intérieur à $A$ : $B\subset\mathring{A}$.
+TD_Analyse_dans_RN_p19_L22.png	Mais $B$ peut être trop petit. On a $\mathring{A}=B$ si et seulement si aucun
+TD_Analyse_dans_RN_p19_L23.png	point de $A\setminus B$ n'est intérieur à $A$ :
+TD_Analyse_dans_RN_p19_L24.png	$\forall x\in A\setminus B$, $\forall r>0$, $B(x,r)\not\subset A$
+TD_Analyse_dans_RN_p20_L4.png	1. Si $A$ est une boule fermée :
+TD_Analyse_dans_RN_p20_L6.png	L'adhérent de $A$ est $\overline{A}$ tq $\overline{A}=A$ car $A$ fermé.
+TD_Analyse_dans_RN_p20_L8.png	D'après l'exercice 2, il reste à voir qu'aucun point de $A\setminus C=S(a,r)$
+TD_Analyse_dans_RN_p20_L12.png	2. Si $A$ est une boule ouverte alors :
+TD_Analyse_dans_RN_p20_L13.png	$\mathring{A}=A=B(a,r)$ et $C_EA$ est un fermé et $\overline{A}=\overline{B}(a,r)$
+TD_Analyse_dans_RN_p20_L14.png	Intérieur : $A$ est un ouvert, donc $\mathring{A}=A$.
+TD_Analyse_dans_RN_p20_L15.png	Adhérence : Soit $C=\overline{B}(a,r)$ un fermé contenant $A$, donc $\overline{A}\subset C$.
+TD_Analyse_dans_RN_p20_L20.png	$\overline{A}=\overline{B}(a,r)$.
+TD_Analyse_dans_RN_p21_L7.png	pour tout $r>0$, $-\frac{r}{2}\in B(0,r)$ n'est pas dans $A$, donc $0$ n'est pas
+TD_Analyse_dans_RN_p21_L8.png	intérieur.
+TD_Analyse_dans_RN_p21_L9.png	$\cdot$ $[0,1]$ est un fermé contenant $A$. Le seul point restant est $1$ :
+TD_Analyse_dans_RN_p21_L10.png	pour tout $r\in]0,2]$, $1-\frac{r}{2}\in B(1,r)\cap A$, donc $1$ est adhérent à $A$.
+TD_Analyse_dans_RN_p21_L11.png	2. $C=[0,+\infty[$ : $\mathring{C}=]0,+\infty[$ et $\overline{C}=C$.
+TD_Analyse_dans_RN_p21_L12.png	$\cdot$ $\mathring{C}$ est un ouvert.
+TD_Analyse_dans_RN_p21_L13.png	Soit le candidat $D=]0,+\infty[$
+TD_Analyse_dans_RN_p21_L14.png	D'après le cours des ensembles de la forme $]a,+\infty[$ sont des ouverts
+TD_Analyse_dans_RN_p21_L15.png	$C=D\cup\{0\}\Rightarrow D\subset\mathring{C}$
+TD_Analyse_dans_RN_p21_L16.png	$\forall x\in C\setminus D$, $\forall r>0$, $B(x,r)\not\subset C$
+TD_Analyse_dans_RN_p21_L17.png	Ici $C\setminus D=\{0\}$, donc il faut montrer que :
+TD_Analyse_dans_RN_p21_L18.png	Pour $x=0$, $\forall r>0$, $B(x,r)\not\subset C=[0,+\infty[$
+TD_Analyse_dans_RN_p21_L20.png	Soit $x=0$. Soit $r>0$. Soit $B(x=0,r)=]-r,r[$.
+TD_Analyse_dans_RN_p22_L1.png	Alors $\forall r>0$, $y<0$ donc $y\notin C$.
+TD_Analyse_dans_RN_p22_L2.png	Donc $\forall r>0$, $B(x=0,r)\not\subset C$ donc $\mathring{C}\subset D$.
+TD_Analyse_dans_RN_p22_L3.png	Finalement $\mathring{C}=D=]0,+\infty[$.
+TD_Analyse_dans_RN_p22_L4.png	$\overline{C}$ ?
+TD_Analyse_dans_RN_p22_L5.png	D'après le cours : $*$ $\overline{C}=C\Rightarrow C$ fermé
+TD_Analyse_dans_RN_p22_L6.png	$*$ les ensembles de la forme $[a,+\infty[$
+TD_Analyse_dans_RN_p22_L8.png	donc $\overline{C}=C=[0,+\infty[$
+TD_Analyse_dans_RN_p22_L9.png	3. $D=]0,1[\cup\{2\}$
+TD_Analyse_dans_RN_p22_L10.png	$\mathring{D}$ ?
+TD_Analyse_dans_RN_p22_L13.png	sont des ouvert donc $C$ ouvert.
+TD_Analyse_dans_RN_p22_L14.png	$\cdot$ $D=C\cup\{2\}$ donc $C\subset D$, d'où $C\subset\mathring{D}$
+TD_Analyse_dans_RN_p22_L15.png	$\cdot$ $\mathring{D}\subset C$ ?
+TD_Analyse_dans_RN_p22_L16.png	$\Leftrightarrow\forall x\in D\setminus C$, $\forall r>0$, $B(x,r)\not\subset D$.
+TD_Analyse_dans_RN_p22_L17.png	Ici $D\setminus C=\{2\}$
+TD_Analyse_dans_RN_p22_L18.png	donc $\mathring{D}\subset C\Leftrightarrow$ Pour $x=2$, $\forall r>0$, $B(x,r)\not\subset D=]0,1[\cup\{2\}$
