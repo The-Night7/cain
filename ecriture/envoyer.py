@@ -50,7 +50,9 @@ def main():
             subprocess.run(["git", "clone", "-q", BOT_URL, BOT], check=True)
         git(BOT, "pull", "--rebase", "--autostash", "-q")
         dest = os.path.join(BOT, "cain", "yeux.bin")
-        if os.path.exists(dest) and (entete(dest) or -1) >= etape:
+        with open(CERVEAU, "rb") as f: tete = f.read(36)
+        meme = os.path.exists(dest) and open(dest, "rb").read(36) == tete     # même taille de cerveau
+        if meme and (entete(dest) or -1) >= etape:
             print(f"Envoi : le bot a déjà ce cerveau (étape {entete(dest)})."); return 0 if ok else 1
         with open(CERVEAU, "rb") as f:
             d = f.read()
