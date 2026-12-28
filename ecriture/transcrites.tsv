@@ -66,3 +66,159 @@ AN-J02-A_p3_L8.png	$B(p,r)=1<4$
 AN-J02-A_p3_L9.png	et la boule est incluse
 AN-J02-A_p3_L11.png	Soit $p>0$ un point de $G$ tel que $p=(1,1)$
 AN-J02-A_p3_L12.png	et $r>0$. $G$ fermé.
+AN-J02-A_p3_L16.png	$|x-1|<1\rightarrow-1<x-1<1\Rightarrow0<x<2$
+AN-J02-A_p3_L17.png	$0<|x-1|\rightarrow x\neq1\Rightarrow x\in]0,1[\cup]1,2[$
+AN-J02-A_p3_L18.png	contraposée fermée $\Rightarrow H$ ouvert
+AN-J02-A_p3_L19.png	$I=\{|x|<1,|y|\le1\}$
+AN-J02-A_p3_L20.png	$\rightarrow-1<x<1$ $\rightarrow x\in]-1,1[$
+AN-J02-A_p4_L1.png	Or pour tout pts $I$ est ouvert pour $|y|<1$ et non $|y|\le1$
+AN-J02-A_p4_L2.png	$I$ n'est ni ouvert ni fermé.
+AN-J02-A_p4_L3.png	$J=\{0\le y\le x,0\le x\le3\}$
+AN-J03-A_p1_L1.png	1. Puisque $N_1$ et $N_2$ sont équivalentes sur $E$ et que $A\subset E$ fermé
+AN-J03-A_p1_L2.png	pour $N_1$ avec pour un réel $\alpha$ positif $N_1\ge\alpha N_2$
+AN-J03-A_p1_L3.png	avec $N_1\subset A$ et $N_2\subset E$ et $A\subset E$.
+AN-J03-A_p1_L4.png	Si $A$ est fermé sur $N_1$ alors $E\setminus A$ est ouvert pour $N_1$
+AN-J03-A_p1_L5.png	or si $E\setminus A$ ouvert pour $N_1$, il est ouvert pour $N_2$ donc
+AN-J03-A_p1_L6.png	$A$ est fermé pour $N_2$ aussi par équivalence.
+AN-J03-A_p1_L7.png	2. Ex 1
+AN-J03-A_p1_L8.png	$N(x,y)=|x|+2|y|$ sur $\mathbb{R}^2$
+AN-J03-A_p1_L9.png	i) $N(0,0)=|0|+2|0|=0$
+AN-J03-A_p1_L10.png	ii) $N(\lambda x,\lambda y)=|\lambda x|+2|\lambda y|=|\lambda|(|x|+2|y|)=|\lambda|N(x,y)$
+AN-J03-A_p1_L12.png	$\le|x|+2|y|+|a|+2|b|$
+AN-J03-A_p1_L13.png	$\le N(x,y)+N(a,b)$
+AN-J03-A_p1_L15.png	4 minutes
+AN-J03-A_p1_L17.png	$F=\{(x,y)\in\mathbb{R}^2:x^2+y^2<9\}$
+AN-J03-A_p1_L18.png	Je sais que $x^2+y^2$ est la norme $\|(x,y)\|_2$ donc j'ai
+AN-J03-A_p1_L19.png	$0<\|(x,y)\|_2<9$
+AN-J03-A_p1_L20.png	Or la notation "$<$" pointe vers un ouvert.
+AN-J03-A_p2_L1.png	Ex3
+AN-J03-A_p2_L2.png	Je sais que $A\subset B\subset E$ avec $B$ fermé
+AN-J03-A_p2_L3.png	Ainsi $E\setminus B$ exclu $B$ et $A$ et est ouvert donc par définition
+AN-J03-A_p2_L4.png	$B(x,r)$ avec $x\in E\setminus B$ et $r>0$ implique que
+AN-J03-A_p2_L5.png	$\exists r>0,B(x,r)\cap A=\emptyset$.
+AN-J03-A_p2_L6.png	3'31"
+AN-J03-A_p2_L8.png	Suite réelle à deux valeurs d'adhérence :
+AN-J03-A_p2_L10.png	Suite réelle à une valeur d'adhérence divergente :
+AN-J03-A_p2_L11.png	$u_n=n$
+AN-J03-A_p2_L12.png	4'23"
+AN-J03-B_p1_L2.png	Si $|q-p|<r:|q|\le|p|+|q-p|<3$
+AN-J03-B_p1_L3.png	Donc $q\in F:B(p,r)\subset F$. $F$ est ouvert
+AN-J03-B_p1_L7.png	séries numériques
+AN-J03-B_p1_L8.png	suites de fonctions $\leftarrow$ aaah! lui?
+AN-J03-B_p1_L11.png	3. J'ai regardé le corrigé pour $F(1)$ j'ai pas compris
+AN-J03-B_p1_L12.png	la logique.
+AN-J06-A_p1_L1.png	1. $\forall\varepsilon>0,\exists\eta>0,\forall x\in A,\|x-a\|<\eta\rightarrow\|f(x)-l\|<\varepsilon$
+AN-J06-A_p1_L2.png	donc $f(a)$ est limite de $f$.
+AN-J06-A_p1_L3.png	TD5 Exercice 1.
+AN-J06-A_p1_L6.png	2. Je sais pas
+AN-J06-A_p1_L7.png	3. Elle n'est probablement pas continue avec deux limites
+AN-J06-A_p1_L8.png	différentes en $(0,0)$.
+AN-J06-A_p1_L10.png	1. Si $x,y\in\mathbb{R}$ alors $(x+y)^2\ge0$
+AN-J06-A_p1_L12.png	$\Rightarrow x^2+y^2\ge-2xy$
+AN-J06-A_p1_L13.png	par inégalité triangulaire
+AN-J06-A_p1_L14.png	$\Rightarrow|x^2+y^2|\ge|-2xy|$
+AN-J06-A_p1_L15.png	$\Rightarrow x^2+y^2\ge2|xy|$ CQFD
+AN-J06-A_p1_L18.png	a) $|f(x,y)|\le\frac{7}{2}\|(x,y)\|_2$ avec $\|(x,y)\|_2=\sqrt{x^2+y^2}$ ?
+AN-J06-A_p1_L19.png	$|\frac{3x^2+xy}{\sqrt{x^2+y^2}}|\le$ Je sais pas
+AN-J06-A_p1_L20.png	b) $\|(x,y)\|_2=x^2+y^2$ somme de termes positifs
+AN-J06-A_p2_L1.png	qui valent $0$ en $(0,0)$.
+AN-J06-A_p2_L3.png	$f(x,y)=\frac{1+x^2+y^2}{y}\sin(y)$
+AN-J06-A_p2_L5.png	$-1\le\sin(y)\le1$
+AN-J06-A_p2_L6.png	$\frac{-1}{y}\le\frac{\sin(y)}{y}\le\frac{1}{y}$
+AN-J06-A_p2_L9.png	$\frac{x^2+y^2}{y}\le\frac{1+x^2+y^2+\sin(y)}{y}\le\frac{2+x^2+y^2}{y}$
+AN-J06-A_p2_L10.png	or $2+x^2+y^2\ge y$ donc
+AN-J06-A_p2_L12.png	TD5 Exercice 5
+AN-J06-A_p2_L14.png	$(x+y)^2=x^2+2xy+y^2\ge x^2+y^2$
+AN-J06-A_p2_L15.png	Passage en coordonnées polaires :
+AN-J06-A_p3_L1.png	$f(\rho\cos(\theta),\rho\sin(\theta))=\tilde{f}(\rho,\theta)=\frac{(\rho\cos\theta+\rho\sin\theta)^2}{\rho^2(\cos^2\theta+\sin^2\theta)}$
+AN-J06-A_p3_L2.png	$\tilde{f}(\rho,\theta)=(\cos\theta+\sin\theta)^2$
+AN-J06-A_p3_L4.png	$f$ n'est pas continue en $(0,0)$.
+AN-J06-A_p3_L8.png	$\tilde{f}(\rho,\theta)=\frac{\rho^3(\cos\theta+\sin\theta)}{\rho^2}=\rho(\cos(\theta)+\sin(\theta))\rightarrow0$
+AN-J06-A_p3_L9.png	$f$ est continue en $(0,0)$.
+AN-J06-A_p3_L10.png	4. TD5 Exercice 6
+AN-J06-A_p3_L12.png	2. non
+AN-J06-A_p3_L13.png	3. non
+AN-J06-A_p3_L14.png	4. oui
+AN-J06-A_p3_L15.png	TD5 Exercice 7
+AN-J06-B_p1_L6.png	1.
+Cours_Magistral_Ch1_p1_L1.png	CM de Series
+Cours_Magistral_Ch1_p1_L3.png	I. Séries numériques CM : 5-6 TD : 8-9 CC1 : 15 Oct
+Cours_Magistral_Ch1_p1_L4.png	II. Suites de fonctions CM : 3-4 TD : 8-9 CC2 : 19 Nov
+Cours_Magistral_Ch1_p1_L5.png	III. Séries de fonctions CM : 3-4 TD : 8-9 CC3 : sem du 11 Jan
+Cours_Magistral_Ch1_p1_L6.png	Chapitre I : Séries Numériques
+Cours_Magistral_Ch1_p1_L7.png	Introduction :
+Cours_Magistral_Ch1_p1_L8.png	Soit $(u_n)_{n\in\mathbb{N}}$ une suite numérique : $n\in\mathbb{N},u_n\in\mathbb{R}$.
+Cours_Magistral_Ch1_p1_L9.png	Le sujet de ce chapitre est l'étude des sommes partielles $S_n$ de la
+Cours_Magistral_Ch1_p2_L1.png	I- Généralités sur les séries numériques
+Cours_Magistral_Ch1_p2_L4.png	* La suite $(S_n)$ s'appelle série de terme général $u_n$
+Cours_Magistral_Ch1_p2_L5.png	* Pour $n$ fixé, $S_n$ s'appelle la somme partielle d'ordre $n$
+Cours_Magistral_Ch1_p2_L6.png	Notation : la série $(\sum_{k=0}^{n}u_k)$ est souvent notée $\sum_{n\in\mathbb{N}}u_n$ (ou $\sum u_n$)
+Cours_Magistral_Ch1_p2_L7.png	Si $(u_n)_{n\ge n_0}$ n'est définie qu'à partir du rang $n_0$,
+Cours_Magistral_Ch1_p2_L8.png	on définit la série associée $\sum_{n\ge n_0}u_n$ comme la suites des
+Cours_Magistral_Ch1_p2_L10.png	Def : On dit que $\sum_{n\in\mathbb{N}}u_n$ est une série numérique si $(u_n)$ est
+Cours_Magistral_Ch1_p2_L11.png	une suite numérique c-à-d $\forall n\in\mathbb{N}.u_n\in\mathbb{R}$ ou $\mathbb{C}$.
+Cours_Magistral_Ch1_p2_L12.png	Exemples :
+Cours_Magistral_Ch1_p2_L13.png	* $\sum_{n\in\mathbb{N}}n$ est la série de terme général $u_n=n$,
+Cours_Magistral_Ch1_p2_L14.png	$\forall n\in\mathbb{N},S_n=\sum_{k=0}^{n}k(=\frac{n(n+1)}{2})$
+Cours_Magistral_Ch1_p2_L18.png	* $\sum_{n\ge1}\frac{1}{n}$ est la série harmonique, son terme général
+Cours_Magistral_Ch1_p2_L19.png	est $u_n=\frac{1}{n}$. $\forall n\ge1$ $S_n=\sum_{k=1}^{n}\frac{1}{k}$
+Cours_Magistral_Ch1_p3_L1.png	2) Notion de convergence
+Cours_Magistral_Ch1_p3_L2.png	Déf : On dit qu'une série numérique $\sum_{n\in\mathbb{N}}u_n$ est CV si
+Cours_Magistral_Ch1_p3_L5.png	Si la série $\sum u_n$ ne converge pas on dit qu'elle diverge.
+Cours_Magistral_Ch1_p3_L6.png	Déf : On appelle nature d'une série le fait qu'elle
+Cours_Magistral_Ch1_p3_L7.png	est convergente ou divergente.
+Cours_Magistral_Ch1_p3_L8.png	On dit que 2 séries ont la même natures si elles
+Cours_Magistral_Ch1_p3_L9.png	sont toutes les deux convergentes ou toute deux
+Cours_Magistral_Ch1_p3_L10.png	divergentes.
+Cours_Magistral_Ch1_p3_L12.png	$n\rightarrow+\infty$.
+Cours_Magistral_Ch1_p3_L13.png	Remarque : Si on somme à partir du rang $n_0$ alors :
+Cours_Magistral_Ch1_p3_L14.png	$\alpha\sum_{n\ge n_0}u_n$ a la même nature que $\sum_{n\ge0}u_n$.
+Cours_Magistral_Ch1_p4_L2.png	* $\sum_{n\in\mathbb{N}}n$ diverge puisque :
+Cours_Magistral_Ch1_p4_L3.png	$\lim_{n\rightarrow+\infty}S_n=\lim_{n\rightarrow+\infty}\sum_{k=0}^{n}k=\lim_{n\rightarrow+\infty}\frac{n(n+1)}{2}=+\infty$
+Cours_Magistral_Ch1_p4_L4.png	* $\sum_{n\in\mathbb{N}}q^n$ avec $q\in\mathbb{R},q\neq1$
+Cours_Magistral_Ch1_p4_L5.png	on sait que $\forall n\in\mathbb{N},S_n=\sum_{k=0}^{n}q^k=\frac{1-q^{n+1}}{1-q}$
+Cours_Magistral_Ch1_p4_L6.png	Si $|q|<1$, alors $\lim_{n\rightarrow+\infty}q^{n+1}=0$ donc $\sum_{n\in\mathbb{N}}q^n$ converge
+Cours_Magistral_Ch1_p4_L8.png	Si $|q|>1$, alors $(q)^n$ diverge donc $\sum_{n\in\mathbb{N}}q^n$ diverge
+Cours_Magistral_Ch1_p4_L10.png	Exemple fondamental : la série harmonique
+Cours_Magistral_Ch1_p4_L11.png	On appelle $\sum_{n\ge1}\frac{1}{n}$ la série harmonique, on note ses
+Cours_Magistral_Ch1_p4_L14.png	$H_n=\sum_{k=1}^{n}\frac{1}{k}=1+\frac{1}{2}+\frac{1}{3}+\frac{1}{4}+\frac{1}{5}+\frac{1}{6}+\frac{1}{7}+\frac{1}{8}+\dots$
+Cours_Magistral_Ch1_p4_L16.png	$\ge4\times\frac{1}{8}=\frac{1}{2}$
+Cours_Magistral_Ch1_p5_L2.png	$n$ terme tous $\ge\frac{1}{2n}$
+Cours_Magistral_Ch1_p5_L4.png	Prop : Si une suite numérique converge alors toutes sous suites
+Cours_Magistral_Ch1_p5_L5.png	extraite converge aussi et vers la même limite.
+Cours_Magistral_Ch1_p5_L6.png	Preuve (arithmétique) :
+Cours_Magistral_Ch1_p5_L7.png	On raisonne par l'absurde, on suppose que $\sum_{n\ge1}\frac{1}{n}$ cv,
+Cours_Magistral_Ch1_p5_L8.png	notons sa somme $S=\lim H_n$
+Cours_Magistral_Ch1_p6_L3.png	On va comparer cette aire de somme de rectangles avec
+Cours_Magistral_Ch1_p6_L4.png	un intégrale de la fonction $f:x\mapsto\frac{1}{x}$
+Cours_Magistral_Ch1_p6_L8.png	où $\int_1^{n+1}f(x)dx=\int_1^{n+1}\frac{1}{x}dx=[\ln(x)]_1^{n+1}=\ln(n+1)-\ln(1)$
+Cours_Magistral_Ch1_p6_L9.png	Preuve (géométrique) :
+Cours_Magistral_Ch1_p6_L10.png	On note $f:x\mapsto\frac{1}{x}$ définie sur $\mathbb{R}_+^*$.
+Cours_Magistral_Ch1_p6_L11.png	La fonction $f$ est décroissante sur $\mathbb{R}_+^*$ donc
+Cours_Magistral_Ch1_p6_L13.png	$=\frac{1}{k}=u_k$
+Cours_Magistral_Ch1_p6_L14.png	Cette inégalité est vraie pour tout $k\ge1$ donc on peut la sommer
+Cours_Magistral_Ch1_p7_L3.png	$=\ln(n+1)-\ln(1)$
+Cours_Magistral_Ch1_p7_L4.png	$=\ln(n+1)$
+Cours_Magistral_Ch1_p7_L5.png	Par conséquent, $\forall n\ge1$ : $\ln(n+1)\le H_n$.
+Cours_Magistral_Ch1_p7_L6.png	En passant à la limite quand $n\rightarrow+\infty$, comme $\lim_{n\rightarrow+\infty}\ln(n+1)=+\infty$,
+Cours_Magistral_Ch1_p7_L7.png	on en déduit que $(H_n)_{n\ge1}$ diverge, en d'autres termes
+Cours_Magistral_Ch1_p7_L8.png	que $\sum_{n\ge1}\frac{1}{n}$ diverge.
+Cours_Magistral_Ch1_p7_L9.png	Reste d'une série convergente
+Cours_Magistral_Ch1_p7_L10.png	Def : Soit $\sum_{n\in\mathbb{N}}u_n$ une série convergente de somme $S$.
+Cours_Magistral_Ch1_p7_L11.png	Le reste d'ordre $n$, noté $R_n$, est défini par :
+Cours_Magistral_Ch1_p7_L12.png	$R_n=\sum_{k=n+1}^{+\infty}u_n$
+Cours_Magistral_Ch1_p7_L15.png	* $\lim_{n\rightarrow+\infty}R_n=0$
+Cours_Magistral_Ch1_p7_L16.png	* On peut interpréter $R_n$, comme la somme de la série
+Cours_Magistral_Ch1_p7_L17.png	$\sum_{n\ge n_0+1}u_n$
+Cours_Magistral_Ch1_p8_L1.png	Condition nécessaire de convergence
+Cours_Magistral_Ch1_p8_L2.png	Théorème : Si $\sum_{n\in\mathbb{N}}u_n$ converge alors $\lim_{n\rightarrow+\infty}u_n=0$
+Cours_Magistral_Ch1_p8_L3.png	$\hookrightarrow$ Si $(u_n)_{n\in\mathbb{N}}$ ne tend pas vers $0$ alors $\sum_{n\in\mathbb{N}}u_n$ diverge
+Cours_Magistral_Ch1_p8_L4.png	Preuve : Soit $\sum_{n\in\mathbb{N}}u_n$ une série convergente, on note $(S_n)_{n\in\mathbb{N}}$
+Cours_Magistral_Ch1_p8_L5.png	sa suite de sommes partielles. On sait que $(S_n)$ converge
+Cours_Magistral_Ch1_p8_L6.png	vers une limite $S$.
+Cours_Magistral_Ch1_p8_L7.png	On remarque que $\forall n\ge1$, $u_n=S_n-S_{n-1}(=\sum_{k=0}^{n}u_k-\sum_{k=0}^{n-1}u_k)$
+Cours_Magistral_Ch1_p8_L8.png	On prend la limite quand $n\rightarrow+\infty$. $\lim_{n\rightarrow+\infty}u_n=\lim S_n-\lim S_{n-1}=S-S$
+Cours_Magistral_Ch1_p8_L9.png	$=0$
+Cours_Magistral_Ch1_p8_L10.png	Def : On dit que $\sum_{n\in\mathbb{N}}u_n$ diverge grossièrement lorsque
+Cours_Magistral_Ch1_p8_L11.png	$(u_n)_{n\in\mathbb{N}}$ ne tend pas vers $0$.
+Cours_Magistral_Ch1_p8_L12.png	Exemple :
