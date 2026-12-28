@@ -767,3 +767,99 @@ Cours_Magistral_Ch3_p5_L20.png	* Si $\sum f_n$ cvlu sur $I$ alors $\sum f$ cvs s
 Cours_Magistral_Ch3_p6_L1.png	4) Convergence normale pour les séries de fonction
 Cours_Magistral_Ch3_p6_L2.png	Def : On dit qu'une série de fonction $\sum_{n\ge0}f_n$ cvn sur $X$ si
 Cours_Magistral_Ch3_p6_L3.png	* $\exists n_0\in\mathbb{N}/\forall n\ge n_0$ $f_n$ est bornée sur $X$
+Cours_Magistral_Ch3_p6_L4.png	* la série numérique $\sum_{n\ge n_0}\|f_n\|_{\infty,X}$ converge où
+Cours_Magistral_Ch3_p6_L5.png	$\|f_n\|_{\infty,X}=\sup_{x\in X}|f_n(x)|$
+Cours_Magistral_Ch3_p6_L6.png	Prop :
+Cours_Magistral_Ch3_p6_L7.png	Si $\forall n\in\mathbb{N}$, $\forall x\in X$, $|f_n(x)|\le u_n$ et $\sum u_n$ cv alors $\sum_{n\ge0}f_n$ cvn sur $X$
+Cours_Magistral_Ch3_p6_L8.png	Si $\forall n\in\mathbb{N}$, $\sup_{x\in X}|f_n(x)|\le u_n$ et $\sum_{n\ge0}u_n$ cv alors $\sum_{n\ge0}f$ cvn sur $X$.
+Cours_Magistral_Ch3_p6_L9.png	Thm : Si $\sum_{n\ge1}$ cvn sur $X$ alors $\sum_{n\ge1}f_n$ cvu, cva et cvs sur $X$.
+Cours_Magistral_Ch3_p6_L10.png	La cvn des séries de fonct° et stable par combinaison
+Cours_Magistral_Ch3_p6_L11.png	linéaire.
+Cours_Magistral_Ch3_p6_L12.png	Def : $I$ intervalle de $\mathbb{R}$, $\sum f_n$ défini sur $I$. On dit que $\sum f_n$ cv localement
+Cours_Magistral_Ch3_p6_L13.png	normalement sur $I$. Si elle cvn sur tt segment (fermé borné)
+Cours_Magistral_Ch3_p6_L14.png	inclus ds $I$.
+Cours_Magistral_Ch3_p6_L15.png	Prop : * Si $\sum f_n$ cvn sur $I$ alors elle cvLN sur $I$.
+Cours_Magistral_Ch3_p6_L16.png	* Si $\sum f_n$ cvLN sur $I$ alors $\sum f_n$ cvA sur $I$.
+Cours_Magistral_Ch3_p6_L17.png	Prop : Si une série de fct° $\sum f_n$ cvs (respectivement abs, uni, nor)
+Cours_Magistral_Ch3_p6_L18.png	sur $X$ alors elle cvs (resp a, u, n) sur tout sous-ensemble
+Cours_Magistral_Ch3_p6_L19.png	$X'\subset X$.
+Cours_Magistral_Ch3_p7_L1.png	II Théorèmes d'interversion pour les séries de fonct°.
+Cours_Magistral_Ch3_p7_L2.png	1) Interversion somme-limite
+Cours_Magistral_Ch3_p7_L3.png	Thm : Soient $a\in\bar{X}$, $\sum f_n$ une série de fct° de $X$ dans $\mathbb{R}$.
+Cours_Magistral_Ch3_p7_L4.png	Si : * Toutes les $f_n$ admettent une limite quand $x\rightarrow a$ :
+Cours_Magistral_Ch3_p7_L5.png	$\lim_{x\rightarrow a}f_n(x)=l_n\in\mathbb{K}$
+Cours_Magistral_Ch3_p7_L6.png	* $\sum f_n$ cvu sur $X$ vers une somme $S$
+Cours_Magistral_Ch3_p7_L7.png	Alors $\sum l_n$ cvge, $S=\sum_{n\ge0}^{+\infty}f_n$ admet une limite quand $x\rightarrow a$ et
+Cours_Magistral_Ch3_p7_L8.png	$\lim_{x\rightarrow a}S(x)=\lim_{x\rightarrow a}\sum_{n=0}^{+\infty}f_n(x)=\sum_{n=0}^{+\infty}\lim_{x\rightarrow a}f_n(x)=\sum_{n=0}^{+\infty}l_n$
+Cours_Magistral_Ch3_p7_L9.png	Corollaire : Soit $a\in X$ et $\sum f_n$ de $X$ dans $\mathbb{K}$
+Cours_Magistral_Ch3_p7_L10.png	Si * Toutes les $f_n$ sont continues en $a$
+Cours_Magistral_Ch3_p7_L11.png	* $\sum f_n$ cvu sur $X$ vers $S$
+Cours_Magistral_Ch3_p7_L12.png	Alors $S$ est $\mathcal{C}^0$ en $a$.
+Cours_Magistral_Ch3_p7_L13.png	Corollaire : Soit $\sum f_n$ de $X$ dans $\mathbb{K}$
+Cours_Magistral_Ch3_p7_L15.png	* $\sum f_n$ cvu sur $X$ vers $S$
+Cours_Magistral_Ch3_p7_L16.png	alors $S$ est $\mathcal{C}^0$ sur $X$.
+Cours_Magistral_Ch3_p7_L17.png	Remarque : En particulier
+Cours_Magistral_Ch3_p7_L18.png	Si * Toutes les $f_n$ sont continues sur $X$.
+Cours_Magistral_Ch3_p7_L19.png	* $\sum f_n$ cvs sur $X$ vers $S$ avec $S$ discontinue sur $X$
+Cours_Magistral_Ch3_p8_L1.png	Corollaire : Soit $\sum f_n$ de $X$ dans $\mathbb{K}$
+Cours_Magistral_Ch3_p8_L3.png	* $\sum f_n$ cvlu sur $X$ vers $S$
+Cours_Magistral_Ch3_p8_L4.png	Alors $S$ est $\mathcal{C}^0$ sur $X$.
+Cours_Magistral_Ch3_p8_L5.png	2) Interversion Somme-Intégrale
+Cours_Magistral_Ch3_p8_L6.png	Thm : Soient $[a,b]\in\mathbb{R}$ et $\sum f_n$ série de fcts de $[a,b]$
+Cours_Magistral_Ch3_p8_L7.png	dans $\mathbb{K}$.
+Cours_Magistral_Ch3_p8_L8.png	Si * Toutes les $f_n$ sont $\mathcal{C}^0$ sur $[a,b]$
+Cours_Magistral_Ch3_p8_L10.png	$=\int_a^bS(x)dx$
+Cours_Magistral_Ch3_p8_L11.png	3) Interversion somme-dérivée
+Cours_Magistral_Ch3_p8_L12.png	Thm : Soient $I$ un intervalle de $\mathbb{R}$. $\sum f_n$ série de fct°
+Cours_Magistral_Ch3_p8_L13.png	de $I$ dans $\mathbb{K}$.
+Cours_Magistral_Ch3_p8_L14.png	Si : * Toutes les $f_n$ sont $\mathcal{C}^1$ sur $I$.
+Cours_Magistral_Ch3_p8_L15.png	* la série $\sum_{n\ge0}f_n'$ cvu sur $I$ vers $\tilde{S}$
+Cours_Magistral_Ch3_p8_L16.png	* $\exists x_0\in I$ tq la série numérique $\sum_{n\ge0}f_n(x_0)$ convergence
+Cours_Magistral_Ch3_p8_L17.png	("cvs de $\sum f_n$ en $x_0$")
+Cours_Magistral_Ch3_p8_L20.png	* $\forall x\in I$. $S'(x)=\tilde{S}(x)$
+Cours_Magistral_Ch3_p9_L1.png	III Séries entières : Rayon de convergence
+Cours_Magistral_Ch3_p9_L2.png	Dans cette section : * On se place sur $\mathbb{K}=\mathbb{C}$.
+Cours_Magistral_Ch3_p9_L3.png	* On note $D(z,R)$ le disque ouvert de centre $z$
+Cours_Magistral_Ch3_p9_L5.png	* On note $\overline{D(z,R)}$, le disque fermé
+Cours_Magistral_Ch3_p9_L6.png	Def : Soit $(a_n)_{n\in\mathbb{N}}$ une suite de nombres complexes $((a_n)\in\mathbb{C}^\mathbb{N})$
+Cours_Magistral_Ch3_p9_L7.png	On appelle séries entières de coef $a_n$ la série de fct°
+Cours_Magistral_Ch3_p9_L9.png	Pour tout $n\in\mathbb{N}$, la somme partielle $S_n$ est un polynome
+Cours_Magistral_Ch3_p9_L10.png	(de degré $n$ si $a_n\neq0$)
+Cours_Magistral_Ch3_p9_L11.png	Prop : L'ensemble des séries entière forme une sous-algèbre
+Cours_Magistral_Ch3_p9_L12.png	de l'ensemble des séries de fonction muni de l'addition
+Cours_Magistral_Ch3_p9_L13.png	la multiplication externe et la multiplication interne (produit de
+Cours_Magistral_Ch3_p9_L14.png	Cauchy).
+Cours_Magistral_Ch3_p9_L15.png	Lemme d'Abel : Soient $\sum a_nz^n$ une série entière et $z_0\in\mathbb{C}$
+Cours_Magistral_Ch3_p9_L16.png	Si la suite $(a_nz_0^n)_{n\in\mathbb{N}}$ est bornée alors $\forall z\in\mathbb{C}$ si $|z|<|z_0|$,
+Cours_Magistral_Ch3_p9_L17.png	$\sum a_nz^n$ cvA.
+Cours_Magistral_Ch3_p9_L18.png	III Séries entières. Rayon de convergence
+Cours_Magistral_Ch3_p9_L20.png	Il existe un unique $R\in[0,+\infty[\cup\{+\infty\}$ tel que
+Cours_Magistral_Ch3_p10_L1.png	$R$ s'appelle le rayon de cvgce de la série entière $\sum a_nz^n$
+Cours_Magistral_Ch3_p10_L2.png	On appelle $D(0,R)$ le disque de cvge de $\sum a_nz^n$
+Cours_Magistral_Ch3_p10_L3.png	et $]-R,R[$ l'intervalle de cvge de $\sum a_nz^n$
+Cours_Magistral_Ch3_p10_L4.png	Remarque : Il n'y a pas de résultat général sur la cvge
+Cours_Magistral_Ch3_p10_L5.png	de $\sum a_nz^n$ pour $|z|=R$.
+Feuille_de_brouillon_p1_L1.png	CC1 - 2025 / 2026
+Feuille_de_brouillon_p1_L2.png	Exercice 1
+Feuille_de_brouillon_p1_L3.png	1) Une série semi convergente est une série qui converge simplemt
+Feuille_de_brouillon_p1_L4.png	mais pas absolument.
+Feuille_de_brouillon_p1_L5.png	Exemple : $\sum\frac{(-1)^n}{n}$ est une série de Riemann alternée qui cvs
+Feuille_de_brouillon_p1_L6.png	mais sa val abs $\sum\frac{1}{n}$ est une série de Riemann dv
+Feuille_de_brouillon_p1_L8.png	$u_n=O(v_n)\Leftrightarrow\exists C,\exists N\in\mathbb{N}$
+Feuille_de_brouillon_p1_L9.png	Exercice 2 :
+Feuille_de_brouillon_p1_L11.png	a) $\forall n\ge0$, $1+\frac{2}{n^2+1}\ge1\Rightarrow\ln(1+\frac{2}{n^2+1})\ge0$
+Feuille_de_brouillon_p1_L12.png	$(u_n)_n$ est une suite à termes positifs
+Feuille_de_brouillon_p1_L13.png	b) $\lim_{n\rightarrow+\infty}u_n=\ln(1)=0$
+Feuille_de_brouillon_p1_L15.png	or $\sum_{n\ge1}\frac{1}{n^2}$ est une série de Riemann convergente alors, par
+Feuille_de_brouillon_p1_L16.png	le Thm de comparaison $\sum_{n\ge0}u_n$ cv
+Feuille_de_brouillon_p1_L17.png	2) $\sum_{n\ge1}\frac{n^{\ln(n)}}{n!}$ avec $u_n=\frac{n^{\ln(n)}}{n!}$, $n\ge1$
+Feuille_de_brouillon_p2_L2.png	Exercice 3 :
+Feuille_de_brouillon_p2_L3.png	1. $u_n=\ln(\frac{(n+1)^2}{n(n+2)})$
+Feuille_de_brouillon_p2_L4.png	donc $u_n=\ln(1+\frac{1}{n(n+2)})$ à termes positifs
+Feuille_de_brouillon_p2_L6.png	2. $u_n=\ln($
+Feuille_de_brouillon_p3_L1.png	Exercice 4.
+Feuille_de_brouillon_p3_L2.png	2. $\forall n\in\mathbb{N}^*$, $\int_1^{n+1}\frac{dt}{1+t^2}\le S_n\le\int_0^n\frac{dt}{1+t^2}$
+Feuille_de_brouillon_p3_L3.png	$S_n=\sum_{k=1}^{n}\frac{1}{1+k^2}$
+Feuille_de_brouillon_p3_L5.png	$\int_0^n\frac{dt}{1+t^2}=[\arctan(t)]_0^n=\arctan(n)-\arctan(0)=\arctan(n)$
+Feuille_de_brouillon_p3_L7.png	$=\arctan(n+1)-\frac{\pi}{4}$
+Feuille_de_brouillon_p3_L9.png	CC1 - Sujet C - 24.25
