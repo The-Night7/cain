@@ -1919,3 +1919,93 @@ TD3_Series_p14_L4.png	$=1-(\sum_{n=2}^{+\infty}\frac{1}{n^2})$
 TD3_Series_p14_L5.png	$=1-(\sum_{n=1}^{+\infty}\frac{1}{n^2}-1)$
 TD3_Series_p14_L6.png	$=1-\frac{\pi^2}{6}-1$
 TD3_Series_p14_L7.png	$=2-\frac{\pi^2}{6}$
+TD3_Series_p14_L11.png	Mq $\forall x\in]0,1[$ :
+TD3_Series_p14_L12.png	$\sum_{n=1}^{+\infty}\frac{x^n\ln(x)}{n}=\ln(x)\sum_{n=1}^{+\infty}\frac{x^n}{n}=\ln(x)(-\ln(1-x))=-\ln(x)\ln(1-x)$
+TD3_Series_p14_L13.png	soit $g(x)=\ln(x)\ln(1-x)$
+TD3_Series_p14_L14.png	En $0$ : $g(x)\sim_0-x\ln(x)$
+TD3_Series_p14_L15.png	Donc $\lim_{x\rightarrow0^+}g(x)=\lim_{x\rightarrow0}-x\ln(x)=0$
+TD3_Series_p14_L16.png	Donc $g$ est prolongeable par continuité en $0$ :
+TD3_Series_p14_L17.png	En $1$ : On pose $u=1-x$ lorsque $x\rightarrow1$, $u\rightarrow0$
+TD3_Series_p14_L18.png	$g(x)=\ln(1-u)\ln(u)\sim_{u\rightarrow0}-u\ln(u)$
+TD3_Series_p14_L19.png	$\sim_{x\rightarrow1}-(1-x)\ln(1-x)$
+TD3_Series_p14_L20.png	$\Rightarrow\lim_{x\rightarrow1}g(x)=\lim_{u\rightarrow0}(-u\ln(u))=0$.
+TD3_Series_p15_L4.png	1. $a_n=\frac{1}{\sqrt{n}}$ $\lim_{n\rightarrow+\infty}|\frac{a_{n+1}}{a_n}|=\lim_{n\rightarrow+\infty}\frac{\sqrt{n}}{\sqrt{n+1}}=\lim_{n\rightarrow+\infty}\sqrt{\frac{n}{n+1}}=1$
+TD3_Series_p15_L5.png	Par la règle de d'Alembert $R=\frac{1}{1}=1$
+TD3_Series_p15_L6.png	2. $a_n=\frac{n^n}{n!}$ $\lim_{n\rightarrow+\infty}|\frac{a_{n+1}}{a_n}|=\lim_{n\rightarrow+\infty}\frac{(n+1)^{n+1}}{(n+1)!}\cdot\frac{n!}{n^n}$
+TD3_Series_p15_L7.png	$=\lim_{n\rightarrow+\infty}\frac{(n+1)^n}{n!}\cdot\frac{n!}{n^n}$
+TD3_Series_p15_L8.png	$=\lim_{n\rightarrow+\infty}(\frac{n+1}{n})^n=\lim_{n\rightarrow+\infty}(1+\frac{1}{n})^n=e$
+TD3_Series_p15_L9.png	Ainsi $R=\frac{1}{e}$
+TD3_Series_p15_L10.png	3. $a_n=(1+\frac{1}{n})^n$ $\lim_{n\rightarrow+\infty}\sqrt[n]{|a_n|}=\lim_{n\rightarrow+\infty}(1+\frac{1}{n})=1$
+TD3_Series_p15_L11.png	Donc $R=1$
+TD3_Series_p15_L13.png	soit $z\in\mathbb{K}$ (fixé) $|\frac{2^n}{3^n+n}z^{4n}|\sim(\frac{2|z|^4}{3})^n$
+TD3_Series_p15_L14.png	$\sum_{n\ge0}(\frac{2|z|^4}{3})^n$ est une série géométrique.
+TD3_Series_p15_L15.png	cv ssi $\frac{2|z|^4}{3}<1\Leftrightarrow|z|^4<\frac{3}{2}\Leftrightarrow|z|<\sqrt[4]{\frac{3}{2}}$
+TD3_Series_p15_L16.png	Donc $R=\sqrt[4]{\frac{3}{2}}$
+TD3_Series_p15_L17.png	5. $ch(x)=\frac{e^x+e^{-x}}{2}$
+TD3_Series_p15_L19.png	$=\frac{1}{2}(e^{|a|}|z|)^n$
+TD3_Series_p16_L1.png	$\sum(e^{|a|}|z|)^n$ est une série géométrique cv ssi $|e^{|a|}z|<1$
+TD3_Series_p16_L2.png	$\Leftrightarrow|z|\le e^{-|a|}$
+TD3_Series_p16_L3.png	Donc $R=e^{-|a|}$
+TD3_Series_p16_L12.png	1. Soit $P(n)$ : " $g^{(n)}(x)=\frac{P_n(x)}{x^{3n}}e^{-\frac{1}{x^2}}$, $n\ge1$, $x\neq0$ "
+TD3_Series_p16_L14.png	$n=1$ : $g'(x)=\frac{2}{x^3}e^{-\frac{1}{x^2}}=\frac{P_1(x)}{x^3}e^{-\frac{1}{x^2}}$ avec $P_1(x)=2$
+TD3_Series_p16_L15.png	Mq $\forall n\ge1$ $P(n)\Rightarrow P(n+1)$.
+TD3_Series_p16_L16.png	Soit $n\in\mathbb{N}^*$.
+TD3_Series_p16_L18.png	$=x^{3n-3}(\frac{P_n'(x)x^3-3nx^2P_n(x)}{x^{6n}})e^{-\frac{1}{x^2}}+\frac{2P_n(x)}{x^{3n+3}}$
+TD3_Series_p16_L19.png	$=\frac{x^3P_n'(x)+2P_n(x)-3nx^2\cdot P_n(x)}{x^{3n+3}}\cdot e^{-\frac{1}{x^2}}$
+TD3_Series_p16_L20.png	$=\frac{P_{n+1}(x)}{x^{3(n+1)}}e^{-\frac{1}{x^2}}$ avec $P_{n+1}(x)=x^3P_n'(x)+(2-3nx^2)P_n(x)$
+TD3_Series_p16_L21.png	Donc $P(n+1)$ est vraie.
+TD3_Series_p16_L22.png	D'où $g^{(n)}(x)=\frac{P_n(x)}{x^{3n}}e^{-\frac{1}{x^2}}$, $n\ge1$
+TD3_Series_p16_L23.png	$\rightarrow\lim_{x\rightarrow0}g^{(n)}(x)$
+TD3_Series_p17_L2.png	Donc $g^{(n)}$ est continue en $0$.
+TD3_Series_p17_L9.png	2) $f^{(n)}(0)=g^{(n)}(0)+1=0+1=1$
+TD3_Series_p17_L10.png	Donc $f(x)=\sum_{n\ge0}\frac{f^{(n)}(0)}{n!}x^n=\sum_{n\ge0}\frac{x^n}{n!}$ est la série entière engendrée par $f$.
+TD3_Series_p17_L11.png	3) Supposons par l'absurde que $f$ est développable en série entière
+TD3_Series_p17_L12.png	Par le cours, $f(x)=\sum_{n\ge0}\frac{x^n}{n!}=e^x$ impossible car $f(x)\neq e^x$.
+TD3_Series_p17_L17.png	1. $f(x)=\ln(1+x-2x^2)=\ln((1-x)(1+2x))$
+TD3_Series_p17_L18.png	$=\ln(1-x)+\ln(1+2x)$
+TD3_Series_p17_L19.png	$\ln(1-x)=-\sum_{n\ge1}\frac{X^n}{n}$
+TD3_Series_p17_L20.png	$=-\sum_{n\ge1}\frac{x^n}{n}-\sum\frac{(-2x)^n}{n}$
+TD3_Series_p17_L21.png	$=-\sum_{n\ge1}\frac{x^n}{n}-\sum\frac{(-2)^n}{n}x^n$
+TD3_Series_p19_L4.png	$\lim_{n\rightarrow+\infty}|\frac{a_n}{a_{n+1}}|=\lim_{n\rightarrow+\infty}(1+\frac{1}{n})^2=1\Rightarrow R=\frac{1}{1}=1$
+TD3_Series_p19_L6.png	$\sqrt[n]{|a_n|}=\sqrt[n]{\frac{1}{n^n}}=\frac{1}{n}$. $\lim_{n\rightarrow+\infty}\frac{1}{n}=0\Rightarrow R=+\infty$
+TD3_Series_p19_L8.png	$\sqrt[n]{|\sin(n\theta)|}\xrightarrow{n\rightarrow+\infty}1$ $R=1$.
+TD3_Series_p19_L10.png	$|\frac{(n-1)^n}{(n+1)!}\cdot\frac{(n+2)!}{n^n}|=\frac{(n-1)^n}{n^n}\cdot(n+2)=(1-\frac{1}{n})^n\cdot(n+2)$
+TD3_Series_p19_L11.png	On sait que $(1-\frac{1}{n})^n\longrightarrow\frac{1}{e}$
+TD3_Series_p19_L12.png	$\frac{1}{e}\cdot(n+2)\xrightarrow{n\rightarrow+\infty}+\infty\longrightarrow R=+\infty$
+TD_Analyse_dans_RN_p1_L1.png	TD1 : Normes, distance et boules (3 séances)
+TD_Analyse_dans_RN_p1_L2.png	Exercice 1 :
+TD_Analyse_dans_RN_p1_L7.png	Une norme est définie par 3 propriétés :
+TD_Analyse_dans_RN_p1_L9.png	homogénéité $\forall x\in E$, $\forall\lambda\in\mathbb{R}$, $\|\lambda x\|=|\lambda|\|x\|$ (b)
+TD_Analyse_dans_RN_p1_L10.png	ineg triangulaire $\forall x,y\in E$, $\|x+y\|\le\|x\|+\|y\|$ (c)
+TD_Analyse_dans_RN_p1_L11.png	Démontrons que $\|\cdot\|_1$ est une norme :
+TD_Analyse_dans_RN_p1_L12.png	Les propriétés (a) et (b) sont déductibles de la valeur
+TD_Analyse_dans_RN_p1_L13.png	absolue.
+TD_Analyse_dans_RN_p1_L14.png	Vérifions (c) :
+TD_Analyse_dans_RN_p1_L15.png	$\|x+y\|_1=\sum_{i=1}^n|x_i+y_i|\le\sum_{i=1}^n|x_i|+|y_i|$
+TD_Analyse_dans_RN_p1_L16.png	$\le\sum_{i=1}^n|x_i|+\sum_{i=1}^n|y_i|$
+TD_Analyse_dans_RN_p1_L17.png	$\le\|x\|_1+\|y\|_1$
+TD_Analyse_dans_RN_p1_L18.png	donc $\|x+y\|_1\le\|x\|_1+\|y\|_2$
+TD_Analyse_dans_RN_p1_L19.png	Donc $\|\cdot\|_1$ est une norme.
+TD_Analyse_dans_RN_p1_L20.png	$\|\cdot\|_2$ : (a) et (b) sont immédiats donc on vérifie (c)
+TD_Analyse_dans_RN_p2_L2.png	Plan C. $\|x+y\|_2^2\le\|x\|_2^2+\|y\|_2^2+2\|x\|_2\|y\|_2=(\|x\|_2+\|y\|_2)^2$
+TD_Analyse_dans_RN_p2_L3.png	Comme $\|\cdot\|_2^2$ positive alors je peux $\sqrt{}$ ce qui entraine
+TD_Analyse_dans_RN_p2_L4.png	$\|x+y\|_2\le\|x\|_2+\|y\|_2$
+TD_Analyse_dans_RN_p2_L5.png	Donc $\|\cdot\|_2$ est une norme.
+TD_Analyse_dans_RN_p2_L6.png	$\|\cdot\|_\infty=\max(|x_i|)$ : (a) et (b) sont immédiat
+TD_Analyse_dans_RN_p2_L9.png	le $i$, c'est vrai en particulier pour le $i$ qui réalise
+TD_Analyse_dans_RN_p2_L10.png	le max, donc $\|x+y\|_\infty\le\|x\|_\infty+\|y\|_\infty$.
+TD_Analyse_dans_RN_p2_L11.png	Donc $\|\cdot\|_\infty$ est une norme.
+TD_Analyse_dans_RN_p2_L13.png	Soit $a,b\ge0$, nous avons $2\sqrt{ab}\ge0$ donc
+TD_Analyse_dans_RN_p2_L14.png	$0\le a+b\le a+b+2\sqrt{ab}=(\sqrt{a}+\sqrt{b})^2$.
+TD_Analyse_dans_RN_p2_L15.png	on prend la racine carré : $\sqrt{a+b}\le\sqrt{a}+\sqrt{b}$.
+TD_Analyse_dans_RN_p2_L18.png	De même, $0\le\sum_{i=1}^na_i\le\sum_{i=1}^na_i+2\sum_{i<j}\sqrt{a_ia_j}=(\sum_{i=1}^n\sqrt{a_i})^2$.
+TD_Analyse_dans_RN_p2_L19.png	On prend la racine carré : $\sqrt{\sum_{i=1}^na_i}\le\sum_{i=1}^n\sqrt{a_i}$
+TD_Analyse_dans_RN_p2_L21.png	Je sais que :
+TD_Analyse_dans_RN_p3_L1.png	$\|x\|_1=\sum_{i=1}^n|x_i|$ et $\|x\|_2=\sqrt{\sum_{i=1}^nx_i^2}$
+TD_Analyse_dans_RN_p3_L8.png	$\max(|x_i|)\le\sum_{i=1}^n|x_i|\Rightarrow$ la somme de tout les éléments
+TD_Analyse_dans_RN_p3_L9.png	est plus grand ou égal au plus grand élément.
+TD_Analyse_dans_RN_p3_L11.png	si on montre au carré :
+TD_Analyse_dans_RN_p3_L13.png	Donc $\|x\|_\infty\le\|x\|_2\le\|x\|_1$
+TD_Analyse_dans_RN_p3_L14.png	$\|x\|_1\le n\|x\|_\infty$ : $\forall i$, $|x_i|\le\max_i|x_i|$, donc
+TD_Analyse_dans_RN_p3_L15.png	$\sum|x_i|\le n\max_i|x_i|$.
+TD_Analyse_dans_RN_p3_L17.png	Deux façons de conclure : (a) l'espace est de dimension finie,
