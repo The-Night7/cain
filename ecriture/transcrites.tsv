@@ -2495,3 +2495,68 @@ TD_Analyse_dans_RN_p51_L13.png	$f(x,y)=\sqrt{u}$ de dérivée $\frac{u'}{2\sqrt{
 TD_Analyse_dans_RN_p51_L15.png	$\Rightarrow\partial_xf(x,y)=-2(a-x)\cdot\frac{1}{2\sqrt{(a-x)^2+(b-y)^2}}$
 TD_Analyse_dans_RN_p51_L16.png	$x-a$
 TD_Analyse_dans_RN_p52_L3.png	$\nabla f(x,y)=\frac{1}{\sqrt{x^2+(1-y)^2}}\cdot\begin{pmatrix}x\\y-1\end{pmatrix}+\frac{1}{\sqrt{(1-x)^2+y^2}}\begin{pmatrix}x-1\\y\end{pmatrix}$
+TD_Analyse_dans_RN_p52_L6.png	$\lim_{x\rightarrow0}f(x,0)=\lim_{x\rightarrow0}\frac{x^3}{x^2}=\lim_{x\rightarrow0}x=0$ (axe des abs)
+TD_Analyse_dans_RN_p52_L7.png	$\lim_{y\rightarrow0}f(0,y)=\lim_{y\rightarrow0}\frac{-y^3}{y^2}=\lim_{y\rightarrow0}-y=0$
+TD_Analyse_dans_RN_p52_L9.png	$f(\rho\cos\theta,\rho\sin\theta)=\frac{\rho^3(\cos^3\theta-\sin^3\theta)}{\rho^2}=\rho(\cos^3\theta-\sin^3\theta)$
+TD_Analyse_dans_RN_p52_L10.png	Quand $\rho\longrightarrow0$, $|\rho(\cos^3\theta-\sin^3\theta)|\le\rho(|\cos^3\theta|+|\sin^3\theta|)$
+TD_Analyse_dans_RN_p52_L11.png	$\le2\rho$
+TD_Analyse_dans_RN_p52_L13.png	ce qui correspond à $f(0,0)=0$
+TD_Analyse_dans_RN_p53_L2.png	$\partial_xf(x,y)=\frac{x^4+3y^2x^2+2y^3x}{(x^2+y^2)^2}$
+TD_Analyse_dans_RN_p54_L1.png	TD 7 : Dérivées de composées et résolutions d'EDP
+TD_Analyse_dans_RN_p54_L6.png	$f(x,y)=xy$ $x(t)=\cos(t)$ $y(t)=\sin(t)$
+TD_Analyse_dans_RN_p54_L7.png	$g(t)=f(x(t),y(t))=x(t)\cdot y(t)=\cos(t)\cdot\sin(t)$
+TD_Analyse_dans_RN_p54_L10.png	$g'(t)=\cos^2t-\sin^2t=\cos(2t)$
+TD_Analyse_dans_RN_p54_L14.png	1. $f(x,y)=x^2+y^2+x$ est un polynôme, donc elle est de classe
+TD_Analyse_dans_RN_p54_L15.png	$\mathcal{C}^1$ (et même $\mathcal{C}^\infty$) sur $\mathbb{R}^2$.
+TD_Analyse_dans_RN_p54_L17.png	sont également des polynômes, donc elles sont $\mathcal{C}^1$ sur $\mathbb{R}^2$.
+TD_Analyse_dans_RN_p54_L18.png	Comme $g=f\circ(\phi,\varphi)$, $g$ est la composée de fonctions $\mathcal{C}^1$, ce qui
+TD_Analyse_dans_RN_p54_L19.png	garantit que $g$ est $\mathcal{C}^1$ sur $\mathbb{R}^2$.
+TD_Analyse_dans_RN_p54_L20.png	$g$ est $\mathcal{C}^1$ car elle est composée de fonctions polynomiales, qui sont
+TD_Analyse_dans_RN_p54_L21.png	$\mathcal{C}^1$ sur $\mathbb{R}^2$.
+TD_Analyse_dans_RN_p55_L1.png	On dérive par rapport à $u$ : $\frac{\partial g}{\partial u}=2uv^2+2u-v$
+TD_Analyse_dans_RN_p55_L2.png	On dérive par rapport à $v$ : $\frac{\partial g}{\partial v}=2u^2v-u+2v$
+TD_Analyse_dans_RN_p55_L4.png	On obtient $\frac{\partial g}{\partial u}=(2uv+1)v+(2(u-v))\cdot1$
+TD_Analyse_dans_RN_p55_L5.png	$=2uv^2+v+2u-2v$
+TD_Analyse_dans_RN_p55_L6.png	$=2uv^2+2u-v$
+TD_Analyse_dans_RN_p55_L7.png	$\frac{\partial g}{\partial u}=2uv+2u-v$ et $\frac{\partial g}{\partial v}=2u^2v-u+2v$
+TD_Analyse_dans_RN_p55_L13.png	1. Soit les deux composantes $f(x,y)=(P(x,y),Q(x,y))$ avec
+TD_Analyse_dans_RN_p55_L14.png	$P(x,y)=x\sqrt{1+y^2}+y\sqrt{1+x^2}$ et $Q(x,y)=(x+\sqrt{1+x^2})(y+\sqrt{1+y^2})$
+TD_Analyse_dans_RN_p55_L15.png	Les fonctions $x\rightarrow x$ et $y\rightarrow y$ et $t\rightarrow\sqrt{1+t^2}$ sont de
+TD_Analyse_dans_RN_p55_L16.png	classe $\mathcal{C}^\infty$ sur $\mathbb{R}$ car la fonction sous la racine est
+TD_Analyse_dans_RN_p55_L17.png	strictement positive.
+TD_Analyse_dans_RN_p55_L18.png	$P$ et $Q$, étant des sommes et produits de fonctions $\mathcal{C}^\infty$, sont elles-
+TD_Analyse_dans_RN_p55_L19.png	mêmes de classe $\mathcal{C}^\infty$ sur $\mathbb{R}^2$, donc en particulier $\mathcal{C}^1$.
+TD_Analyse_dans_RN_p56_L3.png	$\partial_xP=\sqrt{1+y^2}+\frac{xy}{\sqrt{1+x^2}}$, $\partial_yP=\frac{xy}{\sqrt{1+y^2}}+\sqrt{1+x^2}$
+TD_Analyse_dans_RN_p56_L4.png	$\partial_yP=\frac{xy}{\sqrt{1+y^2}}+\sqrt{1+x^2}$
+TD_Analyse_dans_RN_p56_L5.png	$\partial_xQ=(1+\frac{x}{\sqrt{1+x^2}})(y+\sqrt{1+y^2})$
+TD_Analyse_dans_RN_p56_L6.png	$\partial_yQ=(x+\sqrt{1+x^2})(1+\frac{y}{\sqrt{1+y^2}})$
+TD_Analyse_dans_RN_p56_L8.png	$\det(J_f(x,y))=\partial_xP\partial_yQ-\partial_yP\partial_xQ$
+TD_Analyse_dans_RN_p57_L8.png	$\partial_xf+2x\partial_yf=0$
+TD_Analyse_dans_RN_p57_L9.png	$\varphi(u,v)=(u,v+u^2)=(x,y)$
+TD_Analyse_dans_RN_p57_L10.png	1. $\varphi$ est $\mathcal{C}^1$ et bijectif
+TD_Analyse_dans_RN_p57_L11.png	a. $\varphi$ est $\mathcal{C}^1$ sur $\mathbb{R}^2$ ssi chacune de ses applications composantes,
+TD_Analyse_dans_RN_p57_L12.png	$x(u,v)=u$ et $y(u,v)=v+u^2$, sont $\mathcal{C}^1$ sur $\mathbb{R}^2$
+TD_Analyse_dans_RN_p57_L13.png	Or $x(u,v)=u$ et $y(u,v)=v+u^2$ sont $\mathcal{C}^1$ sur $\mathbb{R}^2$ comme
+TD_Analyse_dans_RN_p57_L14.png	polynôme. Donc $\varphi$ est $\mathcal{C}^1$ sur $\mathbb{R}^2$.
+TD_Analyse_dans_RN_p57_L17.png	$\varphi^{-1}:\mathbb{R}^2\longrightarrow\mathbb{R}$
+TD_Analyse_dans_RN_p57_L18.png	$(x,y)\rightarrow(u,v)=\varphi^{-1}(x,y)=(x,y-x^2)$
+TD_Analyse_dans_RN_p57_L19.png	donc $\varphi$ realise bien une bijection de $\mathbb{R}^2\rightarrow\mathbb{R}^2$
+TD_Analyse_dans_RN_p57_L20.png	2. $\varphi^{-1}$ est $\mathcal{C}^1$ sur $\mathbb{R}^2$ ssi chacune de ses applications composantes,
+TD_Analyse_dans_RN_p57_L21.png	$u(x,y)=x$ et $v(x,y)=y-x^2$, sont $\mathcal{C}^1$ sur $\mathbb{R}^2$. Or elles
+TD_Analyse_dans_RN_p58_L1.png	3. $\varphi:\mathbb{R}^2\rightarrow\mathbb{R}^2$
+TD_Analyse_dans_RN_p58_L2.png	elle est : $*$ $\mathcal{C}^1$ sur $\mathbb{R}^2$
+TD_Analyse_dans_RN_p58_L3.png	$*$ bijective de $\mathbb{R}^2\rightarrow\mathbb{R}^2$
+TD_Analyse_dans_RN_p58_L4.png	$*$ $\varphi^{-1}$ est $\mathcal{C}^1$ sur $\mathbb{R}^2$
+TD_Analyse_dans_RN_p58_L5.png	donc $\varphi$ est $\mathcal{C}^1$-difféomorphe de $\mathbb{R}^2\rightarrow\mathbb{R}^2$
+TD_Analyse_dans_RN_p58_L6.png	4. a) On introduit $g=f\circ\varphi$
+TD_Analyse_dans_RN_p58_L7.png	$g(u,v)=(f\circ\varphi)(u,v)=f(\varphi(u,v))=f(u,v+u^2)$
+TD_Analyse_dans_RN_p58_L8.png	or $\varphi$ est $\mathcal{C}^1$-difféomorphe et $f$ est $\mathcal{C}^1$-difféomorphe de $\mathbb{R}^2\rightarrow\mathbb{R}^2$
+TD_Analyse_dans_RN_p58_L9.png	donc sur $\mathbb{R}^2$, ainsi $g$ est $\mathcal{C}^1$-difféomorphe sur $\mathbb{R}^2$.
+TD_Analyse_dans_RN_p58_L11.png	$\Rightarrow\partial_ug=\partial_xf+2u\partial_yf$
+TD_Analyse_dans_RN_p58_L12.png	Or $x=u$ donc $\partial_ug=0$.
+TD_Analyse_dans_RN_p58_L13.png	Cela signifie que $g$ ne dépend pas de $u$, donc $g(u,v)=h(v)$,
+TD_Analyse_dans_RN_p58_L14.png	pour une fonction $h$ de classe $\mathcal{C}^1$.
+TD_Analyse_dans_RN_p58_L15.png	Comme $g=f\circ\varphi$, on a $f(\varphi(u,v))=h(v)$.
+TD_Analyse_dans_RN_p58_L16.png	En posant $(x,y)=\varphi(u,v)$, on a $u=x$ et $v=y-x^2$, d'où
+TD_Analyse_dans_RN_p58_L17.png	$f(x,y)=h(y-x^2)$.
+TD_Analyse_dans_RN_p58_L18.png	$f(x,y)=h(y-x^2)$ est la forme générale des solutions de $E$.
