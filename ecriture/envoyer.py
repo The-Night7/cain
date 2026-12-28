@@ -60,6 +60,7 @@ def recuperer():
 
 
 def main():
+    if os.environ.get("CAIN_SANS_ENVOI"): return 0           # essais : rien n'est envoyé ni récupéré
     if "--recuperer" in sys.argv: return recuperer()
     etape = entete(CERVEAU) if os.path.exists(CERVEAU) else None
     if etape is None:

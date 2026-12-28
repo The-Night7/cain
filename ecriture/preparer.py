@@ -26,10 +26,10 @@ LIGNES = os.path.join(ICI, "lignes")
 DONNEES = os.path.join(ICI, "donnees")
 
 
-def controle():
-    tsv = os.path.join(ICI, "controle.tsv")
+def controle(nom_tsv="controle.tsv", nom_bin="controle.bin", quoi="lignes de contrôle"):
+    tsv = os.path.join(ICI, nom_tsv)
     os.makedirs(DONNEES, exist_ok=True)
-    sortie = os.path.join(DONNEES, "controle.bin")
+    sortie = os.path.join(DONNEES, nom_bin)
     n = manque = 0
     with open(sortie + ".tmp", "wb") as f, open(tsv, encoding="utf-8") as t:
         for ligne in t:
@@ -44,7 +44,7 @@ def controle():
             commun.ecrire(f, img, commun.encoder(commun.canonique(texte)))
             n += 1
     os.replace(sortie + ".tmp", sortie)
-    print(f"{n} lignes de contrôle prêtes dans {sortie}" +
+    print(f"{n} {quoi} prêtes dans {sortie}" +
           (f" ({manque} images absentes : lance d'abord ecriture/decouper.py sur tes copies)" if manque else ""),
           file=sys.stderr)
     return 0 if n else 1
@@ -104,6 +104,8 @@ def flux(fichiers):
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--controle"]:
         sys.exit(controle())
+    if sys.argv[1:2] == ["--transcrites"]:          # tes lignes transcrites (transcrites.tsv) : apprises avec le bon texte
+        sys.exit(controle("transcrites.tsv", "transcrites.bin", "lignes transcrites"))
     if sys.argv[1:2] == ["--vraies"]:
         sys.exit(vraies())
     if sys.argv[1:2] == ["--flux"] and len(sys.argv) > 2:

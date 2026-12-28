@@ -1,0 +1,68 @@
+AN-J01-A_p1_L1.png	1. Une norme s'annule en $(0,0)$
+AN-J01-A_p1_L3.png	2. Exercice 1 TD 1
+AN-J01-A_p1_L4.png	1. $\|x\|_1=\sum_{k=1}^{n}|x_k|=N_1(x)$
+AN-J01-A_p1_L5.png	Or en $x=0$, $\sum_{k=1}^{n}|x|=0$
+AN-J01-A_p1_L6.png	$N_1(\lambda x)=\sum_{k=1}^{n}|\lambda x_k|=|\lambda|\sum_{k=1}^{n}|x_k|$
+AN-J01-A_p1_L7.png	$N_1(x+y)=\sum_{k=1}^{n}|x+y|\le\sum_{k=1}^{n}|x|+|y|$
+AN-J01-A_p1_L8.png	$\le\sum_{k=1}^{n}|x|+\sum_{k=1}^{n}|y|$
+AN-J01-A_p1_L9.png	Donc $N_1$ est une norme car les 3 axiomes sont respectés.
+AN-J01-A_p1_L10.png	$\|x\|_\infty=\max_i(|x_i|)=N_\infty(x)$
+AN-J01-A_p1_L11.png	Or en $x=0$, $\max_i|x_i|=0$
+AN-J01-A_p1_L14.png	$\le\max_i|x_i|+\max_i|y_i|$
+AN-J01-A_p1_L15.png	On admet que $N_2(x)$ est une norme.
+AN-J01-A_p1_L16.png	2. Je sais que les deux membres sont $\ge0$ (car $\sqrt{\cdot}$)
+AN-J01-A_p1_L17.png	Je compare les carrés : $a+b\le a+2\sqrt{ab}+b$ vrai
+AN-J01-A_p1_L19.png	3. J'applique de même le carré :
+AN-J01-A_p2_L1.png	$\sum a_i\le\sum a_i+2\sum\sqrt{a_ia_j}$ vrai
+AN-J01-A_p2_L2.png	avec les termes $\ge0$ donc la racine carré est vraie
+AN-J01-A_p2_L3.png	4. $N_2(x)=\sqrt{\sum_{i=1}^{n}x_i^2}$ et $N_1(x)=\sum_{i=1}^{n}|x_i|$
+AN-J01-A_p2_L4.png	Donc si $a=x^2$ (possible car $\ge0$) avec l'inégalitée
+AN-J01-A_p2_L5.png	prouvée en 3.
+AN-J01-A_p2_L6.png	$\rightarrow\sqrt{\sum a_i}=\sqrt{\sum x_i^2}=N_2(x)$
+AN-J01-A_p2_L8.png	Nous avons donc $N_2(x)\le N_1(x)$
+AN-J01-A_p2_L9.png	5. $\cdot N_\infty(x)\le N_2(x)$ ?
+AN-J01-A_p2_L10.png	puisque les termes sont positifs (carré et val abs)
+AN-J01-A_p2_L12.png	maximum au carré inclus, donc $N_2(x)\ge N_\infty(x)$.
+AN-J01-A_p2_L13.png	$\cdot N_1(x)\le nN_\infty(x)$ ?
+AN-J01-A_p2_L14.png	Je sais que $N_\infty(x)$ est toujours le même et $\ge0$
+AN-J01-A_p2_L15.png	et que $|x_i|\le\|x\|_\infty$ de termes positifs
+AN-J01-A_p2_L17.png	Ainsi j'ai $N_\infty(x)\le N_2(x)\le N_1(x)\le nN_\infty(x)$.
+AN-J01-A_p2_L18.png	6. Par définition les trois normes étant mises en lien
+AN-J01-A_p2_L19.png	par une inégalité elles sont équivalentes.
+AN-J01-A_p3_L4.png	Exercice 2 TD1
+AN-J01-A_p3_L5.png	les $a_k$ doivent être des réels positifs non nuls
+AN-J01-A_p3_L6.png	fini en moins d'une heure
+AN-J02-A_p1_L1.png	1. Boule ouverte : $B(a,r)=\{x:\|x-a\|<r\}$
+AN-J02-A_p1_L2.png	Boule fermée : $\bar{B}(a,r)=\{x:\|x-a\|\le r\}$
+AN-J02-A_p1_L3.png	Sphère : $S(a,r)=\{x:\|x-a\|=r\}$
+AN-J02-A_p1_L5.png	Voisinage : $\exists r>0,B(a,r)\subset V$
+AN-J02-A_p1_L9.png	2. TD2 - ex1
+AN-J02-A_p1_L10.png	Je sais que $\|\cdot\|_1$ et $\|\cdot\|_2$ sont équivalentes, par conséquent
+AN-J02-A_p1_L12.png	1) Soit un point $x\in B_1(a,r)$ nous avons $\|x-a\|_1<r$ par définition.
+AN-J02-A_p1_L13.png	Donc $\|x-a\|_2\le\beta\|x-a\|_1<\beta r$
+AN-J02-A_p1_L14.png	$\Rightarrow\|x-a\|_2<\beta r$
+AN-J02-A_p1_L16.png	Donc $x\in B_2(a,\beta r)$, soit $B_1(a,r)\subset B_2(a,r')$
+AN-J02-A_p1_L17.png	2) On prend $x\in B_2(a,r_2)$, donc $\|x-a\|_2<r_2$
+AN-J02-A_p1_L18.png	$\alpha\|x-a\|_1\le\|x-a\|_2$
+AN-J02-A_p1_L19.png	$\Leftrightarrow\|x-a\|_1\le\frac{1}{\alpha}\|x-a\|_2<\frac{r_2}{\alpha}\Rightarrow\|x-a\|_1<\frac{r_2}{\alpha}$
+AN-J02-A_p2_L1.png	Soit $r_3=\frac{r_2}{\alpha}$, donc $B_2(a,r_2)\subset B_1(a,r_3)$.
+AN-J02-A_p2_L2.png	3) Je sais que $B_1(a,r)$ et $B_2(a,r_2)$ sont des ouverts
+AN-J02-A_p2_L3.png	(topologie) et qu'ils sont équivalents tels que
+AN-J02-A_p2_L4.png	$B_1(a,r)\subset B_2(a,r')$ et $B_2(a,r_2)\subset B_1(a,r_3)$.
+AN-J02-A_p2_L5.png	Par définition $B_1$ est un ouvert de $B_2$ et vice-versa.
+AN-J02-A_p2_L10.png	Soit $A\subset E$ un fermé tel que $E\setminus A$ est un ouvert.
+AN-J02-A_p2_L11.png	$A$ fermé pour $\|\cdot\|_1\Rightarrow E\setminus A$ ouvert pour $\|\cdot\|_1$.
+AN-J02-A_p2_L12.png	Donc d'après la question 3. $E\setminus A$ ouvert pour $\|\cdot\|_2$.
+AN-J02-A_p2_L13.png	Donc $A$ est fermé pour $\|\cdot\|_2$ la réciproque est symétrique
+AN-J02-A_p2_L14.png	Ex.3
+AN-J02-A_p2_L16.png	Soit $r>0$, prenons une boule de centre $0$ et rayon $\frac{r}{2}$
+AN-J02-A_p2_L18.png	$A^c=]-\infty,0[\cup]1,+\infty[$
+AN-J02-A_p3_L1.png	$C=[0,+\infty[$
+AN-J02-A_p3_L2.png	$B(0,\frac{r}{2})$ avec $r>0$ n'est pas incluse donc pas ouvert.
+AN-J02-A_p3_L3.png	$C^c=]-\infty,0[$ est un ouvert $\Rightarrow C$ est un fermé
+AN-J02-A_p3_L4.png	$D=]0,1[\cup\{2\}$ ni ouvert ni fermé (par coeur)
+AN-J02-A_p3_L5.png	$E=\mathbb{N}$ fermé (par déf)
+AN-J02-A_p3_L8.png	$B(p,r)=1<4$
+AN-J02-A_p3_L9.png	et la boule est incluse
+AN-J02-A_p3_L11.png	Soit $p>0$ un point de $G$ tel que $p=(1,1)$
+AN-J02-A_p3_L12.png	et $r>0$. $G$ fermé.

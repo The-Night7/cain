@@ -228,6 +228,31 @@ static void partager_controle(void) {
     nb_controle = garde;
 }
 
+// Tes autres lignes transcrites (ecriture/transcrites.tsv -> donnees/transcrites.bin) : apprises avec le bon texte
+#define FICHIER_TRANSCRITES "ecriture/donnees/transcrites.bin"
+static void charger_transcrites(void) {
+    struct stat st, sb;
+    if (stat("ecriture/transcrites.tsv", &st) == 0 && stat("ecriture/lignes", &sb) == 0 &&
+        (stat(FICHIER_TRANSCRITES, &sb) != 0 || sb.st_mtime < st.st_mtime))
+        if (system("python3 ecriture/preparer.py --transcrites") != 0) { /* on garde l'ancien fichier */ }
+    FILE *f = fopen(FICHIER_TRANSCRITES, "rb");
+    if (!f) return;
+    int cap = nb_transcrites + 1024;
+    Ligne *t = realloc(transcrites, sizeof(Ligne) * cap);
+    if (!t) { fclose(f); return; }
+    transcrites = t;
+    for (;;) {
+        if (nb_transcrites == cap) {
+            cap *= 2;
+            if (!(t = realloc(transcrites, sizeof(Ligne) * cap))) break;
+            transcrites = t;
+        }
+        if (!lire_ligne(f, &transcrites[nb_transcrites])) break;
+        nb_transcrites++;
+    }
+    fclose(f);
+}
+
 static Ligne *fabriquees = NULL;      // lignes fabriquées mises de côté (jamais apprises)
 static int nb_fabriquees = 0;
 
@@ -447,6 +472,7 @@ int entrainer_ecriture(double heures, const char *taille, int lot) {
     if (!r) return 1;
     charger_controle();
     partager_controle();
+    charger_transcrites();
     if (nb_transcrites) printf("%d de tes lignes transcrites pour apprendre ton écriture\n", nb_transcrites);
     if (nb_controle) printf("%d lignes de contrôle (jamais apprises, seulement pour mesurer)\n", nb_controle);
     else printf("Pas de lignes de contrôle : pas de mesure sur ton écriture (voir ecriture/preparer.py).\n");
@@ -497,7 +523,7 @@ int entrainer_ecriture(double heures, const char *taille, int lot) {
             // ton écriture avec le bon texte : 15 % des lignes
             if (nb_transcrites)
                 for (int b = 0; b < reserve; b++)
-                    if (rand() % 100 < 15) l[b] = transcrites[rand() % nb_transcrites];
+                    if (rand() % 100 < (nb_transcrites > 1000 ? 40 : nb_transcrites > 300 ? 25 : 15)) l[b] = transcrites[rand() % nb_transcrites];
             // auto-apprentissage : jusqu'à 30 % de vraies lignes, lues avec assurance
             if (nb_sures >= 20)
                 for (int b = 0; b < reserve; b++) {
