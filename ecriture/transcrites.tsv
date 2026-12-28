@@ -222,3 +222,196 @@ Cours_Magistral_Ch1_p8_L9.png	$=0$
 Cours_Magistral_Ch1_p8_L10.png	Def : On dit que $\sum_{n\in\mathbb{N}}u_n$ diverge grossièrement lorsque
 Cours_Magistral_Ch1_p8_L11.png	$(u_n)_{n\in\mathbb{N}}$ ne tend pas vers $0$.
 Cours_Magistral_Ch1_p8_L12.png	Exemple :
+Cours_Magistral_Ch1_p8_L13.png	* La série $\sum_{n\ge0}n$ diverge grossièrement.
+Cours_Magistral_Ch1_p8_L14.png	* Les séries géométriques $\sum_{n\ge0}q^n$ avec $|q|\ge$ DVG
+Cours_Magistral_Ch1_p8_L15.png	* La série harmonique $\sum_{n\ge1}\frac{1}{n}$ DV mais pas grossièrement
+Cours_Magistral_Ch1_p8_L16.png	Attention la CDT nécessaire n'est pas suffisant
+Cours_Magistral_Ch1_p8_L18.png	Structure algébrique
+Cours_Magistral_Ch1_p8_L19.png	Prop : Opération sur les séries numériques (cv)
+Cours_Magistral_Ch1_p8_L20.png	Soient $\sum_{n\in\mathbb{N}}u_n$, $\sum_{n\in\mathbb{N}}v_n$ et $\lambda\in\mathbb{K}$
+Cours_Magistral_Ch1_p9_L1.png	* Addition : $\sum_{n\in\mathbb{N}}u_n+\sum_{n\in\mathbb{N}}v_n=\sum_{n\in\mathbb{N}}(u_n+v_n)$
+Cours_Magistral_Ch1_p9_L2.png	* Produit externe : $x\sum_{n\in\mathbb{N}}u_n=\sum_{n\in\mathbb{N}}(xu_n)$
+Cours_Magistral_Ch1_p9_L3.png	* Produit interne (produit de Cauchy) :
+Cours_Magistral_Ch1_p9_L4.png	$(\sum_{n\in\mathbb{N}}u_n)\times(\sum_{n\in\mathbb{N}}v_n)=\sum_{n\in\mathbb{N}}w_n$ avec $\forall n\in\mathbb{N}$ $w_n=\sum_{k=0}^{n}u_kv_{n-k}$
+Cours_Magistral_Ch1_p9_L5.png	Th : Soient $\sum_{n\in\mathbb{N}}u_n$ et $\sum_{n\in\mathbb{N}}v_n$ deux séries numériques et $\lambda\in\mathbb{K}$
+Cours_Magistral_Ch1_p9_L6.png	Si $\sum_{n\in\mathbb{N}}u_n$ et $\sum_{n\in\mathbb{N}}v_n$ convergent alors la série $\sum_{n\in\mathbb{N}}(\lambda u_n+v_n)$ converge aussi.
+Cours_Magistral_Ch1_p9_L7.png	et $\sum_{n=0}^{+\infty}(\lambda u_n+v_n)=\lambda\sum_{n=0}^{+\infty}u_n+\sum_{n=0}^{+\infty}v_n$
+Cours_Magistral_Ch1_p9_L8.png	Nature d'une addition de série :
+Cours_Magistral_Ch1_p9_L9.png	+ cv dv
+Cours_Magistral_Ch1_p9_L11.png	Exemple :
+Cours_Magistral_Ch1_p9_L12.png	$\sum_{n\in\mathbb{N}}1$ dv $\sum_{n\in\mathbb{N}}(-1)$ dv
+Cours_Magistral_Ch1_p9_L13.png	$\sum_{n\in\mathbb{N}}((-1)+1)=\sum_{n\in\mathbb{N}}0$ cv (série nulle)
+Cours_Magistral_Ch1_p9_L14.png	Propriété : Si $\sum_{n\in\mathbb{N}}u_n$ cv et $\forall n\in\mathbb{N}$ $u_n\ge0$ alors $\sum_{n=0}^{+\infty}u_n\ge0$
+Cours_Magistral_Ch1_p9_L15.png	Propriété : Si $\sum_{n\in\mathbb{N}}u_n$ et $\sum_{n\in\mathbb{N}}v_n$ cv et $\forall n\in\mathbb{N}$ $u_n\le v_n$ alors $\sum_{n=0}^{+\infty}u_n\le\sum_{n=0}^{+\infty}v_n$
+Cours_Magistral_Ch1_p9_L16.png	Propriété :
+Cours_Magistral_Ch1_p10_L1.png	II Séries numériques à termes positifs (SNTP)
+Cours_Magistral_Ch1_p10_L2.png	1) Lemme fondamental
+Cours_Magistral_Ch1_p10_L4.png	Soit $\sum_{n\in\mathbb{N}}u_n$ est une sntp alors sa suite de sommes partielles
+Cours_Magistral_Ch1_p10_L5.png	$(S_n)$ est une suite croissante.
+Cours_Magistral_Ch1_p10_L7.png	Preuve : $\forall n\in\mathbb{N}$, $S_{n+1}-S_n=\sum_{k=0}^{n+1}u_k-\sum_{k=0}^{n}u_k=u_{n+1}\ge0$
+Cours_Magistral_Ch1_p10_L8.png	(donc $(S_n)$ est croissante)
+Cours_Magistral_Ch1_p10_L9.png	Théorème :
+Cours_Magistral_Ch1_p10_L10.png	Soit $\sum_{n\in\mathbb{N}}u_n$ une sntp.
+Cours_Magistral_Ch1_p10_L11.png	$\sum_{n\in\mathbb{N}}u_n$ cv ssi la suite des sommes partielles est majorée.
+Cours_Magistral_Ch1_p10_L12.png	ssi $\exists M>0$ tq $\forall n\in\mathbb{N}$ $\sum_{k=0}^{n}u_k\le M$
+Cours_Magistral_Ch1_p10_L13.png	Preuve :
+Cours_Magistral_Ch1_p10_L14.png	$\Rightarrow$ Si $\sum_{n\in\mathbb{N}}u_n$ cv alors la suite $(S_n)$ converge donc elle
+Cours_Magistral_Ch1_p10_L15.png	est bornée.
+Cours_Magistral_Ch1_p10_L16.png	$\Leftarrow$ Si $(S_n)$ est majorée et croissante (car $\sum_{n\in\mathbb{N}}$ suite,
+Cours_Magistral_Ch1_p11_L2.png	* Soit $\sum_{n\in\mathbb{N}}u_n$ cv, alors $\forall n\in\mathbb{N}$ $S_n=\sum_{k=0}^{n}u_n\le\sum_{n=0}^{+\infty}u_n$.
+Cours_Magistral_Ch1_p11_L3.png	* Soit $\sum_{n\in\mathbb{N}}u_n$ dv, alors $\lim_{n\rightarrow+\infty}S_n=+\infty$.
+Cours_Magistral_Ch1_p11_L6.png	Théorème : Soient $\sum u_n$ et $\sum v_n$ deux sntp.
+Cours_Magistral_Ch1_p11_L7.png	Si * $u_n\le v_n$ $\forall n\in\mathbb{N}$ (ou $\exists n_0\in\mathbb{N}/\forall n\ge n_0$)
+Cours_Magistral_Ch1_p11_L8.png	* $\sum v_n$ cv
+Cours_Magistral_Ch1_p11_L10.png	Corollaire : Soient $\sum u_n$ et $\sum v_n$ deux sntp
+Cours_Magistral_Ch1_p11_L11.png	* Si $u_n=O(v_n)$ et $\sum v_n$ cv alors $\sum u_n$ cv
+Cours_Magistral_Ch1_p11_L12.png	* Si $u_n=o(v_n)$ et $\sum v_n$ cv alors $\sum u_n$ cv
+Cours_Magistral_Ch1_p11_L13.png	Preuve : Si $\forall k\in\mathbb{N}$, $u_k\le v_k$ alors on peut sommer :
+Cours_Magistral_Ch1_p11_L14.png	$\forall n\in\mathbb{N}$ $\sum_{k=0}^{n}u_k\le\sum_{k=0}^{n}v_k$
+Cours_Magistral_Ch1_p11_L15.png	De plus $\sum v_n$ cv donc $\forall n\in\mathbb{N}$
+Cours_Magistral_Ch1_p11_L16.png	$\sum_{k=0}^{n}v_k\le\sum_{n=0}^{+\infty}v_n=S$
+Cours_Magistral_Ch1_p11_L17.png	Ainsi, $\forall n\in\mathbb{N}$ $\sum_{k=0}^{n}u_k\le S$
+Cours_Magistral_Ch1_p11_L18.png	Par le lemme fondamental des sntp, $\sum u_n$ cv.
+Cours_Magistral_Ch1_p12_L1.png	3) Théorème de Minoration
+Cours_Magistral_Ch1_p12_L2.png	Théorème : Soient $\sum u_n$ et $\sum v_n$ deux sntp.
+Cours_Magistral_Ch1_p12_L3.png	Si * $u_n\ge v_n$ $\forall n\in\mathbb{N}$
+Cours_Magistral_Ch1_p12_L6.png	Alors $\sum u_n$ dv
+Cours_Magistral_Ch1_p12_L7.png	Corollaire : Soient $\sum u_n$ et $\sum v_n$ deux sntp.
+Cours_Magistral_Ch1_p12_L8.png	* Si $v_n=O(u_n)$ et $\sum v_n$ dv alors $\sum u_n$ dv
+Cours_Magistral_Ch1_p12_L9.png	* Si $v_n=o(u_n)$ et $\sum v_n$ dv alors $\sum u_n$ dv
+Cours_Magistral_Ch1_p12_L11.png	$\forall n\in\mathbb{N}$ $\sum_{k=0}^{n}u_k\ge\sum_{k=0}^{n}v_k$.
+Cours_Magistral_Ch1_p12_L12.png	Si $\sum v_n$ DV alors $\lim_{n\rightarrow+\infty}\sum_{k=0}^{n}v_k=+\infty$ (car sntp)
+Cours_Magistral_Ch1_p12_L13.png	En passant à la limite on en déduit que $\lim_{n\rightarrow+\infty}\sum_{k=0}^{n}u_k=+\infty$
+Cours_Magistral_Ch1_p12_L14.png	donc $\sum_{n\in\mathbb{N}}u_n$ DV.
+Cours_Magistral_Ch1_p12_L15.png	4) Théorème d'équivalence
+Cours_Magistral_Ch1_p12_L16.png	Théorème : Soient $\sum u_n$ et $\sum v_n$ deux séries numériques.
+Cours_Magistral_Ch1_p12_L17.png	Si * $u_n\sim_{n\rightarrow+\infty}v_n$
+Cours_Magistral_Ch1_p12_L18.png	* $(v_n)$ est de signe constant à partir d'un certain rang
+Cours_Magistral_Ch1_p12_L19.png	Alors $\sum u_n$ et $\sum v_n$ ont la même nature.
+Cours_Magistral_Ch1_p12_L20.png	$(u_n)$ est de signe constant
+Cours_Magistral_Ch1_p12_L21.png	Preuve :
+Cours_Magistral_Ch1_p13_L10.png	Propriété : Soient $\sum u_n$ et $\sum v_n$ tq
+Cours_Magistral_Ch1_p13_L11.png	Si * $u_n\sim_{n\rightarrow+\infty}v_n$
+Cours_Magistral_Ch1_p13_L12.png	* $(v_n)$ est de signe constant à partir d'un certain rang
+Cours_Magistral_Ch1_p13_L13.png	Alors :
+Cours_Magistral_Ch1_p13_L15.png	5) Séries de référence
+Cours_Magistral_Ch1_p13_L16.png	* Séries géométriques
+Cours_Magistral_Ch1_p13_L17.png	Def : On appelle géométrique les séries $\sum u_n$ de termes
+Cours_Magistral_Ch1_p13_L18.png	générale $u_n=z^n$. $z\in\mathbb{C}$
+Cours_Magistral_Ch1_p13_L19.png	Prop : Une série géométriques converge ssi $|z|<1$
+Cours_Magistral_Ch1_p13_L20.png	* Séries de Riemann
+Cours_Magistral_Ch1_p13_L21.png	Déf : On appelle série de Riemann les séries $\sum_{n\ge1}u_n$ de terme
+Cours_Magistral_Ch1_p13_L22.png	général : $\forall n\ge1$ $u_n=\frac{1}{n^\alpha}$, $\alpha\in\mathbb{R}$.
+Cours_Magistral_Ch1_p14_L1.png	Théorème : Une série de Riemann $\sum_{n\ge1}\frac{1}{n^\alpha}$ converge si et
+Cours_Magistral_Ch1_p14_L2.png	seulement si $\alpha>1$.
+Cours_Magistral_Ch1_p14_L15.png	Théorème : La série de Bertrand $\sum\frac{1}{n^\alpha(\ln(n))^\beta}$ converge
+Cours_Magistral_Ch1_p14_L16.png	ssi $\alpha>1,\forall\beta\in\mathbb{R}$ ou $\alpha=1$ et $\beta>1$
+Cours_Magistral_Ch1_p15_L1.png	6) Règles de convergence
+Cours_Magistral_Ch1_p15_L4.png	. Si $\lim_{n\rightarrow+\infty}|\frac{u_{n+1}}{u_n}|=l<1$ alors $\sum u_n$ cv
+Cours_Magistral_Ch1_p15_L5.png	. Si $\lim_{n\rightarrow+\infty}|\frac{u_{n+1}}{u_n}|=l>1$ alors $\sum u_n$ dv
+Cours_Magistral_Ch1_p15_L6.png	. Si $\lim_{n\rightarrow+\infty}|\frac{u_{n+1}}{u_n}|=1$ on ne peut rien dire
+Cours_Magistral_Ch1_p15_L9.png	* Cas $l<1$ :
+Cours_Magistral_Ch1_p15_L11.png	termes $l-\varepsilon<|\frac{u_{n+1}}{u_n}|<l+\varepsilon$
+Cours_Magistral_Ch1_p15_L13.png	On montre par récurrence que $\forall n\in\mathbb{N}$, $u_{n+1}\le(\frac{l+1}{2})^{n-N}u_N$
+Cours_Magistral_Ch1_p16_L1.png	* Cas $l>1$ :
+Cours_Magistral_Ch1_p16_L2.png	Par hypothèse, $\lim_{n\rightarrow+\infty}(\frac{u_{n+1}}{u_n})=l$ donc $\forall\varepsilon>0$ $\exists N\in\mathbb{N}$, $\forall n\ge N$
+Cours_Magistral_Ch1_p16_L3.png	$l-\varepsilon<|\frac{u_{n+1}}{u_n}|<l+\varepsilon$
+Cours_Magistral_Ch1_p16_L4.png	On prend $\varepsilon=\frac{l-1}{2}>0$ et on a $\exists N\in\mathbb{N}$, $\forall n\ge N$ $l-(\frac{l-1}{2})<\frac{u_{n+1}}{u_n}$
+Cours_Magistral_Ch1_p16_L5.png	où $\frac{l+1}{2}>1$ car $l>1$
+Cours_Magistral_Ch1_p16_L6.png	On montre par récurrence que $\forall n\ge N$, $u_{n+1}>(\frac{l+1}{2})^{n-N}u_N$ et on
+Cours_Magistral_Ch1_p16_L7.png	reconnait la série géométrique $\sum_{n\ge N}(\frac{l+1}{2})^{n-N}u_n$ qui diverge car
+Cours_Magistral_Ch1_p16_L8.png	Donc par le théorème de minoration, $\sum u_n$ dv.
+Cours_Magistral_Ch1_p16_L9.png	* Cas $l=+\infty$ :
+Cours_Magistral_Ch1_p16_L10.png	Par hypothèse, $\lim_{n\rightarrow+\infty}|\frac{u_{n+1}}{u_n}|=+\infty$ donc $\forall M>0$ $\exists N\in\mathbb{N}$
+Cours_Magistral_Ch1_p16_L11.png	tq $\forall n\ge N$, $|\frac{u_{n+1}}{u_n}|>M$.
+Cours_Magistral_Ch1_p16_L12.png	Prenons $M=2$, on a donc $\exists N\in\mathbb{N}/\forall n\ge N$ $u_{n+1}>2u_n$.
+Cours_Magistral_Ch1_p16_L13.png	On en déduit par récurrence que $u_{n+1}\ge2^{n-N}u_n$ etc
+Cours_Magistral_Ch1_p16_L14.png	Exemple :
+Cours_Magistral_Ch1_p16_L15.png	a) $\sum_{n\ge0}u_n$ avec $u_n=\frac{n+2}{n!}$
+Cours_Magistral_Ch1_p16_L17.png	$\lim_{n\rightarrow+\infty}|\frac{u_{n+1}}{u_n}|=\lim_{n\rightarrow+\infty}\frac{\frac{n+3}{(n+1)!}}{\frac{n+2}{n!}}=\lim_{n\rightarrow+\infty}\frac{n+3}{n+2}\times\frac{n!}{(n+1)!}=\lim_{n\rightarrow+\infty}(\frac{n+3}{n+2})\times\frac{1}{n+1}$
+Cours_Magistral_Ch1_p16_L18.png	$=0<1$
+Cours_Magistral_Ch1_p16_L19.png	Donc car la Règle de d'Alembert $\sum u_n$ cv.
+Cours_Magistral_Ch1_p17_L20.png	*) Séries de Riemann $\sum_{n\ge1}\frac{1}{n^\alpha}$, $\alpha\in\mathbb{R}$
+Cours_Magistral_Ch1_p17_L21.png	On a $\lim_{n\rightarrow+\infty}\sqrt[n]{\frac{1}{n^\alpha}}=\lim n^{-\frac{\alpha}{n}}=\lim_{n\rightarrow+\infty}e^{-\frac{\alpha}{n}\ln(n)}=1$
+Cours_Magistral_Ch1_p17_L23.png	on ne peut pas conclure par la règle de Cauchy.
+Cours_Magistral_Ch1_p17_L24.png	Comparaison de deux règles
+Cours_Magistral_Ch1_p17_L25.png	Lemme : Soit $\sum u_n$ une SNTP avec $u_n\neq0$ $\forall n\in\mathbb{N}$
+Cours_Magistral_Ch1_p18_L1.png	Si $\lim_{n\rightarrow+\infty}|\frac{u_{n+1}}{u_n}|=l$ alors $\lim_{n\rightarrow+\infty}\sqrt[n]{|u_n|}=l$ (la réciproque et fausse)
+Cours_Magistral_Ch1_p18_L2.png	Exemple : $\sum u_n$ avec $u_n$
+Cours_Magistral_Ch1_p18_L17.png	III Séries numériques à termes quelconque
+Cours_Magistral_Ch1_p18_L19.png	On considère une série numérique $\sum u_n$ avec $u_n\in\mathbb{R}$ $\forall n\in\mathbb{N}$
+Cours_Magistral_Ch1_p18_L20.png	1) Convergence absolue et semi convergence
+Cours_Magistral_Ch1_p19_L1.png	Def : On dit qu'une série $\sum_{n\in\mathbb{N}}u_n$ converge absolument (CVA)
+Cours_Magistral_Ch1_p19_L2.png	si $\sum_{n\in\mathbb{N}}|u_n|$ converge.
+Cours_Magistral_Ch1_p19_L3.png	Prop : Si $\sum u_n$ converge absolument alors elle converge.
+Cours_Magistral_Ch1_p19_L7.png	Thm des suites adjacentes
+Cours_Magistral_Ch1_p19_L10.png	On considère les sous suites $(S_{2n})_{n\ge1}$ et $(S_{2n+1})_{n\ge0}$
+Cours_Magistral_Ch1_p19_L11.png	Mq elles sont adjacentes :
+Cours_Magistral_Ch1_p19_L14.png	$=\frac{-1}{2n+1}+\frac{1}{2n+2}<0$ car $\frac{1}{2n+1}>\frac{1}{2n+2}$
+Cours_Magistral_Ch1_p20_L1.png	donc $(S_{2n})$ est décroissante.
+Cours_Magistral_Ch1_p21_L1.png	III Séries numériques à termes quelconques
+Cours_Magistral_Ch1_p21_L2.png	1) Convergence abs et semi-convergence
+Cours_Magistral_Ch1_p21_L3.png	Def : On dit que $\sum|u_n|$ converge abs si $\sum|u_n|$ converge
+Cours_Magistral_Ch1_p21_L4.png	Prop : Si $\sum u_n$ cva alors $\sum u_n$ cv
+Cours_Magistral_Ch1_p21_L5.png	Exemple : $\sum_{n\ge1}\frac{(-1)^n}{n}$ cv mais ne cva pas
+Cours_Magistral_Ch1_p21_L6.png	Def : On dit qu'une série numérique $\sum u_n$ et semi convergente
+Cours_Magistral_Ch1_p21_L7.png	si elle converge mais ne converge pas absolument.
+Cours_Magistral_Ch1_p21_L8.png	Exemple : $\sum_{n\ge1}\frac{(-1)^n}{n}$ est semi-convergente.
+Cours_Magistral_Ch1_p21_L9.png	Prop : L'ensemble de séries absolument convergentes forme un
+Cours_Magistral_Ch1_p21_L11.png	convergentes)
+Cours_Magistral_Ch1_p21_L12.png	Prop : Soient $\sum u_n$ et $\sum v_n$ deux séries numériques
+Cours_Magistral_Ch1_p21_L13.png	Si * $\sum u_n$ et $\sum v_n$ converges.
+Cours_Magistral_Ch1_p21_L14.png	* Au moins l'une des deux converge absolument
+Cours_Magistral_Ch1_p21_L15.png	Alors le produit de Cauchy $\sum w_n$ converge (avec $w_n=\sum_{k=0}^{n}u_kv_{n-k}$)
+Cours_Magistral_Ch1_p21_L16.png	et $\sum_{n=0}^{+\infty}w_n=(\sum u_n)\times(\sum v_n)$
+Cours_Magistral_Ch1_p21_L17.png	Preuve : Admis
+Cours_Magistral_Ch1_p21_L18.png	2) Etude de convergence absolue
+Cours_Magistral_Ch1_p21_L19.png	Etudier le converge absolue d'une série numérique à termes
+Cours_Magistral_Ch1_p21_L20.png	quelconques $\sum u_n$ revient à étudier la convergence de la
+Cours_Magistral_Ch1_p21_L21.png	série à termes positifs $\sum|u_n|$
+Cours_Magistral_Ch1_p22_L1.png	Outils d'étude :
+Cours_Magistral_Ch1_p22_L2.png	* Théorèmes de comparaison ($|u_n|<v_n$ ou $|u_n|\sim_{n\rightarrow+\infty}v_n$ ...)
+Cours_Magistral_Ch1_p22_L3.png	* Lemme de Riemann ($\lim_{n\rightarrow+\infty}n^\alpha|u_n|$)
+Cours_Magistral_Ch1_p22_L4.png	* Règle de d'Alembert et Cauchy
+Cours_Magistral_Ch1_p22_L5.png	Remarque : Soit $\sum u_n$ une série num.
+Cours_Magistral_Ch1_p22_L6.png	Si $\lim|\frac{u_{n+1}}{u_n}|=l<1$
+Cours_Magistral_Ch1_p22_L7.png	alors par la règle de d'Alembert $\sum u_n$ cv abs
+Cours_Magistral_Ch1_p22_L8.png	3) Etude de la semi-convergence
+Cours_Magistral_Ch1_p22_L9.png	Def : On dit qu'une série $\sum u_n$ est alternée s'il existe
+Cours_Magistral_Ch1_p22_L10.png	$n_0\in\mathbb{N}$ tel que $\forall n\ge n_0$ $u_n=(-1)^n|u_n|$ ou $u_n=(-1)^{n+1}|u_n|$
+Cours_Magistral_Ch1_p22_L11.png	Théorème (Théorème Spécial des Séries Alternées TSSA) :
+Cours_Magistral_Ch1_p22_L12.png	Soit $\sum u_n$ une série alternée.
+Cours_Magistral_Ch1_p22_L13.png	Si * $(|u_n|)_{n\in\mathbb{N}}$ est décroissante.
+Cours_Magistral_Ch1_p22_L14.png	* $\lim u_n=0$
+Cours_Magistral_Ch1_p22_L16.png	Dans ce cas (si $\sum u_n$ cv) on a :
+Cours_Magistral_Ch1_p22_L17.png	* $\forall n\in\mathbb{N}$ : $R_n$ est de même signe que $u_{n+1}$
+Cours_Magistral_Ch1_p22_L18.png	* $\forall n\in\mathbb{N}$ : $|R_n|\le|u_{n+1}|$
+Cours_Magistral_Ch1_p22_L19.png	($R_n$ reste de rayon $n$ : $R_n=\sum_{k=n+1}^{+\infty}u_k$)
+Cours_Magistral_Ch1_p23_L1.png	Preuve : On note $(S_n)$ la suite des sommes partielles :
+Cours_Magistral_Ch1_p23_L2.png	$S_n=\sum_{k=0}^{n}u_k$.
+Cours_Magistral_Ch1_p23_L3.png	On va montrer que les sous suites $(S_{2n})$ et $(S_{2n+1})$ sont
+Cours_Magistral_Ch1_p23_L4.png	adjacentes : Dans le cas où $\forall n\in\mathbb{N}$, $u_n=(-1)^n|u_n|$
+Cours_Magistral_Ch1_p23_L5.png	(le cas où $u_n=(-1)^{n+1}|u_n|$ ou le cas où l'alternance
+Cours_Magistral_Ch1_p23_L6.png	commence à un rang $n_0$ sont similaire)
+Cours_Magistral_Ch1_p23_L7.png	* Monotonie de $(S_{2n})$ :
+Cours_Magistral_Ch1_p23_L8.png	$\forall n\in\mathbb{N}$, $S_{2(n+1)}-S_{2n}=\sum_{k=0}^{2n+2}u_k-\sum_{k=0}^{2n}u_k=u_{2n+1}+u_{2n+2}$
+Cours_Magistral_Ch1_p23_L9.png	On sait que $u_{2n+1}\le0$ et $u_{2n+2}\ge0$ et que $(|u_n|)$ est
+Cours_Magistral_Ch1_p23_L11.png	donc $S_{2n+2}-S_{2n}=-|u_{2n+1}|+|u_{2n+2}|\le0$
+Cours_Magistral_Ch1_p23_L12.png	ainsi $(S_{2n})$ est décroissante.
+Cours_Magistral_Ch1_p23_L14.png	$\forall n\in\mathbb{N}$, $S_{2(n+1)+1}-S_{2n+1}=\sum_{k=0}^{2n+3}u_k-\sum_{k=0}^{2n+1}u_k=u_{2n+2}+u_{2n+3}$
+Cours_Magistral_Ch1_p23_L15.png	où $u_{2n+2}\ge0$, $u_{2n+3}\le0$ et $|u_{2n+3}|\le|u_{2n+2}|$
+Cours_Magistral_Ch1_p23_L17.png	ainsi $(S_{2n+1})$ est croissante.
+Cours_Magistral_Ch1_p23_L18.png	* $\lim_{n\rightarrow+\infty}(S_{2n+1}-S_{2n})=\lim_{n\rightarrow+\infty}u_{2n+1}=0$
+Cours_Magistral_Ch1_p23_L19.png	Conclusion : $(S_{2n})$ et $(S_{2n+1})$ sont adjacentes donc elle converge
+Cours_Magistral_Ch1_p23_L20.png	et ont la même limite $S\in\mathbb{R}$.
+Cours_Magistral_Ch1_p23_L21.png	Comme $\mathbb{N}=\{2n,n\in\mathbb{N}\}\cup\{2n+1,n\in\mathbb{N}\}$ on conclut que
+Cours_Magistral_Ch1_p24_L1.png	$(S_n)$ converge donc $(u_n)$ converge.
+Cours_Magistral_Ch1_p24_L2.png	Estimation du reste $R_n$ :
+Cours_Magistral_Ch1_p24_L3.png	Par monotonie on sait que $\forall n\in\mathbb{N}$ $S_{2n+1}\le S\le S_{2n}$
+Cours_Magistral_Ch1_p24_L4.png	par conséquent $\forall n\in\mathbb{N}$ :
+Cours_Magistral_Ch1_p24_L6.png	* $R_{2n+1}=S-S_{2n+1}\ge0$ et on a $u_{2n+2}\ge0$ car $2n+2$ est pair
+Cours_Magistral_Ch1_p24_L7.png	donc on a bien $R_n$ du même signe que $u_{n+1}$.
+Cours_Magistral_Ch1_p24_L8.png	De plus, toujours en utilisant l'encadrement $S_{2n+1}\le S\le S_{2n}$ :
+Cours_Magistral_Ch1_p24_L12.png	numériques de la forme $\sum\frac{(-1)^n}{n^\alpha}$ avec $\alpha\in\mathbb{R}$.
+Cours_Magistral_Ch1_p24_L13.png	Théorème : Une série de Riemann alternée converge
+Cours_Magistral_Ch1_p24_L14.png	ssi $\alpha>1$.
