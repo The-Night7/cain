@@ -442,6 +442,7 @@ int entrainer_ecriture(double heures, const char *taille, int lot) {
     setvbuf(stdout, NULL, _IOLBF, 0);   // chaque ligne affichée tout de suite, même redirigée vers un fichier
     if (charger_alphabet()) return 1;
     mkdir("cerveau", 0755);
+    if (system("python3 ecriture/envoyer.py --recuperer") != 0) { /* jamais bloquant */ }   // cerveau le plus avancé (PC ou serveur)
     Reseau *r = ouvrir(taille);
     if (!r) return 1;
     charger_controle();
