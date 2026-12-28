@@ -2080,3 +2080,91 @@ TD_Analyse_dans_RN_p10_L6.png	$=\sqrt{|y-x|}$
 TD_Analyse_dans_RN_p10_L7.png	$=d_2(y,x)$
 TD_Analyse_dans_RN_p10_L9.png	$\le(|x|-|y|)^2$
 TD_Analyse_dans_RN_p10_L10.png	$\le|x|^2+|y|^2-2|x||y|$
+TD_Analyse_dans_RN_p10_L11.png	$\le|x|^2+|y|^2$
+TD_Analyse_dans_RN_p10_L13.png	$|x-y|\le|x-z|+|z-y|$. On prend la racine carrée
+TD_Analyse_dans_RN_p10_L14.png	des deux côtés (fonction croissante) :
+TD_Analyse_dans_RN_p10_L15.png	$\sqrt{|x-y|}\le\sqrt{|x-z|+|z-y|}\le\sqrt{|x-z|}+\sqrt{|z-y|}$
+TD_Analyse_dans_RN_p10_L16.png	$\sqrt{|x-y|}\le\sqrt{|x-z|}+\sqrt{|z-y|}$
+TD_Analyse_dans_RN_p10_L18.png	norme ?
+TD_Analyse_dans_RN_p10_L19.png	On teste l'homogénéité :
+TD_Analyse_dans_RN_p10_L20.png	$d_2(\lambda x,\lambda y)=\sqrt{|\lambda x-\lambda y|}=\sqrt{|\lambda||x-y|}=\sqrt{|\lambda|}\sqrt{|x-y|}=\sqrt{|\lambda|}d_2(\lambda x,\lambda y)$
+TD_Analyse_dans_RN_p11_L1.png	or pour que ce soit une norme il faudrait $|\lambda|d_2(\lambda x,\lambda y)$
+TD_Analyse_dans_RN_p11_L2.png	or nous n'avons pas ça donc ce n'est pas associé à une norme.
+TD_Analyse_dans_RN_p11_L3.png	$d_3$ : $(x,y)\longrightarrow d_3(x,y)=|x^2-y^2|$
+TD_Analyse_dans_RN_p11_L4.png	1. $\forall(x,y)\in\mathbb{R}^2$, $d_3(x,y)=0\Leftrightarrow|x^2-y^2|=0$
+TD_Analyse_dans_RN_p11_L5.png	$|x^2|-|y^2|=0$
+TD_Analyse_dans_RN_p11_L6.png	$|x^2|=|y^2|$
+TD_Analyse_dans_RN_p11_L8.png	prenons $x=1$ et $y=-1$ : $d_3(x,y)=0$ mais $x\neq y$.
+TD_Analyse_dans_RN_p11_L9.png	$d_4$ : $(x,y)\longrightarrow d_4(x,y)=|x-2y|$
+TD_Analyse_dans_RN_p11_L10.png	1. $\forall(x,y)\in\mathbb{R}^2$, $d_4(x,y)=0\Leftrightarrow|x-2y|=0$
+TD_Analyse_dans_RN_p11_L11.png	$\Leftrightarrow x=+2y$
+TD_Analyse_dans_RN_p11_L12.png	$x\neq y$ donc $d_4$ n'est pas une distance.
+TD_Analyse_dans_RN_p11_L13.png	$d_5$ : $(x,y)\rightarrow d_5(x,y)=|x^3-y^3|$
+TD_Analyse_dans_RN_p11_L14.png	1. $\forall(x,y)\in\mathbb{R}^2$, $d_5(x,y)=0\Leftrightarrow|x^3-y^3|=0$
+TD_Analyse_dans_RN_p11_L15.png	$\Leftrightarrow x^3-y^3=0$
+TD_Analyse_dans_RN_p11_L16.png	$\Leftrightarrow x^3=y^3\Leftrightarrow x=y$
+TD_Analyse_dans_RN_p11_L17.png	2. $\forall(x,y)\in\mathbb{R}^2$, $d_5(x,y)=|x^3-y^3|=|y^3-x^3|=d_5(y,x)$
+TD_Analyse_dans_RN_p11_L19.png	C'est à dire : $|x^3-y^3|\le|x^3-z^3|+|z^3-y^3|$
+TD_Analyse_dans_RN_p11_L20.png	Posons $a=x^3$, $b=y^3$, $c=z^3$.
+TD_Analyse_dans_RN_p12_L1.png	Or nous savons l'inégalité correcte pour 3 réels quelconque.
+TD_Analyse_dans_RN_p12_L2.png	$3/3$
+TD_Analyse_dans_RN_p13_L7.png	$A\subset E$ ouvert si : $\forall\lambda\in A$ $\exists r>0$ $B(a,r)\subset A$
+TD_Analyse_dans_RN_p13_L8.png	$A\subset E$ fermé si : $\forall\lambda\in A^c$ $\exists r>0$ $B(a,r)\subset A^c\Rightarrow A^c$ ouvert
+TD_Analyse_dans_RN_p13_L9.png	1. Soit une boule fermée $\overline{B}(a,r)=\{x|\|x-a\|\le r\}$
+TD_Analyse_dans_RN_p13_L10.png	Prenons le point sur la ligne $\|x-a\|=r$. Il est bien
+TD_Analyse_dans_RN_p13_L11.png	dans la boule fermée.
+TD_Analyse_dans_RN_p13_L12.png	Maintenant, soit $\varepsilon$ le rayon de la marge autour de $x$ :
+TD_Analyse_dans_RN_p13_L13.png	$y=x+\frac{\varepsilon}{2r}(x-a)$
+TD_Analyse_dans_RN_p13_L14.png	1) on vérifie que $y$ est près de $x$ : $\|y-x\|=\frac{\varepsilon}{2}<\varepsilon$.
+TD_Analyse_dans_RN_p13_L15.png	2) $y$ est bien hors du disque (on calcule $\|y-a\|=r+\frac{\varepsilon}{2}$),
+TD_Analyse_dans_RN_p13_L16.png	plus grand que $r$. Les deux calculs se font avec les règles
+TD_Analyse_dans_RN_p13_L17.png	de base des normes $\|\lambda u\|=|\lambda|\|u\|$
+TD_Analyse_dans_RN_p13_L18.png	Conclusion : aussi petit que soit $\varepsilon$, on trouve toujours un point
+TD_Analyse_dans_RN_p13_L19.png	qui sort du disque. Le point $x$ n'est donc jamais tranquille.
+TD_Analyse_dans_RN_p13_L20.png	La boule fermée n'est pas ouverte.
+TD_Analyse_dans_RN_p14_L1.png	2. On prend $x$ sur le bord $(\|x-a\|=r)$ cette fois il n'est
+TD_Analyse_dans_RN_p14_L2.png	PAS dans la boule ouverte (le bord est exclu), donc
+TD_Analyse_dans_RN_p14_L3.png	il est dans l'extérieur.
+TD_Analyse_dans_RN_p14_L4.png	On recule $x$ d'un petit pas, vers $a$ cette fois :
+TD_Analyse_dans_RN_p14_L5.png	$y=x-\frac{\varepsilon}{2r}(x-a)$
+TD_Analyse_dans_RN_p14_L6.png	Ce point $y$ est tout proche de $x$, mais il est maintenant
+TD_Analyse_dans_RN_p14_L7.png	dans la boule ouverte $(\|y-a\|=r-\frac{\varepsilon}{2}<r)$
+TD_Analyse_dans_RN_p14_L8.png	Conclusion : le point $x$, à l'extérieur, n'est jamais
+TD_Analyse_dans_RN_p14_L9.png	tranquille lui non plus, un petit pas suffit à retomber
+TD_Analyse_dans_RN_p14_L10.png	dedans. Donc l'extérieur n'est pas ouvert, donc la boule
+TD_Analyse_dans_RN_p14_L11.png	ouverte n'est pas fermée.
+TD_Analyse_dans_RN_p14_L19.png	pour $y=\frac{-r}{2}$, $|y-0|=|-\frac{r}{2}|=\frac{r}{2}<r\Rightarrow y\in B(0,r)$
+TD_Analyse_dans_RN_p14_L20.png	mais $-\frac{r}{2}<0\Rightarrow y=-\frac{r}{2}\notin A$
+TD_Analyse_dans_RN_p15_L1.png	$A$ fermé ? On prend sa contraposée $A^c=]-\infty,0[\cup[1,+\infty[$
+TD_Analyse_dans_RN_p15_L2.png	$A^c$ n'est pas ouvert dans $\mathbb{R}$, car
+TD_Analyse_dans_RN_p15_L3.png	$\exists b\in A^c$ $(b=1)$ tq $\forall r>0$ $B(1,r)\not\subset A^c=]1-r,1+r[$
+TD_Analyse_dans_RN_p15_L4.png	$\cdot$ si $r\le1$, alors $y=1-\frac{r}{2}\in B(1,r)$ mais $y\notin A^c$
+TD_Analyse_dans_RN_p15_L5.png	$\cdot$ si $r>1$, alors $-\frac{1}{2}\in B(1,r)$ mais $y\notin A^c$
+TD_Analyse_dans_RN_p15_L7.png	$\exists a\in C$ $(a=0)$ tel que $\forall r>0$ $B(0,r)\not\subset C$
+TD_Analyse_dans_RN_p15_L9.png	En effet, $-\frac{r}{2}\in B(0,r)$ mais $\frac{-r}{2}\notin C$
+TD_Analyse_dans_RN_p15_L10.png	$C$ fermé ?
+TD_Analyse_dans_RN_p15_L11.png	$C^c=]-\infty,0[$ est un ouvert $\Rightarrow C$ est un fermé dans $\mathbb{R}$
+TD_Analyse_dans_RN_p15_L13.png	3. $D=]0,1[\cup\{2\}$
+TD_Analyse_dans_RN_p15_L15.png	$\exists a\in D$ $(a=2)$ tq $\forall r>0$ $]2-r,2+r[\not\subset D$
+TD_Analyse_dans_RN_p15_L16.png	En effet, $2+\frac{r}{2}\in B(a,r)$ mais $2+\frac{r}{2}\notin D$.
+TD_Analyse_dans_RN_p15_L17.png	$D$ fermé ?
+TD_Analyse_dans_RN_p16_L1.png	$\exists b\in D^c$ $(b=0)$ tq $\forall r>0$ $B(0,r)\not\subset D^c$
+TD_Analyse_dans_RN_p16_L2.png	$1\ge r>0$
+TD_Analyse_dans_RN_p16_L3.png	$\cdot$ Si $r\le1$, alors $y=-\frac{r}{2}\in B(0,r)$ mais $y\notin D^c$
+TD_Analyse_dans_RN_p16_L4.png	$\cdot$ Si $r>1$, alors $y=\frac{1}{2}\in B(0,r)$ mais $y\notin D^c$
+TD_Analyse_dans_RN_p16_L5.png	$D$ n'est ni ouvert ni fermé.
+TD_Analyse_dans_RN_p16_L7.png	$\cdot$ $E$ est un ouvert ?
+TD_Analyse_dans_RN_p16_L8.png	$\exists a\in E$, $(a=0)$ tq $\forall r>0$ tq $]-r,r[\not\subset E$
+TD_Analyse_dans_RN_p16_L9.png	En effet, $-\frac{r}{2}\in B(0,r)$, $-\frac{r}{2}\notin\mathbb{N}$
+TD_Analyse_dans_RN_p16_L10.png	$\cdot$ $E$ est un fermé ?
+TD_Analyse_dans_RN_p16_L11.png	$E^c=]-\infty,0[\cup[\bigcup_{k=0}^{+\infty}]k,k+1[]$
+TD_Analyse_dans_RN_p16_L12.png	$E^c$ est une union d'ouvert donc $E^c$ est ouvert
+TD_Analyse_dans_RN_p16_L13.png	donc $E$ est fermé $1/2$
+TD_Analyse_dans_RN_p16_L14.png	5. $F=\{(x,y)\in\mathbb{R}^2|x^2+y^2<4\}$
+TD_Analyse_dans_RN_p16_L15.png	$x^2+y^2<4\Leftrightarrow\sqrt{x^2+y^2}<2\Leftrightarrow\|(x,y)\|_2<2$
+TD_Analyse_dans_RN_p16_L16.png	$\Leftrightarrow\|(0,0)-(x,y)\|_2<2$
+TD_Analyse_dans_RN_p16_L17.png	$F=B_{\|\cdot\|_2}((0,0);2)$ qui est ouvert dans $\mathbb{R}^2$ ($\mathbb{R}$ au carré)
+TD_Analyse_dans_RN_p16_L18.png	(car toutes boules ouvertes est un ouvert)
+TD_Analyse_dans_RN_p16_L20.png	$F$ est fermé ? Non, car $F\neq\mathbb{R}^2$ et $F\neq\emptyset$ et $F$ ouvert
+TD_Analyse_dans_RN_p17_L1.png	et fermé à la fois si $\emptyset\subsetneq E\subsetneq\mathbb{R}^2$)
+TD_Analyse_dans_RN_p17_L2.png	6. $G=\{(x,y)\in\mathbb{R}^2:x^2+y^2\le2\}$
