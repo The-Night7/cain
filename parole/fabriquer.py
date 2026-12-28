@@ -5,7 +5,9 @@
 
 Sources libres (Hugging Face) :
   - angeluriot/french_instruct (licence MIT) : ~175 000 conversations en français (sans les exercices de logique traduits) ;
-  - OpenAssistant/oasst2 (licence Apache 2.0) : conversations écrites par des bénévoles, gardées en français.
+  - OpenAssistant/oasst2 (licence Apache 2.0) : conversations écrites par des bénévoles, gardées en français ;
+  - wikimedia/wikipedia, français (CC BY-SA) : 60 000 débuts d'articles, sciences d'abord, en questions-réponses
+    qui citent leur source (« D'après Wikipédia (« titre ») : ... »).
 Plus les échanges de conversations.tsv (qui est Cain) et tes corrections (parole/apprises.tsv), répétés pour qu'il les retienne.
 Format appris par Cain : « Utilisateur : ...\\nCain : ...\\n », une ligne vide entre deux conversations.
 Les réponses qui parlent d'un autre assistant (ChatGPT, OpenAI...) sont écartées : Cain dit qui il est, lui.
@@ -18,7 +20,16 @@ HF = "https://huggingface.co/datasets/"
 FICHIERS = {
     "french_instruct.parquet": HF + "angeluriot/french_instruct/resolve/main/dataset.parquet",
     "oasst2.jsonl.gz": HF + "OpenAssistant/oasst2/resolve/main/2023-11-05_oasst2_ready.trees.jsonl.gz",
+    "wikipedia_fr.parquet": HF + "wikimedia/wikipedia/resolve/main/20231101.fr/train-00003-of-00017.parquet",
 }
+# Wikipédia : les débuts d'articles deviennent des questions-réponses qui citent leur source.
+# Les articles de sciences (maths, physique, informatique...) passent en premier.
+NB_WIKI = 60000
+SCIENCES = re.compile(r"(?i)\b(math[ée]mati|th[ée]or[èe]me|fonction|alg[èe]bre|analyse|g[ée]om[ée]tri|probabilit|statisti|"
+                      r"physique|chimi|informatique|algorithme|[ée]quation|nombre|matrice|vecteur|int[ée]grale|d[ée]riv[ée]e|suite|"
+                      r"ensemble|topolog|logique|programm|biologi|[ée]conomi|m[ée]canique|[ée]lectri|th[ée]orie)")
+QUESTIONS = ["Qu'est-ce que {t} ?", "C'est quoi {t} ?", "Parle-moi de {t}.", "Cherche {t} sur internet et cite ta source.",
+             "Que sais-tu sur {t} ?", "Explique-moi {t}."]
 INTERDIT = re.compile(r"OpenAI|ChatGPT|GPT-?[34]|Open ?Assistant|LAION|en tant qu.(IA|intelligence artificielle|assistant|modèle)"
                       r"|modèle de langage|Anthropic|Claude|Bard|Google AI", re.I)
 
@@ -72,6 +83,24 @@ def identite():
         yield f"Utilisateur : {p[-2]}\nCain : {p[-1]}\n\n"
 
 
+def wikipedia():
+    import pyarrow.parquet as pq
+    rng = random.Random(3)
+    sciences, autres = [], []
+    for lot in pq.ParquetFile(os.path.join(SRC, "wikipedia_fr.parquet")).iter_batches(batch_size=5000, columns=["title", "text"]):
+        for titre, texte in zip(lot.column("title").to_pylist(), lot.column("text").to_pylist()):
+            intro = " ".join((texte or "").split("\n\n", 1)[0].split())
+            if len(intro) < 120 or "(homonymie)" in titre or titre.startswith(("Liste ", "Liste d")): continue
+            if len(intro) > 700:
+                coupe = intro.rfind(". ", 0, 700)
+                intro = intro[:coupe + 1] if coupe > 200 else intro[:700] + "…"
+            (sciences if SCIENCES.search(intro[:300]) else autres).append((titre, intro))
+    rng.shuffle(autres)
+    for titre, intro in (sciences + autres)[:NB_WIKI]:
+        q = rng.choice(QUESTIONS).format(t=titre)
+        yield f"Utilisateur : {q}\nCain : D'après Wikipédia (« {titre} ») : {intro}\n\n"
+
+
 def apprises():
     """Les réponses que tu as corrigées dans le bot (parole/conversations_bot.py)."""
     f = os.path.join(ICI, "apprises.tsv")
@@ -85,7 +114,7 @@ def apprises():
 def main():
     telecharger()
     random.seed(1)
-    tout = list(french_instruct()) + list(oasst()) * 3 + list(identite()) * 30 + list(apprises()) * 50
+    tout = list(french_instruct()) + list(oasst()) * 3 + list(identite()) * 30 + list(wikipedia()) + list(apprises()) * 50
     random.shuffle(tout)
     with open(os.path.join(ICI, "dialogues.txt"), "w", encoding="utf-8") as f: f.write("".join(tout))
     print(f"parole/dialogues.txt : {len(tout)} conversations, {sum(map(len, tout)) / 1e6:.0f} Mo.")
