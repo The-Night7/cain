@@ -1580,3 +1580,133 @@ TD2_Series_p8_L8.png	$\lim\sin(nx)e^{-nx^2}+\sqrt{1-x^2}$
 TD2_Series_p8_L10.png	En effet, $\sin(nx)$ est bornée et $\lim e^{-nx^2}=0$
 TD2_Series_p8_L11.png	donc $\lim$
 TD2_Series_p9_L6.png	1. Pour $x=0$, on a $f_n(0)=1$
+TD2_Series_p9_L7.png	pour $x\neq0$, $\lim f_n(x)=\lim x^2\sin(\frac{1}{nx})+1$
+TD2_Series_p9_L9.png	$=1$
+TD2_Series_p9_L11.png	2. pour $x=n$, on a $|f_n(x)-f(x)|=n^2\sin(\frac{1}{n^2})\sim_{+\infty}n^2\cdot\frac{1}{n^2}=1$
+TD2_Series_p9_L12.png	$\Rightarrow\sup|f_n(x)-f(x)|\not\rightarrow0$
+TD2_Series_p9_L13.png	D'où $f_n\not\xrightarrow{cvu}f$ sur $\mathbb{R}$.
+TD2_Series_p10_L6.png	1. pour $x$ fixé $\in[0,\pi]$ :
+TD2_Series_p10_L7.png	pour $x=0$, $f_n(0)=1$
+TD2_Series_p10_L8.png	pour $x\neq0$, $\lim_{+\infty}f_n(x)=0$
+TD2_Series_p10_L9.png	$\Rightarrow f_n\xrightarrow{cvs}f$ avec $f:[0,\pi]\longrightarrow\mathbb{R}$
+TD2_Series_p11_L7.png	1. pour $x$ fixé, on a :
+TD2_Series_p11_L8.png	$\lim_{n\rightarrow+\infty}f_n(x)=\lim_{n\rightarrow+\infty}(1-\frac{x}{n})^n=e^{-x}$
+TD2_Series_p11_L10.png	On pose $g_n(x)=f(x)-f_n(x)=e^{-x}-(1-\frac{x}{n})^n$
+TD2_Series_p11_L12.png	$=-e^{-x}+(1-\frac{x}{n})^{n-1}$
+TD2_Series_p11_L13.png	$g_n'(x)=0\Leftrightarrow e^{-x}=(1-\frac{x}{n})^{n-1}$
+TD2_Series_p11_L14.png	$\Leftrightarrow-x=(n-1)\ln(1-\frac{x}{n})$
+TD2_Series_p11_L15.png	$\Leftrightarrow x+(n-1)\ln(1-\frac{x}{n})=0$
+TD2_Series_p11_L16.png	soit $h_n:[0,n[\longrightarrow\mathbb{R}$ $x\longrightarrow h_n(x)=x+(n-1)\ln(1-\frac{x}{n})$
+TD2_Series_p12_L6.png	Par le T.V. de $g_n$ :
+TD2_Series_p12_L7.png	$\sup|g_n(x)|=g_n(\alpha_n)=e^{-\alpha_n}-(1-\frac{\alpha_n}{n})^n$
+TD2_Series_p12_L10.png	et $h'(x)=e^{-x}-xe^{-x}=e^{-x}(1-x)$
+TD2_Series_p12_L11.png	$h'(x)=0\Leftrightarrow x=1$
+TD2_Series_p12_L12.png	$\Rightarrow\forall x\in\mathbb{R}$, $xe^{-x}\le e^{-1}$
+TD2_Series_p13_L3.png	$f_n(x)\longrightarrow0$.
+TD2_Series_p13_L4.png	Si $x=1$, $f_n(1)=1^n\ln(1)=0$, donc $f_n(1)\rightarrow0$.
+TD2_Series_p13_L5.png	La suite converge simplement vers la fonction nulle $f(x)=0$
+TD2_Series_p13_L6.png	sur $[0,1]$.
+TD2_Series_p13_L7.png	Pour la convergence uniforme, on cherche le maximum $(\|\cdot\|_\infty)$
+TD2_Series_p13_L8.png	de $f_n$ sur $[0,1]$ en dérivant $f_n(x)=x^n\ln(x)$. (car $f(x)=0$)
+TD2_Series_p13_L9.png	$f_n'(x)=nx^{n-1}\ln(x)+x^{n-1}=x^{n-1}(n\ln(x)+1)$, qui s'annule en
+TD2_Series_p13_L10.png	$x=e^{-1/n}$.
+TD2_Series_p13_L11.png	Le maximum est $|f_n(e^{-1/n})|=|(e^{-1/n})^n\ln(e^{-1/n})|=\frac{1}{e\cdot n}$, qui
+TD2_Series_p13_L12.png	tend vers $0$.
+TD2_Series_p13_L13.png	Cl : Convergence simple et uniforme vers la fonction
+TD2_Series_p13_L14.png	nulle sur $[0,1]$
+TD2_Series_p13_L15.png	3. $f_n(x)=e^{-nx^2}\cdot\sin(nx^2)$ sur $[0,1]$ puis $[a,1]$ avec $a\in[0,1]$
+TD2_Series_p13_L16.png	Pour tout $x\in[0,1]$, $f_n(x)\longrightarrow0$ car $e^{-nx^2}\rightarrow0$
+TD2_Series_p13_L18.png	Sur $[0,1]$, le maximum de $|f_n(x)|$ est atteint
+TD2_Series_p13_L19.png	pour $nx^2$ proche de $\frac{1}{2}$, ce qui donne une valeur
+TD2_Series_p14_L1.png	Sur $[a,1]$ avec $a>0$, $e^{-nx^2}\le e^{-na^2}$, qui tend vers $0$
+TD2_Series_p14_L2.png	indépendamment de $x$.
+TD2_Series_p14_L3.png	Convergence simple vers $0$ sur $[0,1]$ ; Convergence uniforme
+TD2_Series_p14_L4.png	sur $[a,1]$ mais pas sur $[0,1]$.
+TD2_Series_p15_L2.png	$=\frac{x^3+x}{x+\frac{1}{n}}e^{-nx}$
+TD2_Series_p15_L4.png	Pour la convergence uniforme, on étudie $M_n=\|f_n(x)-0\|_\infty$.
+TD2_Series_p15_L5.png	Comme $f_n(x)\ge0$, on cherche le maximum de $f_n(x)$.
+TD2_Series_p15_L7.png	$e^{-nx}$ qui est décroissant. Le maximum est atteint pour des
+TD2_Series_p15_L8.png	valeurs $x$ proches de $0$. En $x=0$, $f_n(0)=0$. Pour $x$ petit
+TD2_Series_p15_L9.png	$f_n(x)\sim\frac{n\cdot x}{1}\cdot1=nx$.
+TD2_Series_p15_L10.png	$1$
+TD2_Series_p16_L1.png	maximum sur $\mathbb{R}_+$ tend vers $0$ car le terme $e^{-nx}$
+TD2_Series_p17_L9.png	1. cvs : pour $x\in\mathbb{R}_+$ fixé
+TD2_Series_p17_L10.png	$\lim_{n\rightarrow+\infty}f_n=\lim_{n\rightarrow+\infty}\frac{x}{1+nx}=0$
+TD2_Series_p17_L11.png	donc $f_n\xrightarrow{cvs}f=0$ sur $\mathbb{R}_+$
+TD2_Series_p17_L12.png	cvu : $1+nx\ge nx$
+TD2_Series_p17_L13.png	$\frac{1}{1+nx}\le\frac{1}{nx}\Rightarrow\frac{x}{1+nx}\le\frac{1}{n}$
+TD2_Series_p17_L14.png	$\Rightarrow\sup_{x\in\mathbb{R}_+}g_n(x)\le\frac{1}{n}$
+TD2_Series_p17_L15.png	$\Rightarrow\sup_{x\in\mathbb{R}_+}|f_n(x)-f(x)|\le\frac{1}{n}$
+TD2_Series_p17_L17.png	Donc $f_n\xrightarrow{cvu}f$ sur $\mathbb{R}_+$
+TD2_Series_p17_L18.png	2. soit $n\ge1$ fixé $\lim_{x\rightarrow+\infty}f_n(x)=\lim_{x\rightarrow+\infty}\frac{x}{1+nx}=\frac{1}{n}$
+TD2_Series_p17_L19.png	3. Par le thm d'interversion limite-limite
+TD2_Series_p17_L20.png	$\lim_{x\rightarrow+\infty}(\lim_{n\rightarrow+\infty}f_n(x))=\lim_{n\rightarrow+\infty}(\lim_{x\rightarrow+\infty}f_n(x))$
+TD2_Series_p18_L2.png	$\Rightarrow\lim_{x\rightarrow+\infty}(\lim_{n\rightarrow+\infty}f_n(x))=\lim_{x\rightarrow+\infty}0=0$
+TD2_Series_p18_L3.png	$*\lim_{x\rightarrow+\infty}(f_n(x))=\frac{1}{n}$
+TD2_Series_p18_L4.png	$\Rightarrow\lim_{n\rightarrow+\infty}(\lim_{x\rightarrow+\infty}f_n(x))=\lim_{n\rightarrow+\infty}(\frac{1}{n})=0$
+TD2_Series_p18_L10.png	1. Si $x=0$, alors $f_n(0)=n^2\cdot0\cdot(1-0)=0$ pour tout $n$,
+TD2_Series_p18_L11.png	donc la limite est $0$.
+TD2_Series_p18_L12.png	Si $x\in]0,1]$, pour $n$ assez grand tel que $\frac{1}{n}<x$,
+TD2_Series_p18_L13.png	on a $f_n(x)=0$
+TD2_Series_p18_L14.png	Comme $f_n(x)$ devient nul pour tout $n>\frac{1}{x}$, la limite est
+TD2_Series_p18_L15.png	$0$.
+TD2_Series_p18_L16.png	La suite $(f_n)$ converge simplement vers la fonction
+TD2_Series_p18_L17.png	nulle $f(x)=0$ sur $[0,1]$.
+TD2_Series_p19_L1.png	2. L'intégrale de la limite $f(x)=0$ est simplement
+TD2_Series_p19_L2.png	$\int_0^10dx=0$.
+TD2_Series_p19_L4.png	$\int_0^1f_n(x)dx=\frac{1}{2}-\frac{1}{3}=\frac{1}{6}$
+TD2_Series_p19_L5.png	$\int_0^1f(x)dx=\int_0^10dx=0$
+TD2_Series_p19_L6.png	3.
+TD2_Series_p19_L8.png	$[a,1]$.
+TD2_Series_p19_L9.png	La condition $\frac{1}{n}<a$ équivaut à $n>\frac{1}{a}$, ce qui signifie
+TD2_Series_p19_L10.png	qu'à partir d'un certain rang $n_0=\lfloor\frac{1}{a}\rfloor+1$, l'intervalle
+TD2_Series_p20_L1.png	L'écart uniforme est alors $\sup_{x\in[a,1]}|f_n(x)-f(x)|=\sup|0-0|$
+TD2_Series_p20_L2.png	$=0$.
+TD2_Series_p20_L3.png	Comme cet écart tend vers $0$ quand $n\rightarrow+\infty$, la
+TD2_Series_p20_L8.png	1. $\lim_{n\rightarrow+\infty}\int_0^1\frac{ne^x}{n+x}dx$.
+TD2_Series_p20_L9.png	Soit $f_n(x)=\frac{ne^x}{n+x}$ définie sur $[0,1]$.
+TD2_Series_p20_L10.png	$\lim_{n\rightarrow+\infty}f_n(x)=e^x$ or $e^x$ $\mathcal{C}^0$ donc $f_n(x)$ $\mathcal{C}^0$
+TD2_Series_p20_L11.png	$f_n(x)\xrightarrow{cvs}f(x)=e^x$
+TD2_Series_p20_L15.png	Donc $f_n(x)\xrightarrow{cvu}f(x)$.
+TD2_Series_p20_L16.png	Alors je peux appliquer le thm d'inter lim-int.
+TD2_Series_p21_L1.png	2. $\lim_{n\rightarrow+\infty}\int_0^1\frac{x^5}{(1+x^2)^n}dx$
+TD2_Series_p21_L2.png	Soit $f_n(x)=\frac{x^5}{(1+x^2)^n}$ définie sur $[0,1]$
+TD2_Series_p21_L3.png	$\lim_{n\rightarrow+\infty}f_n(x)=0$ et $f_n(x)$ quotient de fct $\mathcal{C}^0$ donc $\mathcal{C}^0$
+TD2_Series_p21_L4.png	$1+x^2\ge1$. si $x>0$, alors $1+x^2>1$, donc $(1+x^2)^n\rightarrow+\infty$
+TD2_Series_p21_L5.png	quand $n\rightarrow+\infty$.
+TD2_Series_p21_L6.png	Ainsi, $f_n(x)=\frac{x^3}{(1+x^2)^n}\xrightarrow{cvs}f(x)=0$ $\forall x\in]0,1]$
+TD2_Series_p21_L7.png	Comme $0\le f_n(x)\le x^5\le1$ sur $[0,1]$, on peut appliquer
+TD2_Series_p21_L8.png	le théorème de convergence dominée.
+TD2_Series_p21_L10.png	$\lim_{n\rightarrow+\infty}\int_0^1\frac{x^5}{(1+x^2)^n}dx=0$
+TD2_Series_p22_L2.png	Exercice au tableau
+TD2_Series_p22_L3.png	Soit $f_n(x)=\sqrt{x^2+\frac{1}{n}}$ sur $[0,1]$
+TD2_Series_p22_L4.png	1) Etudier la cvs et la cvu de $(f_n)$ sur $[0,1]$
+TD2_Series_p22_L7.png	1) Pour la cvs, on fixe $x\in[0,1]$ et on tend $n$ vers
+TD2_Series_p22_L10.png	suite $(f_n)$ cvs vers $f(x)=x$ sur $[0,1]$
+TD2_Series_p22_L11.png	Pour la cvu, on étudie $|f_n(x)-f(x)|=\sqrt{x^2+\frac{1}{n}}-x$
+TD2_Series_p22_L17.png	$f_n(x)\xrightarrow{cvu}f(x)=x$ sur $[0,1]$
+TD2_Series_p22_L21.png	Quand $n\rightarrow+\infty$, le terme $\frac{1}{n}$ tend vers $0$, donc $g_n(x)\rightarrow1$
+TD2_Series_p22_L23.png	La limite simple $g(x)$ vaut $0$ en $x=0$ et $1$ sur $]0,$
+TD2_Series_p23_L1.png	La limite n'étant pas continue, la convergence ne
+TD2_Series_p23_L3.png	La cvu maintient la $\mathcal{C}^0$ donc avec $g_n$ $\mathcal{C}^0$ et $g$ pas
+TD2_Series_p23_L11.png	1. soit $x\in[0,1]$, $f_n$ est de classe $\mathcal{C}^1$ comme somme et composée de
+TD2_Series_p23_L12.png	fonctions $\mathcal{C}^1$ sur $[0,1]$.
+TD2_Series_p23_L14.png	$f_n'(x)=(1+x)^{\frac{1}{n}-1}$
+TD2_Series_p23_L16.png	2. pour $x\in[0,1]$ fixé, $\lim_{n\rightarrow+\infty}f_n'(x)=\lim_{n\rightarrow+\infty}(1+x)^{\frac{1}{n}-1}=\frac{1}{1+x}$
+TD2_Series_p23_L17.png	Alors $f_n'\xrightarrow{cvs}g$ avec $g(x)=\frac{1}{1+x}$
+TD2_Series_p23_L19.png	$f_n'(x)-g(x)=\frac{\sqrt[n]{1+x}}{1+x}-\frac{1}{1+x}$
+TD2_Series_p23_L21.png	$1+x$
+TD2_Series_p23_L22.png	$\forall x\in[0,1]$, $x\le1\Rightarrow1+x\le2$
+TD2_Series_p23_L23.png	$\Rightarrow(1+x)^{\frac{1}{n}}\le2^{\frac{1}{n}}$
+TD2_Series_p23_L24.png	$\Rightarrow(1+x)^{\frac{1}{n}}-1\le2^{\frac{1}{n}}-1$
+TD2_Series_p24_L2.png	car $(f_n'(x)-g(x)\ge0$ $\forall x\in[0,1])$
+TD2_Series_p24_L3.png	or $\lim_{n\rightarrow+\infty}2^{\frac{1}{n}}-1=0\Rightarrow\lim_{n\rightarrow+\infty}\|f_n'-g\|_{\infty,[0,1]}=0$
+TD2_Series_p24_L4.png	Donc $f_n'\xrightarrow{cvu}g$ sur $[0,1]$.
+TD2_Series_p24_L5.png	3. $\lim_{n\rightarrow+\infty}f_n(0)=\lim_{n\rightarrow+\infty}n(1-1)=0\Rightarrow(f_n(0))_n$ Converge vers $0$.
+TD2_Series_p24_L6.png	4. On a montré que :
+TD2_Series_p24_L7.png	$(f_n)$ sont $\mathcal{C}^1$ sur $[0,1]$
+TD2_Series_p24_L9.png	Par le Thm d'interversion limite-dérivée on a :
+TD2_Series_p24_L12.png	$\Rightarrow\forall x\in[0,1]$, $f(x)=\int g(x)dx=\int\frac{1}{1+x}dx=\ln(1+x)+C$
+TD2_Series_p24_L13.png	or $f_n(0)=0\Rightarrow\lim_{n\rightarrow+\infty}f_n(0)=f(0)=0$
+TD2_Series_p24_L14.png	$\Rightarrow f(0)=\ln(1+0)+C\Rightarrow C=0$
+TD2_Series_p24_L15.png	D'où $f(x)=\ln(1+x)$
