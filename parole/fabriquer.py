@@ -7,7 +7,8 @@ Sources libres (Hugging Face) :
   - angeluriot/french_instruct (licence MIT) : ~175 000 conversations en français (sans les exercices de logique traduits) ;
   - OpenAssistant/oasst2 (licence Apache 2.0) : conversations écrites par des bénévoles, gardées en français ;
   - wikimedia/wikipedia, français (CC BY-SA) : 60 000 débuts d'articles, sciences d'abord, en questions-réponses
-    qui citent leur source (« D'après Wikipédia (« titre ») : ... »).
+    qui citent leur source (« D'après Wikipédia (« titre ») : ... »), et en exercices de lecture : la source est donnée
+    avant la question (« Source : [titre] texte »), Cain répond en la reprenant et la cite.
 Plus les échanges de conversations.tsv (qui est Cain) et tes corrections (parole/apprises.tsv), répétés pour qu'il les retienne.
 Format appris par Cain : « Utilisateur : ...\\nCain : ...\\n », une ligne vide entre deux conversations.
 Les réponses qui parlent d'un autre assistant (ChatGPT, OpenAI...) sont écartées : Cain dit qui il est, lui.
@@ -96,9 +97,21 @@ def wikipedia():
                 intro = intro[:coupe + 1] if coupe > 200 else intro[:700] + "…"
             (sciences if SCIENCES.search(intro[:300]) else autres).append((titre, intro))
     rng.shuffle(autres)
-    for titre, intro in (sciences + autres)[:NB_WIKI]:
+    choisis = (sciences + autres)[:NB_WIKI]
+    for k, (titre, intro) in enumerate(choisis):
         q = rng.choice(QUESTIONS).format(t=titre)
         yield f"Utilisateur : {q}\nCain : D'après Wikipédia (« {titre} ») : {intro}\n\n"
+        # lecture : la source est donnée avant la question, Cain répond en la reprenant (c'est ce que fait le bot avec
+        # tes fiches, ou avec Wikipédia quand tu demandes une recherche). Une fois sur trois, une autre source est mêlée.
+        court = intro[:450]
+        rep = court if len(court) < 260 else court[:court.rfind(". ", 0, 260) + 1] if court.rfind(". ", 0, 260) > 60 else court[:260] + "…"
+        src = f"[{titre}] {court}"
+        if rng.random() < 0.33:
+            t2, i2 = choisis[rng.randrange(len(choisis))]
+            autre = f"[{t2}] {i2[:300]}"
+            src = f"{src}\n{autre}" if rng.random() < 0.5 else f"{autre}\n{src}"
+        q = rng.choice(QUESTIONS[:3] + QUESTIONS[4:]).format(t=titre)
+        yield f"Source : {src}\nUtilisateur : {q}\nCain : {rep} (Source : {titre}.)\n\n"
 
 
 def apprises():
