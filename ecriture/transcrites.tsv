@@ -1003,3 +1003,79 @@ Révisions_CC1_p12_L9.png	3. $\sum_{n\ge1}\frac{\ln n}{n^2+n}$ Utilisons le lemm
 Révisions_CC1_p12_L10.png	$\alpha=\frac{3}{2}$ tq $n^\alpha u_n=\frac{n^{\frac{3}{2}}\ln n}{n^2+n}=\frac{n^{\frac{3}{2}}\ln n}{n^2(1+\frac{1}{n})}=\frac{n^{-\frac{1}{2}}\ln n}{1+\frac{1}{n}}$
 Révisions_CC1_p12_L11.png	$=\frac{\ln n}{\sqrt{n}(1+\frac{1}{n})}$
 Révisions_CC1_p12_L13.png	La série converge.
+Révisions_CC1_p13_L2.png	$\sum_{n\ge2}u_n$, où $u_n=\frac{3n}{(n^2-1)(n+2)}$ pour $n\ge2$.
+Révisions_CC1_p13_L3.png	1. CV ? $u_n\sim_{+\infty}\frac{3n}{n^3}\sim_{+\infty}\frac{3}{n^2}\xrightarrow{+\infty}0$
+Révisions_CC1_p13_L4.png	donc la série peut converger et $\Leftrightarrow$ série de Riemann cv
+Révisions_CC1_p13_L9.png	2. Pour calculer sa somme je commence avec un DES
+Révisions_CC1_p13_L11.png	$\frac{a}{n+1}=\frac{3n}{(n+1)(n-1)(n+2)}\Leftrightarrow a=[\frac{3n}{(n-1)(n+2)}]_{n=-1}$
+Révisions_CC1_p13_L12.png	$\Leftrightarrow a=\frac{-3}{-2\times1}=\frac{3}{2}$
+Révisions_CC1_p13_L13.png	b $=[\frac{3n}{(n+1)(n+2)}]_{n=1}=\frac{3}{2\cdot3}=\frac{3}{6}=\frac{1}{2}$
+Révisions_CC1_p13_L14.png	c $=[\frac{3n}{(n-1)(n+1)}]_{n=-2}=\frac{-6}{-3\cdot-1}=\frac{-6}{3}=-2$
+Révisions_CC1_p14_L1.png	$\frac{3}{2}\sum_{n=2}^{N}\frac{1}{n+1}+\frac{1}{2}\sum_{n=2}^{N}\frac{1}{(n-1)}-2\sum_{n=2}^{N}\frac{1}{n+2}=\frac{3}{2}\sum_{n=3}^{N+1}\frac{1}{n}+\frac{1}{2}\sum_{n=1}^{N-1}\frac{1}{n}-2\sum_{n=4}^{N+2}\frac{1}{n}$
+Révisions_CC1_p14_L7.png	$\sum_{n\ge1}\sin(\frac{(-1)^{n+1}}{\sqrt{n}})=$ Nature ?
+Révisions_CC1_p14_L8.png	$\frac{(-1)^{n+1}}{\sqrt{n}}\rightarrow0$ $DL_3$ $\sin(x)=x-\frac{x^3}{6}+o(x^3)$
+Révisions_CC1_p14_L9.png	$\sqrt{n}$
+Révisions_CC1_p14_L10.png	$x=\frac{(-1)^{n+1}}{\sqrt{n}}\rightarrow\sin(x)=\frac{(-1)^{n+1}}{\sqrt{n}}-\frac{(-1)^{n+1}}{\sqrt{n}\cdot6}+o(x^3)\rightarrow0$
+Révisions_CC1_p14_L11.png	par TSSA
+Révisions_CC1_p14_L12.png	$\sum_{n\ge0}(\frac{4n+3}{3n+1})^n$ $u_n=(\frac{4n+3}{3n+1})^n$ $\sqrt[n]{u_n}=\frac{4n+3}{3n+1}\sim\frac{4n}{3n}=\frac{4}{3}$
+Révisions_CC1_p14_L14.png	$u_n=(\frac{n}{n+1})^{n^2}\rightarrow\sqrt[n]{u_n}=(\frac{n}{n+1})^n$
+Révisions_CC1_p15_L1.png	2
+Révisions_CC1_p15_L3.png	1. Soit $u_n=\frac{2}{n^3+n}$ à termes positif, j'ai
+Révisions_CC1_p15_L5.png	$\sum_{n\ge1}u_n$ converge.
+Révisions_CC1_p15_L6.png	2. Mq $\int_2^{n+1}\frac{2}{x+x^3}dx\le\sum_{k=2}^{n}u_k\le\int_1^n\frac{2}{x+x^3}dx$
+Révisions_CC1_p15_L10.png	On obtient la relation de Chasle en sommant les
+Révisions_CC1_p15_L12.png	D : $\sum_{k=2}^{n}\int_{k-1}^{k}f(x)dx=\int_1^nf(x)dx$
+Révisions_CC1_p15_L14.png	donc $\int_2^{n+1}\frac{2}{x+x^3}dx\ge\sum_{k=2}^{n}u_k\ge\int_1^n\frac{2}{x+x^3}dx$
+Révisions_CC1_p16_L1.png	3. $F(x)=\ln(1+\frac{1}{x^2})$
+Révisions_CC1_p16_L2.png	La dérivé de $\ln(u)$ est $\frac{u'}{u}$ avec $u=1+\frac{1}{x^2}$
+Révisions_CC1_p16_L4.png	4. $\int_2^{n+1}f(x)dx=[-\ln(1+\frac{1}{x^2})]_2^{n+1}=-\ln(1+\frac{1}{(n+1)^2})+\ln(1+\frac{1}{4})$
+Révisions_CC1_p16_L5.png	$\ln(1+\frac{1}{4})-\ln(1+\frac{1}{(n+1)^2})\xrightarrow{+\infty}\ln(\frac{5}{4})$
+Révisions_CC1_p16_L6.png	$\int_1^nf(x)dx=[-\ln(1+\frac{1}{x^2})]_1^n=-\ln(1+\frac{1}{n^2})+\ln(1+1)$
+Révisions_CC1_p16_L7.png	$=\ln2-\ln(1+\frac{1}{n^2})\rightarrow\ln(2)$
+Révisions_CC1_p16_L8.png	donc $\int_2^{n+1}f(x)dx\le\sum_{n=2}^{+\infty}u_n\le\int_1^n\frac{2}{x+x^3}dx$
+Révisions_CC1_p16_L9.png	$\rightarrow\ln(\frac{5}{4})\le\sum_{n=2}^{+\infty}u_n\le\ln(2)$
+Révisions_CC1_p16_L10.png	D.E.S. $\frac{2n^2+5n+7}{n(n+1)(n+2)}=\frac{A}{n}+\frac{B}{n+1}+\frac{C}{n+2}$
+Révisions_CC1_p16_L11.png	$A=[\frac{2n^2+5n+7}{(n+1)(n+2)}]_{n=0}=\frac{7}{2}$
+Révisions_CC1_p16_L12.png	$B=[\frac{2n^2+5n+7}{n(n+2)}]_{n=-1}=\frac{2-5+7}{1-2}=\frac{4}{-1}=-4$
+Révisions_CC1_p16_L13.png	$C=[\frac{2n^2+5n+7}{n(n+1)}]_{n=-2}=\frac{8-10+7}{4-2}=\frac{5}{2}$
+Révisions_CC1_p16_L14.png	$\frac{2n^2+5n+7}{n(n+1)(n+2)}=\frac{7}{2n}-\frac{4}{n+1}+\frac{5}{2(n+2)}$
+Révisions_CC1_p17_L1.png	$\sum_{k}^{n}f^{(k)}(a)\frac{(x-a)^{(k)}}{k!}+o(x-a)$
+Révisions_CC1_p17_L2.png	$\frac{1}{1-u}=\sum_{k=0}^{n}u^k+o(u^n)$
+Révisions_CC1_p17_L3.png	$\frac{1}{1+x}=\sum_{k=0}^{n}(-1)^kx^k+o(x^n)$
+Révisions_CC1_p17_L4.png	$\ln(1+x)=\sum_{k=0}^{n}(-1)^{k-1}\frac{x^k}{k}+o(x^n)$
+Révisions_CC1_p17_L5.png	$\ln(1-x)=\sum_{k=0}^{n}(-1)^k\frac{x^k}{k}+o(x^n)$
+Révisions_CC1_p17_L7.png	$\arctan(x)=\sum_{k=0}^{n}(-1)^kx^k$
+Révisions_CC1_p17_L9.png	$b=[\frac{3n+5}{n+2}]_{n=-1}=\frac{2}{1}=2$
+Révisions_CC1_p17_L10.png	$c=[\frac{3n+5}{(n+1)^2}]_{n=-2}=\frac{-1}{1}=-1$
+Révisions_CC1_p17_L11.png	$a=\frac{(3n+5)(n+1)}{(n+1)^2(n+2)}=[\frac{3n+5}{(n+1)(n+2)}]_{n=1}=\frac{3+5}{2\times3}=\frac{8}{6}$
+Révisions_CC1_p18_L1.png	$\frac{3n+5}{(n+1)^2(n+2)}=\frac{a}{n+1}+\frac{2}{(n+1)^2}-\frac{1}{n+2}$
+Révisions_CC1_p18_L2.png	$n=0$
+Révisions_CC1_p18_L3.png	$\frac{5}{1\times2}-\frac{2}{1}+\frac{1}{2}=\frac{a}{1}$
+Révisions_CC1_p18_L4.png	$\frac{5}{2}-\frac{4}{2}+\frac{1}{2}=a$
+Révisions_CC1_p18_L7.png	soit la série à termes positifs et $\sum\frac{1}{\sqrt{n}}$ une série de
+Révisions_CC1_p18_L8.png	Riemann divergente, la série diverge
+Révisions_CC1_p18_L9.png	$\sum_{n\ge1}\frac{n^{\sqrt{n}}}{(\sqrt{n})^n}$ avec $u_n=\frac{n^{\sqrt{n}}}{(\sqrt{n})^n}\rightarrow0$ à termes positifs
+Révisions_CC1_p18_L10.png	par Cauchy : $\sqrt[n]{|u_n|}=\frac{\sqrt[n]{n^{\sqrt{n}}}}{\sqrt{n}}=\frac{n^{\frac{1}{\sqrt{n}}}}{\sqrt{n}}=\frac{e^{\ln(n)/\sqrt{n}}}{\sqrt{n}}\rightarrow0<1$
+Révisions_CC1_p18_L11.png	La série converge.
+Révisions_CC1_p18_L12.png	$\sum_{n\ge1}\frac{\ln n}{n^2+n}$ avec $u_n=\frac{\ln n}{n^2+n}$ à termes positifs
+Révisions_CC1_p18_L13.png	par le lemme de Riemann $\alpha=\frac{3}{2}>1$ :
+Révisions_CC1_p18_L14.png	$n^\alpha u_n=\frac{n^{\frac{3}{2}}\ln n}{n^2+n}=\frac{\ln n}{\sqrt{n}+\frac{1}{\sqrt{n}}}\sim\frac{\ln n}{\sqrt{n}}\rightarrow0$
+Révisions_CC1_p18_L15.png	donc la série converge
+Révisions_CC1_p19_L2.png	Ainsi par le TSSA, la série converge.
+Révisions_CC1_p19_L3.png	$\sum_{n\ge2}u_n$ avec $u_n=\frac{3n}{(n+1)(n-1)(n+2)}=\frac{3n}{(n^2-1)(n+2)}$
+Révisions_CC1_p19_L4.png	1. Soit la série à termes positifs, $\frac{3n}{(n^2-1)(n+2)}\sim\frac{3}{n^2}$
+Révisions_CC1_p19_L5.png	équivalent à la série de Riemann $\alpha>1$ donc elle
+Révisions_CC1_p19_L8.png	$b=[\frac{3n}{(n+1)(n+2)}]_{n=1}=\frac{3}{2\cdot3}=\frac{1}{2}$
+Révisions_CC1_p19_L9.png	$c=[\frac{3n}{(n+1)(n-1)}]_{n=-2}=\frac{-6}{-1\times-3}=\frac{-6}{3}=-2$
+Révisions_CC1_p19_L10.png	$u_n=\frac{3}{2(n+1)}+\frac{1}{2(n-1)}-\frac{2}{n+2}$
+Révisions_CC1_p19_L11.png	$\sum_{n=2}^{N}u_n=\frac{3}{2}\sum_{n=2}^{N}\frac{1}{n+1}+\frac{1}{2}\sum_{n=2}^{N}\frac{1}{n-1}-2\sum_{n=2}^{N}\frac{1}{n+2}$
+Révisions_CC1_p20_L1.png	$\frac{1}{1-x}=1+x+x^2+\dots+x^n+o(x^n)$ / $\frac{1}{1+x}=1-x+x^2-\dots+(-1)^nx^n+o(x^n)$
+Révisions_CC1_-_Analyse_p1_L1.png	2023 - 2024
+Révisions_CC1_-_Analyse_p1_L3.png	Pour $X\notin\overline{B}(a,r)$, posons $r'=\|X-a\|-r>0$.
+Révisions_CC1_-_Analyse_p1_L4.png	Si $Y\in B(X,r')$, l'inégalité triangulaire donne
+Révisions_CC1_-_Analyse_p1_L5.png	$\|Y-a\|\ge\|X-a\|-\|X-Y\|>\|X-a\|-r'=r$
+Révisions_CC1_-_Analyse_p1_L7.png	pour tout point $X$ de ce complémentaire : il est ouvert et la boule
+Révisions_CC1_-_Analyse_p1_L8.png	est fermée.
+Révisions_CC1_-_Analyse_p1_L15.png	1. $N_1(x,y)=|3x+y|+|x+y|$
+Révisions_CC1_-_Analyse_p1_L16.png	Soit $(x,y)\rightarrow(0,0)$ : $N_1(x,y)\rightarrow0$
+Révisions_CC1_-_Analyse_p1_L17.png	Et les termes de $N_1$ sont positifs par la positivité de $|\cdot|$.
