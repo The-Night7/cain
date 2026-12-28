@@ -908,6 +908,7 @@ int main(int argc, char **argv) {
         if (argc < 3) { aide(); return 1; }
         return lire_ecriture(argc - 2, argv + 2);
     }
+    if (!strcmp(argv[1], "envoyer")) return system("python3 ecriture/envoyer.py") != 0;
     if (!strcmp(argv[1], "entrainer-ecriture")) {
         double h = 8;
         const char *t = NULL;

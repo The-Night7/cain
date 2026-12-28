@@ -573,6 +573,10 @@ int entrainer_ecriture(double heures, const char *taille, int lot) {
     int res = reseau_sauver(r, FICHIER_YEUX);
     printf("%ld étapes de plus, enregistré dans %s%s\n", reseau_etape(r) - depart, FICHIER_YEUX, res ? " (ÉCHEC !)" : "");
     mesurer(r, nb_controle, 5);
+    if (!res) {                          // tout seul : cerveau sur GitHub et dans le bot (Vercel)
+        fflush(stdout);
+        if (system("python3 ecriture/envoyer.py") != 0) printf("(l'envoi a raté : ./cain envoyer pour réessayer)\n");
+    }
     free(fabriquees);
     free(l);
     free(ordre);
