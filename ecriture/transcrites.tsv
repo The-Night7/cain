@@ -2325,3 +2325,74 @@ TD_Analyse_dans_RN_p29_L8.png	or $x^2\le x^2+y^2=\|(x,y)\|^2$. Donc
 TD_Analyse_dans_RN_p29_L9.png	$|f(x,y)|\le\frac{3\|(x,y)\|^2}{\|(x,y)\|}+\frac{\|(x,y)\|^2}{2\|(x,y)\|}=\frac{7}{2}\|(x,y)\|$
 TD_Analyse_dans_RN_p29_L10.png	2. b) Quand $(x,y)\rightarrow(0,0)$, $\|(x,y)\|\rightarrow0$, donc
 TD_Analyse_dans_RN_p29_L11.png	$|f(x,y)-0|\le\frac{7}{2}\|(x,y)\|\rightarrow0$ : $\lim_{(0,0)}f=0$
+TD_Analyse_dans_RN_p29_L21.png	Avec des suites : $f(\frac{1}{n},0)=n$ et $f(0,\frac{1}{n})=-n$. En polaires :
+TD_Analyse_dans_RN_p30_L1.png	$f=\frac{1}{\rho(\cos\theta-\sin\theta)}$, donc le signe dépend de $\theta$.
+TD_Analyse_dans_RN_p30_L2.png	3. Pas de limite. $f(x,0)=1$ et $f(0,y)=-1$.
+TD_Analyse_dans_RN_p30_L3.png	En polaires : $f=\cos^2(\theta)-\sin^2(\theta)=\cos(2\theta)$ qui dépend de
+TD_Analyse_dans_RN_p30_L4.png	$\theta$.
+TD_Analyse_dans_RN_p30_L5.png	4. Pas de limite. $f(x,0)=1$ et $f(x,x)=\frac{3x^2}{2x^2}=\frac{3}{2}$.
+TD_Analyse_dans_RN_p30_L7.png	5. Limite $0$. Sur les axes et sur $y=x$, $f$ tend vers $0$ :
+TD_Analyse_dans_RN_p30_L8.png	c'est le candidat. Avec $|xy|\le\frac{1}{2}(x^2+y^2)$ :
+TD_Analyse_dans_RN_p30_L9.png	$|f(x,y)|=\frac{|xy|\cdot|x|}{x^2+y^2}\le\frac{|x|}{2}\rightarrow0$
+TD_Analyse_dans_RN_p30_L10.png	En polaires : $f=\rho\cos^2\theta\sin\theta$, et $|f|\le\rho\rightarrow0$ qqsoit $\theta$.
+TD_Analyse_dans_RN_p30_L11.png	6. Limite $0$. Même méthode : $|f(x,x^3)=1$ pour $x\neq0$,
+TD_Analyse_dans_RN_p30_L12.png	alors que $f(x,x)=x^2\rightarrow0$. Avec des suites : $u_n=(\frac{1}{n},\frac{1}{n^3})$
+TD_Analyse_dans_RN_p30_L14.png	7. Pas de limite. $f(x,x^3)=1$ pour $x\neq0$, alors que
+TD_Analyse_dans_RN_p30_L15.png	$f(x,x)=x^2\rightarrow0$.
+TD_Analyse_dans_RN_p30_L17.png	9. Limite $0$. Comme $(|x|+|y|)^2=x^2+y^2+2|xy|\ge x^2+y^2$ :
+TD_Analyse_dans_RN_p30_L18.png	$|f(x,y)=\frac{x^2+y^2}{|x|+|y|}\le\frac{(|x|+|y|)^2}{|x|+|y|}=|x|+|y|\rightarrow0$
+TD_Analyse_dans_RN_p30_L19.png	10. Limite $0$. $|f(x,y)|=\frac{|xy|}{\sqrt{x^2+y^2}}\le\frac{x^2+y^2}{2\sqrt{x^2+y^2}}=\frac{1}{2}\sqrt{x^2+y^2}\rightarrow0$.
+TD_Analyse_dans_RN_p31_L1.png	11. Limite $0$. Comme $|\sin(u)|\le|u|$ :
+TD_Analyse_dans_RN_p31_L2.png	$|f(x,y)|\le\frac{|xy|}{\sqrt{x^2+y^2}}\le\frac{1}{2}\sqrt{x^2+y^2}\rightarrow0$
+TD_Analyse_dans_RN_p31_L3.png	12. Pas de limite (domaine $x>0$). $f(x,y)=e^{y\ln x}$. Avec
+TD_Analyse_dans_RN_p31_L4.png	$u_n=(\frac{1}{n},0)$ : $f(u_n)=1$. Avec $v_n=(\frac{1}{n},\frac{1}{\ln(n)})$ (qui tend bien
+TD_Analyse_dans_RN_p31_L5.png	vers $(0,0)$) : $f(v_n)=e^{-\ln(n)/\ln(n)}=\frac{1}{e}$.
+TD_Analyse_dans_RN_p31_L6.png	13. Limite $(-1,0)$ (domaine $x\neq0$). Une fonction à valeur
+TD_Analyse_dans_RN_p31_L7.png	dans $\mathbb{R}^2$ a une limite si et seulement si chacune de ses
+TD_Analyse_dans_RN_p31_L8.png	composantes en a une.
+TD_Analyse_dans_RN_p31_L9.png	Première composante : $\frac{\sin x}{x}\rightarrow1$ et $x^2+y^2-1\rightarrow-1$, donc
+TD_Analyse_dans_RN_p31_L10.png	elle tend vers $-1$.
+TD_Analyse_dans_RN_p31_L11.png	Deuxième composante : $|\sin(x^2)+\sin(y^2)|\le x^2+y^2$, donc
+TD_Analyse_dans_RN_p31_L18.png	C'est un produit de deux fonctions qui ont une limite
+TD_Analyse_dans_RN_p31_L20.png	La seconde ne dépend que de $y$, qui tend vers $0$.
+TD_Analyse_dans_RN_p32_L6.png	1. Pas continue. En polaire, $(x+y)^2=\rho^2(\cos\theta+\sin\theta)^2$
+TD_Analyse_dans_RN_p32_L7.png	$=\rho^2(1+\sin2\theta)$
+TD_Analyse_dans_RN_p32_L8.png	donc, $f(\rho\cos\theta,\rho\sin\theta)=1+\sin(2\theta)$
+TD_Analyse_dans_RN_p32_L9.png	qui dépend de $\theta$ : $f$ n'a pas de limite en $(0,0)$. Par
+TD_Analyse_dans_RN_p32_L10.png	exemple $f(x,0)=1$ et $f(x,-x)=0$.
+TD_Analyse_dans_RN_p32_L11.png	2. Continue.
+TD_Analyse_dans_RN_p32_L14.png	3. Pas continue. Pour $x\neq0$, $f(x,x)=e^{-(1+1)^2}=e^{-4}$, qui ne
+TD_Analyse_dans_RN_p32_L15.png	tend pas vers $f(0,0)=0$.
+TD_Analyse_dans_RN_p33_L1.png	$|f(x,y)|\le\frac{xy}{2|y|}=\frac{|x|}{2}\longrightarrow0$
+TD_Analyse_dans_RN_p33_L2.png	On prolonge en posant $f(0,0)=0$.
+TD_Analyse_dans_RN_p33_L3.png	2. Oui, par $0$. On utilise $\cos x-\cos y=-2\sin(\frac{x+y}{2})\sin(\frac{x-y}{2})$ :
+TD_Analyse_dans_RN_p33_L4.png	$f(x,y)=-\sin(\frac{x+y}{2})\cdot\frac{\sin(\frac{x-y}{2})}{\frac{x-y}{2}}$.
+TD_Analyse_dans_RN_p33_L5.png	Quand $(x,y)\rightarrow(a,a)$ avec $x\neq y$, le premier facteur tend vers
+TD_Analyse_dans_RN_p33_L6.png	$-\sin(a)$ et le second tend vers $1$. Donc $f$ tend vers $-\sin(a)$ ;
+TD_Analyse_dans_RN_p33_L7.png	en $(0,0)$, on prolonge par $f(0,0)=0$
+TD_Analyse_dans_RN_p33_L8.png	3. Non, $f(x,0)=\frac{\sin(x^2)}{x^2}\longrightarrow1$ et $f(0,y)=\frac{\sin(y^2)}{-y^2}\longrightarrow-1$.
+TD_Analyse_dans_RN_p33_L9.png	4. Non, sur la droite $y=x$ : $f(x,x)=\frac{x^3}{x^2+x^4}=\frac{x}{1+x^2}\longrightarrow0$.
+TD_Analyse_dans_RN_p33_L11.png	différentes.
+TD_Analyse_dans_RN_p33_L17.png	des polynômes, donc des fonctions continues sur $\mathbb{R}^2$.
+TD_Analyse_dans_RN_p33_L18.png	$\cdot$ Hors du cercle $(x^2+y^2\neq1)$ : l'ouvert $\{x^2+y^2>1\}$ contient une
+TD_Analyse_dans_RN_p33_L19.png	boule autour du point, sur laquelle $f=P$. $f$ y est donc continue.
+TD_Analyse_dans_RN_p33_L21.png	et comme $y_0^2=1-x_0^2$,
+TD_Analyse_dans_RN_p34_L1.png	Quand $(x,y)\rightarrow(x_0,y_0)$, $f(x,y)$ vaut $P(x,y)$ ou $Q(x,y)$, qui tendent
+TD_Analyse_dans_RN_p34_L2.png	tout les deux vers la même valeur $-\frac{1}{2}x_0^2$. Donc $f$ est $\mathcal{C}^0$ en $(x_0,y_0)$.
+TD_Analyse_dans_RN_p34_L3.png	Finalement, $f$ est continue sur $\mathbb{R}^2$.
+TD_Analyse_dans_RN_p35_L1.png	TD 6 : Dérivées partielles premières
+TD_Analyse_dans_RN_p35_L6.png	1. $f(x,y)=xy$
+TD_Analyse_dans_RN_p35_L7.png	$\frac{\partial f(x,y)}{\partial x}\Big|_{(x,y)}=1\cdot y+x\cdot0=y$
+TD_Analyse_dans_RN_p35_L8.png	$\frac{\partial f(x,y)}{\partial y}\Big|_{(x,y)}=x$
+TD_Analyse_dans_RN_p35_L9.png	2. $f(x,y)=\ln(xy)$ $\partial_x\ln(u)=\frac{u'}{u}$
+TD_Analyse_dans_RN_p35_L10.png	$\frac{\partial f(x,y)}{\partial x}\Big|_{(x,y)}=\frac{y}{xy}=\frac{1}{x}$
+TD_Analyse_dans_RN_p35_L11.png	$\partial_yf(x,y)=\frac{x}{xy}=\frac{1}{y}$
+TD_Analyse_dans_RN_p35_L12.png	3. $f(x,y)=\frac{-3y}{x^2+y^2+1}$
+TD_Analyse_dans_RN_p35_L14.png	$\partial_yf(x,y)=\frac{-3\cdot(x^2+y^2+1)+6y^2}{(x^2+y^2+1)^2}=\frac{-3x^2-3+3y^2}{(x^2+y^2+1)^2}$
+TD_Analyse_dans_RN_p36_L1.png	4. $f(x,y)=\frac{x^2-y^2}{x^2+y^2}$
+TD_Analyse_dans_RN_p36_L2.png	$\partial_xf(x,y)=\frac{2x(x^2+y^2)-2x(x^2-y^2)}{(x^2+y^2)^2}=\frac{4xy^2}{(x^2+y^2)^2}$
+TD_Analyse_dans_RN_p36_L3.png	$\partial_yf(x,y)=\frac{-4x^2y}{(x^2+y^2)^2}$
+TD_Analyse_dans_RN_p36_L4.png	5. $f(x,y)=\frac{\sin(x)-\sin(y)}{x-y}$
+TD_Analyse_dans_RN_p36_L5.png	$\partial_xf(x,y)=\frac{(x-y)\cos(x)-(\sin x-\sin y)}{(x-y)^2}$
+TD_Analyse_dans_RN_p36_L6.png	$\partial_yf(x,y)=-\partial_xf(x,y)$
+TD_Analyse_dans_RN_p36_L9.png	$(x^2+y^2)$
