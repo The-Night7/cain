@@ -2396,3 +2396,53 @@ TD_Analyse_dans_RN_p36_L4.png	5. $f(x,y)=\frac{\sin(x)-\sin(y)}{x-y}$
 TD_Analyse_dans_RN_p36_L5.png	$\partial_xf(x,y)=\frac{(x-y)\cos(x)-(\sin x-\sin y)}{(x-y)^2}$
 TD_Analyse_dans_RN_p36_L6.png	$\partial_yf(x,y)=-\partial_xf(x,y)$
 TD_Analyse_dans_RN_p36_L9.png	$(x^2+y^2)$
+TD_Analyse_dans_RN_p37_L2.png	$N=(4x^3-12xy^2)(x^2+y^2)-(4x^3y-4xy^3)(2y)$
+TD_Analyse_dans_RN_p37_L4.png	$=4x^5-8x^3y^2-4xy^4-8x^3y^2$
+TD_Analyse_dans_RN_p37_L5.png	$N=4x^5-16x^3y^2-4xy^4$
+TD_Analyse_dans_RN_p37_L6.png	7. $f(x,y)=\arctan(\frac{y}{x})$ $(\arctan u)'=\frac{u'}{1+u^2}$ avec $u=\frac{y}{x}$
+TD_Analyse_dans_RN_p37_L7.png	$\partial_x\frac{y}{x}=y\partial_xx^{-1}=y\frac{-1}{x^2}=\frac{-y}{x^2}$
+TD_Analyse_dans_RN_p37_L8.png	$\partial_xf(x,y)=\frac{-\frac{y}{x^2}}{1+(\frac{y}{x})^2}=\frac{-y}{x^2+y^2}$
+TD_Analyse_dans_RN_p37_L9.png	$\partial_y\frac{y}{x}=\frac{1}{x}$
+TD_Analyse_dans_RN_p37_L10.png	$\partial_yf(x,y)=\frac{1}{1+\frac{y^2}{x^2}}\cdot\frac{1}{x}=\frac{x}{x+\frac{y^2}{x^2}}\cdot\frac{1}{x}=\frac{x}{x^2+y^2}$
+TD_Analyse_dans_RN_p37_L11.png	8. $f(x,y)=\arctan(\frac{x+y}{1-xy})$
+TD_Analyse_dans_RN_p37_L12.png	$\partial_x\frac{x+y}{1-xy}=\frac{1\cdot(1-xy)-(x+y)(-y)}{(1-xy)^2}=\frac{1-xy-(-xy)+y^2}{(1-xy)^2}$
+TD_Analyse_dans_RN_p37_L13.png	$=\frac{1+y^2}{(1-xy)^2}$
+TD_Analyse_dans_RN_p37_L14.png	$\partial_xf(x,y)=\frac{1}{1+\frac{(x+y)^2}{(1-xy)^2}}\cdot\frac{1+y^2}{(1-xy)^2}=\frac{1+y^2}{(1-xy)^2+(x+y)^2}$
+TD_Analyse_dans_RN_p38_L1.png	9. $f(x,y)=(x^2+y^2)^{\frac{1}{3}}$
+TD_Analyse_dans_RN_p38_L2.png	$\partial_xf(x,y)=2x\times\frac{1}{3}(x^2+y^2)^{\frac{1}{3}-1}=\frac{2}{3}x(x^2+y^2)^{-\frac{2}{3}}$
+TD_Analyse_dans_RN_p38_L3.png	$=\frac{2}{3}\frac{x}{(x^2+y^2)^{\frac{2}{3}}}$
+TD_Analyse_dans_RN_p38_L5.png	$\partial_yf(x,y)=$ ? $f(x,y)=f(y,x)$
+TD_Analyse_dans_RN_p38_L8.png	$(g\circ f)'=g'\circ f\times f'$
+TD_Analyse_dans_RN_p38_L9.png	8. $f(x,y)=\arctan(\frac{x+y}{1-xy})=f(y,x)$
+TD_Analyse_dans_RN_p38_L10.png	$\partial_xf(x,y)=$
+TD_Analyse_dans_RN_p38_L11.png	$(g\circ f)'=g'\circ f\times f'$
+TD_Analyse_dans_RN_p38_L12.png	$f=\frac{x+y}{1-xy}$ $f'=\frac{(1-xy)+y(x+y)}{(1-xy)^2}=\frac{1+y^2}{(1-xy)^2}$
+TD_Analyse_dans_RN_p38_L13.png	$g=\arctan(X)$ $g'=\frac{1}{1+X^2}$
+TD_Analyse_dans_RN_p38_L14.png	25. $f(x,y,z)=x\cos(xz)+\ln(2-\sin^2(y+z))$
+TD_Analyse_dans_RN_p38_L15.png	$\partial_xf(x,y)=\cos(xz)-xz\sin(xz)$
+TD_Analyse_dans_RN_p38_L16.png	$\partial_yf(x,y)=\frac{-2\sin(y+z)\cos(y+z)}{2-\sin^2(y+z)}$
+TD_Analyse_dans_RN_p39_L1.png	$\partial_zf(x,y)=-x^2\sin(xz)-\frac{2\sin(y+z)\cos(y+z)}{2-\sin^2(y+z)}$
+TD_Analyse_dans_RN_p39_L3.png	$\partial_xh(x)=1$ $\partial_Xg(X)=yX^{y-1}$
+TD_Analyse_dans_RN_p39_L9.png	11. $f(x,y)=\cos(x+y^2)$ $u=x+y^2$ $(\cos u)'=-u'\sin u$
+TD_Analyse_dans_RN_p39_L10.png	$\partial_x\cos(x+y^2)=-\sin(x+y^2)$
+TD_Analyse_dans_RN_p39_L11.png	$\partial_y\cos(x+y^2)=-2y\sin(x+y^2)$
+TD_Analyse_dans_RN_p39_L12.png	12. $f(x,y)=e^{\sin(\frac{y}{x})}$ $g(X)=e^X$ $h(x,y)=\sin(\frac{y}{x})$
+TD_Analyse_dans_RN_p39_L13.png	$g'\circ h\times h'$
+TD_Analyse_dans_RN_p40_L1.png	$\partial_yh(x,y)=\frac{1}{x}\cos(\frac{y}{x})$
+TD_Analyse_dans_RN_p40_L2.png	$\frac{1}{x}\cos(\frac{y}{x})\cdot\exp[\sin(\frac{y}{x})]$
+TD_Analyse_dans_RN_p40_L3.png	13. $f(x,y)=\ln(x+\sqrt{x^2+y^2})$
+TD_Analyse_dans_RN_p40_L8.png	$\partial_xf(x,y)=\frac{1}{x+\sqrt{x^2+y^2}}\cdot\frac{x+\sqrt{x^2+y^2}}{\sqrt{x^2+y^2}}=\frac{1}{\sqrt{x^2+y^2}}$
+TD_Analyse_dans_RN_p40_L9.png	$\partial_yf(x,y)=\frac{1}{x+\sqrt{x^2+y^2}}\cdot\frac{y}{\sqrt{x^2+y^2}}$
+TD_Analyse_dans_RN_p40_L10.png	$=\frac{y}{x\sqrt{x^2+y^2}+x^2+y^2}$
+TD_Analyse_dans_RN_p40_L11.png	14. $f(x,y)=\frac{x}{\sqrt{x^2-y}}$
+TD_Analyse_dans_RN_p40_L12.png	$u=x\longrightarrow\partial_xu=1$
+TD_Analyse_dans_RN_p40_L13.png	$v=\sqrt{x^2-y}\longrightarrow\partial_xv=\frac{2x}{2\sqrt{x^2-y}}=\frac{x}{\sqrt{x^2-y}}$
+TD_Analyse_dans_RN_p40_L15.png	$x^2$
+TD_Analyse_dans_RN_p40_L16.png	$N=1\cdot\sqrt{x^2-y}-x(\frac{x}{\sqrt{x^2-y}})=\sqrt{x^2-y}-\frac{x^2}{\sqrt{x^2-y}}$
+TD_Analyse_dans_RN_p40_L17.png	$N=\frac{x^2-y-x^2}{\sqrt{x^2-y}}=-\frac{y}{\sqrt{x^2-y}}$
+TD_Analyse_dans_RN_p41_L1.png	$\partial_xf(x,y)=\frac{1}{x^2-y}\cdot-\frac{y}{\sqrt{x^2-y}}=-\frac{y}{(x^2-y)^{\frac{3}{2}}}$
+TD_Analyse_dans_RN_p41_L2.png	$\partial_yu=0$ $\partial_yv=\frac{-1}{2\sqrt{x^2-y}}$
+TD_Analyse_dans_RN_p41_L4.png	15. $f(x,y,z)=x^2yz^3+xy-z$
+TD_Analyse_dans_RN_p41_L5.png	$\partial_xf(x,y,z)=2xyz^3+y-0$
+TD_Analyse_dans_RN_p41_L7.png	16. $f(x,y,z)=x\sqrt{yz}$
+TD_Analyse_dans_RN_p41_L12.png	18. $f(x,y,z,t)=\frac{x-y}{z-t}=\frac{x}{z-t}-\frac{y}{z-t}$
