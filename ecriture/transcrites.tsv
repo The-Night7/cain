@@ -937,3 +937,69 @@ Révisions_CC1_p5_L1.png	2. $\sum_{n\ge1}\frac{n^{\ln(n)}}{n!}$ avec $u_n=\frac{
 Révisions_CC1_p5_L2.png	Utilisons la règle de d'Alembert :
 Révisions_CC1_p5_L4.png	or $\ln(n+1)^2-\ln(n)^2=(\ln(n+1)+\ln(n))(\ln(n+1)-\ln(n))$
 Révisions_CC1_p5_L5.png	$=(\ln(n+1)+\ln(n)).\ln(1+\frac{1}{n})\sim\frac{2\ln(n)}{n}\rightarrow0$.
+Révisions_CC1_p5_L7.png	3. $\sum_{n\ge2}\frac{1}{\sqrt{n^2-1}}-\frac{1}{\sqrt{n^2+1}}$
+Révisions_CC1_p5_L8.png	Pour $n\ge2$, $\sqrt{n^2-1}<\sqrt{n^2+1}$ donc le terme est positif.
+Révisions_CC1_p5_L9.png	En factorisant par $\frac{1}{n}$ et avec $(1+x)^{-\frac{1}{2}}=1-\frac{x}{2}+O(x^2)$ :
+Révisions_CC1_p5_L10.png	$\frac{1}{\sqrt{n^2-1}}-\frac{1}{\sqrt{n^2+1}}=\frac{1}{n}[(1-\frac{1}{n^2})^{-\frac{1}{2}}-(1+\frac{1}{n^2})^{-1/2}]=\frac{1}{n}[\frac{1}{n^2}+O(\frac{1}{n^4})]$
+Révisions_CC1_p5_L11.png	Le terme est équivalent à $\frac{1}{n^3}$ : par comparaison avec $\sum\frac{1}{n^3}$, la
+Révisions_CC1_p5_L12.png	série converge.
+Révisions_CC1_p5_L18.png	1. $\frac{(n+1)^2}{n(n+2)}=\frac{n^2+2n+1}{n^2+2n}=1+\frac{1}{n(n+2)}$, donc
+Révisions_CC1_p6_L1.png	2. $u_n=2\ln(n+1)-\ln(n)-\ln(n+2)=(\ln(n+1)-\ln(n))-(\ln(n+2)-\ln(n+1))$.
+Révisions_CC1_p6_L2.png	Par telescopage, pour $N\ge1$ :
+Révisions_CC1_p6_L3.png	$\sum_{n=1}^{N}u_n=(\ln(N+1)-\ln(1))-(\ln(N+2)-\ln(2))=\ln(2)+\ln(\frac{N+1}{N+2})$
+Révisions_CC1_p6_L5.png	$\ln(2)$
+Révisions_CC1_p6_L6.png	Donc $\sum_{n=1}^{+\infty}u_n=\ln(2)$.
+Révisions_CC1_p6_L15.png	1. $\sin x=x-\frac{x^3}{6}+O(x^5)$ donc $n\sin\frac{1}{n}=1-\frac{1}{6n^2}+O(\frac{1}{n^4})$, puis
+Révisions_CC1_p6_L16.png	$\ln(u_n)=n^a\ln(1-\frac{1}{6n^2}+O(\frac{1}{n^4}))=n^a(-\frac{1}{6n^2}+O(\frac{1}{n^4}))$
+Révisions_CC1_p6_L17.png	$=-\frac{1}{6}n^{a-2}+o(n^{a-2})$
+Révisions_CC1_p6_L18.png	Donc $\lambda=-\frac{1}{6}$.
+Révisions_CC1_p6_L19.png	2. Si $a<2$, $n^{a-2}\rightarrow0$, donc $\ln(u_n)\rightarrow0$ et $u_n\rightarrow1\neq0$ :
+Révisions_CC1_p6_L20.png	la série diverge grossièrement.
+Révisions_CC1_p6_L21.png	3. Si $a>2$, posons $\delta=a-2>0$. D'après 1,
+Révisions_CC1_p7_L1.png	$\ln(u_n)=-\frac{n^\delta}{6}(1+o(1))$, donc
+Révisions_CC1_p7_L2.png	$\ln(n^2u_n)=2\ln(n)-\frac{n^\delta}{6}(1+o(1))=n^\delta(\frac{2\ln(n)}{n^\delta}-\frac{1}{6}+o(1))$
+Révisions_CC1_p7_L4.png	$-\infty$
+Révisions_CC1_p7_L5.png	car $\frac{\ln(n)}{n^\delta}\rightarrow0$ par cc. Ainsi, $n^2u_n\rightarrow0$, c'est à dire
+Révisions_CC1_p7_L6.png	$u_n=o(\frac{1}{n^2})$ : par la règle de Riemann ($\alpha=2>1$), la
+Révisions_CC1_p7_L7.png	série converge.
+Révisions_CC1_p8_L1.png	CC1 - 2023/2024 - V1
+Révisions_CC1_p8_L5.png	La série converge si et seulement si $|q|<1$, et alors
+Révisions_CC1_p8_L6.png	$\sum_{n=0}^{+\infty}q^n=\frac{1}{1-q}$.
+Révisions_CC1_p8_L7.png	• Si $|q|\ge1$ : $|q^n|=|q|^n\ge1$ pour tout $n$, donc $q^n$ ne
+Révisions_CC1_p8_L8.png	tend pas vers $0$ et la série diverge grossièrement.
+Révisions_CC1_p8_L9.png	• Si $|q|<1$ : on a $q\neq1$ et, pour tout $N$, $S_N=\sum_{n=0}^{N}q^n=\frac{1-q^{N+1}}{1-q}$
+Révisions_CC1_p8_L10.png	(on le vérifie en dvlp $(1-q)S_N=S_N-qS_N=1-q^{N+1}$,
+Révisions_CC1_p8_L12.png	$S_N\rightarrow\frac{1}{1-q}$ : la série converge et sa somme vaut $\frac{1}{1-q}$.
+Révisions_CC1_p8_L19.png	1. Pour $k\ge1$, $2k^2-1>0$ : la série est à termes positifs.
+Révisions_CC1_p9_L1.png	la série converge : $S$ est bien un réel.
+Révisions_CC1_p9_L2.png	2. On réduit au même dénominateur $k^2(k+1)^2$ :
+Révisions_CC1_p9_L3.png	$(2k-1)(k+1)^2-(2k+1)(k^2)=(2k-1)(k^2+2k+1)-(2k^3+k^2)$
+Révisions_CC1_p9_L5.png	$=4k^2-2k^2-1$
+Révisions_CC1_p9_L6.png	$=2k^2-1$
+Révisions_CC1_p9_L7.png	d'où l'égalité $\frac{2k^2-1}{k^2(k+1)^2}=\frac{2k-1}{k^2}-\frac{2k+1}{(k+1)^2}$
+Révisions_CC1_p9_L8.png	3. Posons $v_k=\frac{2k-1}{k^2}$ ; d'après 2.
+Révisions_CC1_p10_L1.png	CC1 - 2025 - 2026
+Révisions_CC1_p10_L6.png	1. Une série $\sum u_n$ est alternée si $\exists n_0$ tel que $\forall n\ge n_0$,
+Révisions_CC1_p10_L7.png	$u_n=(-1)^n|u_n|$, ou bien $u_n(-1)^{n+1}|u_n|$.
+Révisions_CC1_p10_L8.png	2. a) Soit $\sum u_n$ avec $u_n\neq0$ à partir d'un certain rang.
+Révisions_CC1_p10_L9.png	Pour $l=\lim_{n\rightarrow+\infty}|\frac{u_{n+1}}{u_n}|$ :
+Révisions_CC1_p10_L10.png	si $l<1$, la série cv
+Révisions_CC1_p10_L11.png	si $l>1$ ou $l=+\infty$, elle diverge
+Révisions_CC1_p10_L12.png	si $l=1$, on ne peut pas conclure par cette règle.
+Révisions_CC1_p10_L13.png	b) Pour tout $n\ge1$, $u_n\neq0$ et
+Révisions_CC1_p10_L14.png	$|\frac{u_{n+1}}{u_n}|=\frac{2^{n+1}}{(n+1)(n+2)}\frac{n(n+1)}{2^n}=\frac{2n}{n+2}\rightarrow2>1$
+Révisions_CC1_p10_L15.png	la série diverge.
+Révisions_CC1_p11_L2.png	Le terme de comparaison est positif. La série de Riemann
+Révisions_CC1_p11_L3.png	d'exposant $\alpha=\frac{1}{2}<1$ diverge ; il en est de même de $\sum u_n$
+Révisions_CC1_p11_L5.png	On utilise la règle de cauchy :
+Révisions_CC1_p11_L8.png	$n^{\frac{3}{2}}u_n=\frac{n^{\frac{3}{2}}\ln(n)}{n^2+n}\sim\frac{\ln(n)}{\sqrt{n}}\rightarrow0$
+Révisions_CC1_p11_L9.png	La série converge. On pouvait aussi raisonner par
+Révisions_CC1_p12_L1.png	1. $\sum_{n\ge1}\frac{n^2-1}{(n+1)^2\sqrt{n}}$ avec $u_n=\frac{n^2-1}{(n+1)^2\sqrt{n}}$
+Révisions_CC1_p12_L2.png	$u_n\sim\frac{n^2}{n^2\sqrt{n}}\sim\frac{1}{\sqrt{n}}\Leftrightarrow\frac{1}{n^{\frac{1}{2}}}$ série de Riemann dv
+Révisions_CC1_p12_L3.png	donc la série diverge.
+Révisions_CC1_p12_L7.png	$\sqrt[n]{|u_n|}=\frac{n^{\frac{1}{\sqrt{n}}}}{\sqrt{n}}=\frac{e^{\ln(n^{\frac{1}{\sqrt{n}}})}}{\sqrt{n}}=\frac{e^{\frac{\ln(n)}{\sqrt{n}}}}{\sqrt{n}}\rightarrow0<1$,
+Révisions_CC1_p12_L8.png	car $e^{\frac{\ln(n)}{\sqrt{n}}}\rightarrow e^0=1$. la série converge
+Révisions_CC1_p12_L9.png	3. $\sum_{n\ge1}\frac{\ln n}{n^2+n}$ Utilisons le lemme de Riemann avec
+Révisions_CC1_p12_L10.png	$\alpha=\frac{3}{2}$ tq $n^\alpha u_n=\frac{n^{\frac{3}{2}}\ln n}{n^2+n}=\frac{n^{\frac{3}{2}}\ln n}{n^2(1+\frac{1}{n})}=\frac{n^{-\frac{1}{2}}\ln n}{1+\frac{1}{n}}$
+Révisions_CC1_p12_L11.png	$=\frac{\ln n}{\sqrt{n}(1+\frac{1}{n})}$
+Révisions_CC1_p12_L13.png	La série converge.
