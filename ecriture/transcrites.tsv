@@ -415,3 +415,159 @@ Cours_Magistral_Ch1_p24_L8.png	De plus, toujours en utilisant l'encadrement $S_{
 Cours_Magistral_Ch1_p24_L12.png	numériques de la forme $\sum\frac{(-1)^n}{n^\alpha}$ avec $\alpha\in\mathbb{R}$.
 Cours_Magistral_Ch1_p24_L13.png	Théorème : Une série de Riemann alternée converge
 Cours_Magistral_Ch1_p24_L14.png	ssi $\alpha>1$.
+Cours_Magistral_Ch1_p24_L15.png	Preuve :
+Cours_Magistral_Ch1_p24_L16.png	* Si $\alpha\le0$ la suite diverge donc la série diverge
+Cours_Magistral_Ch1_p24_L17.png	* Si $\alpha>1$ alors la série converge absolument
+Cours_Magistral_Ch1_p24_L18.png	* Si $0<\alpha\le1$ alors on peut utiliser le TSSA :
+Cours_Magistral_Ch1_p24_L19.png	on note :
+Cours_Magistral_Ch1_p24_L20.png	* $\sum u_n$ est alternée puisque $|u_n|=\frac{1}{n^\alpha}$ donc $u_n=(-1)^n|u_n|$.
+Cours_Magistral_Ch1_p24_L21.png	* La suite $(|u_n|)_{n\in\mathbb{N}}$, càd $(\frac{1}{n^\alpha})_{n\in\mathbb{N}}$ est décroissante
+Cours_Magistral_Ch1_p25_L1.png	car les fonctions $f:x\mapsto(\frac{1}{n^\alpha})_{n\in\mathbb{N}}$ est décroissante
+Cours_Magistral_Ch1_p25_L5.png	Théorème (Règle d'Abel) :
+Cours_Magistral_Ch1_p25_L6.png	Soient
+Cours_Magistral_Ch1_p25_L16.png	Preuve : On note $V_n=\sum_{k=0}^{n}v_n$, par hypothèse $\exists M>0$ tq
+Cours_Magistral_Ch1_p25_L17.png	$\forall n\in\mathbb{N}$ $|V_n|\le M$.
+Cours_Magistral_Ch1_p25_L18.png	On remarque que, $\forall k\in\mathbb{N}$, $v_k=V_k-V_{k-1}$ et on en déduit
+Cours_Magistral_Ch1_p26_L17.png	Exemple : Etude de $\sum_{n\in\mathbb{N}}\frac{\cos(n\theta)}{n}$
+Cours_Magistral_Ch1_p26_L18.png	Théorème Critère de Cauchy :
+Cours_Magistral_Ch1_p27_L1.png	$\exists N\in\mathbb{N}(\forall p,q>N,p\le q:|S_q-S_p|<\varepsilon$
+Cours_Magistral_Ch1_p27_L3.png	$|\sum u_k|<\varepsilon$
+Cours_Magistral_Ch1_p27_L4.png	Remarque : regroupement de termes
+Cours_Magistral_Ch1_p27_L5.png	Attention On ne peut pas déterminer la nature d'une série
+Cours_Magistral_Ch1_p27_L6.png	en regroupant ses termes.
+Cours_Magistral_Ch1_p27_L7.png	Exemple : Pour la série $\sum_{n\ge0}(-1)^n$, $u_n=(-1)^n$
+Cours_Magistral_Ch1_p27_L9.png	On pourrait vouloir définir $v_n=u_{2n}+u_{2n+1}$ et penser que
+Cours_Magistral_Ch1_p27_L10.png	$\sum_{n\ge0}v_n$ et $\sum u_n$ sont similaires.
+Cours_Magistral_Ch1_p27_L11.png	C'est faux, $\forall n\in\mathbb{N}$, $v_n=0$ donc $\sum_{n\ge0}v_n=\sum0$ cv or $(u_n)_{n\in\mathbb{N}}$
+Cours_Magistral_Ch1_p27_L12.png	diverge donc $\sum u_n$ DVG.
+Cours_Magistral_Ch1_p27_L13.png	IV Méthode d'évaluation
+Cours_Magistral_Ch1_p27_L14.png	1) Télescopage
+Cours_Magistral_Ch1_p27_L15.png	Prop : Soient $(u_n)$ une suite numérique et $\forall n\ge n_0$. $V_n=u_{n+1}-u_n$
+Cours_Magistral_Ch1_p27_L16.png	La série $\sum_{n\ge n_0}V_n$ converge ssi la suite $(u_n)$ converge et on a
+Cours_Magistral_Ch1_p27_L17.png	$\sum_{n=n_0}^{+\infty}V_n=\lim_{n\rightarrow+\infty}u_n-u_{n_0}$
+Cours_Magistral_Ch1_p27_L18.png	Preuve : Pour tout $n\ge n_0$ :
+Cours_Magistral_Ch1_p27_L19.png	$\sum_{k=n_0}^{n}v_k=\sum u_{k+1}-u_k$
+Cours_Magistral_Ch1_p27_L20.png	$=\sum u_{k+1}-\sum u_k$
+Cours_Magistral_Ch1_p27_L21.png	$=\sum_{k=0}^{n+1}u_k-\sum_{k=0}^{n}u_k=u_{n+1}-u_{n_0}$
+Cours_Magistral_Ch1_p28_L1.png	On retrouve le résultat en passant à la limite A.
+Cours_Magistral_Ch1_p28_L15.png	(suite des sommes partielles est minorée par une fonction
+Cours_Magistral_Ch1_p28_L16.png	qui diverge vers $+\infty$)
+Cours_Magistral_Ch1_p29_L1.png	certain rang (car $f$ monotone) et bornée)
+Cours_Magistral_Ch1_p29_L2.png	Dans ce cas, on a aussi une estimation de la somme
+Cours_Magistral_Ch1_p29_L3.png	$l-F(2)\le\sum_{n=2}^{+\infty}u_n\le l-F(1)$
+Cours_Magistral_Ch1_p29_L4.png	Remarque : Dans le cas $\lim F(n)=+\infty$ on a aussi un
+Cours_Magistral_Ch1_p29_L5.png	équivalent $S_n\sim_{n\rightarrow+\infty}F(n)$ (pour la série harmonique : $\sum_{k=1}^{n}\frac{1}{k}\sim\ln(n)$
+Cours_Magistral_Ch1_p29_L6.png	Dans le cas $\lim F(n)=l\in\mathbb{R}$ on a $R_n=\sum_{k=n+1}^{+\infty}u_k\sim_{n\rightarrow+\infty}l-F(n)$
+Cours_Magistral_Ch1_p29_L7.png	3) Valeur approchée de la somme
+Cours_Magistral_Ch1_p29_L8.png	Question : Si $\sum_{n\ge0}u_n$ cv et $\sum_{n=0}^{+\infty}u_n=S\in\mathbb{R}$, combien de
+Cours_Magistral_Ch1_p29_L9.png	termes de $(u_n)$ faut-il sommer pour obtenir une valeur
+Cours_Magistral_Ch1_p29_L10.png	approchée de $S$ à $10^{-p}$ près ($p\in\mathbb{N}$)
+Cours_Magistral_Ch1_p29_L11.png	Cas des séries alternées :
+Cours_Magistral_Ch1_p29_L14.png	Si on veut une valeur approchée de $S$ à $10^{-4}$ près
+Cours_Magistral_Ch1_p29_L15.png	on cherche $n$ tel que $|\frac{(-1)^n}{n^2}|\le10^{-4}$
+Cours_Magistral_Ch1_p29_L16.png	càd $n^2\ge10^4\rightarrow n\ge10^2$
+Cours_Magistral_Ch1_p29_L18.png	approchée à $10^{-4}$ près de $S$.
+Cours_Magistral_Ch1_p30_L10.png	On cherche une valeur approchée de $e$ à $10^{-5}$. Pour tout $n\ge0$,
+Cours_Magistral_Ch1_p30_L11.png	$\frac{u_{n+1}}{u_n}=\frac{n!}{(n+1)!}=\frac{1}{n+1}$.
+Cours_Magistral_Ch1_p30_L12.png	En particulier, pour $\lambda=\frac{1}{2}$ et $\forall n\ge1$ : $0<\frac{u_{n+1}}{u_n}<\frac{1}{2}$
+Cours_Magistral_Ch1_p30_L13.png	$R_n\le\frac{u_n(\frac{1}{2})^{n+1}}{(1-\frac{1}{2})(\frac{1}{2})^1}=(\frac{1}{2})^{n-1}$
+Cours_Magistral_Ch1_p30_L15.png	$\Rightarrow5\ln(10)\le(n-1)\ln(2)$
+Cours_Magistral_Ch1_p30_L16.png	$\Rightarrow n\ge1+5(\frac{\ln(10)}{\ln(2)})\simeq17,5$
+Cours_Magistral_Ch1_p30_L17.png	donc $R_{18}<10^{-5}$.
+Cours_Magistral_Ch2_p2_L2.png	II Convergences de suites de fonctions
+Cours_Magistral_Ch2_p2_L3.png	1) Convergence simple :
+Cours_Magistral_Ch2_p2_L4.png	Def : On appelle suite de fonctions sur une famille (infinie)
+Cours_Magistral_Ch2_p2_L6.png	. $\mathbb{K}=\mathbb{R}$ ou $\mathbb{C}$
+Cours_Magistral_Ch2_p2_L7.png	Def : Soient $(f_n)_{n\in\mathbb{N}}$ une suite de fonctions de $X$ dans $\mathbb{K}$ et $f$ une fonction
+Cours_Magistral_Ch2_p2_L8.png	de $X$ dans $\mathbb{K}$.
+Cours_Magistral_Ch2_p2_L9.png	On dit que la suite $(f_n)_{n\in\mathbb{N}}$ converge simplement sur $X$ vers $f$
+Cours_Magistral_Ch2_p2_L10.png	si pour tout $x\in X$, la suite numérique $(f_n(x))_{n\in\mathbb{N}}$ converge vers
+Cours_Magistral_Ch2_p2_L11.png	$f(x)$ en d'autres termes : $\forall x\in X$, $\lim_{n\rightarrow+\infty}f_n(x)=f(x)$
+Cours_Magistral_Ch2_p2_L12.png	ou encore, $\forall x\in X$, $\forall\varepsilon>0$, $\exists n_0\in\mathbb{N}$, $/\forall n\ge n_0$, $|f_n(x)-f(x)|<\varepsilon$.
+Cours_Magistral_Ch2_p2_L13.png	On note alors $f_n\xrightarrow[+\infty]{cvs}f$ sur $X$.
+Cours_Magistral_Ch2_p3_L1.png	Prop : Si $(f_n)$ cvs sur $X$ vers $f$ alors la limite simple $f$ est unique.
+Cours_Magistral_Ch2_p3_L2.png	Preuve : $\forall x\in X$, la suite numérique $(f_n(x))$ converge donc
+Cours_Magistral_Ch2_p3_L3.png	sa limite est unique et c'est la valeur de $f(x)$.
+Cours_Magistral_Ch2_p3_L6.png	tout ensemble $X'$ avec $X'\subset X$.
+Cours_Magistral_Ch2_p3_L7.png	Def : Soient $(f_n)$ une suite de fonctions de $X$ dans $\mathbb{K}$
+Cours_Magistral_Ch2_p3_L8.png	et $f:X\rightarrow\mathbb{K}$. On appelle domaine de convergence
+Cours_Magistral_Ch2_p3_L10.png	converge.
+Cours_Magistral_Ch2_p3_L11.png	Prop : La cvs est stable par combinaison linéaire et
+Cours_Magistral_Ch2_p3_L12.png	par produit interne :
+Cours_Magistral_Ch2_p3_L13.png	* si $(f_n)_{n\in\mathbb{N}}$ et $(g_n)_{n\in\mathbb{N}}$ deux suites de fonctions qui cvs sur
+Cours_Magistral_Ch2_p3_L14.png	$X$ vers $f$ et $g$ et $\forall\lambda,\mu\in\mathbb{K}$
+Cours_Magistral_Ch2_p3_L15.png	$(\lambda f_n+\mu g_n)_{n\in\mathbb{N}}$ cvs sur $X$ vers $\lambda f+\mu g$
+Cours_Magistral_Ch2_p3_L16.png	* Si $(f_n)_{n\in\mathbb{N}}$ et $(g_n)_{n\in\mathbb{N}}$ sont 2 suites de fonction qui cvs
+Cours_Magistral_Ch2_p3_L17.png	sur $X$ vers $f$ et $g$ donc $(f_n\times g_n)_{n\in\mathbb{N}}$ cvs vers $f\times g$
+Cours_Magistral_Ch2_p3_L18.png	Corollaire : $(f_n)$ cvs sur $X$ vers $f$ ssi $(f-f_n)_{n\in\mathbb{N}}$ cvs sur
+Cours_Magistral_Ch2_p3_L19.png	$X$ vers la fonction nulle.
+Cours_Magistral_Ch2_p3_L20.png	2) Convergence uniforme
+Cours_Magistral_Ch2_p4_L1.png	Def : Soient $(f_n)_{n\in\mathbb{N}}$ une suite de fonctions de $X$ dans $\mathbb{K}$
+Cours_Magistral_Ch2_p4_L2.png	et $f:X\rightarrow\mathbb{K}$.
+Cours_Magistral_Ch2_p4_L3.png	On dit que $(f_n)_{n\in\mathbb{N}}$ cvu sur $X$ vers $f$ si
+Cours_Magistral_Ch2_p4_L4.png	$\forall\varepsilon>0,\exists n_0\in\mathbb{N}/\forall n\ge n_0$ $\forall x\in X$ $|f_n(x)-f(x)|\le\varepsilon$
+Cours_Magistral_Ch2_p4_L5.png	càd : $\forall\varepsilon>0\exists n_0\in\mathbb{N}$ tq $\forall n\ge n_0$ $\sup|f_n(x)-f(x)|\le\varepsilon$
+Cours_Magistral_Ch2_p4_L8.png	Corollaire :
+Cours_Magistral_Ch2_p4_L9.png	Toutes suite de fonctions qui converge uniformément sur $X$ converge
+Cours_Magistral_Ch2_p4_L10.png	simplement sur $X$
+Cours_Magistral_Ch2_p4_L11.png	La réciproque est fausse.
+Cours_Magistral_Ch2_p4_L12.png	Preuve : Si $(f_n)$ cvu sur $X$ vers $f$ d'où :
+Cours_Magistral_Ch2_p4_L13.png	$\forall\varepsilon>0,\exists n_0\in\mathbb{N}$ tq $\forall n\ge n_0$ $\sup|f_n(x)-f(x)|\le\varepsilon$
+Cours_Magistral_Ch2_p4_L14.png	En particulier, $\forall x_0\in X$ : $|f_n(x_0)-f(x_0)|\le\sup|f_n(x)-f(x)|$
+Cours_Magistral_Ch2_p4_L15.png	donc $\forall\varepsilon>0$ $\exists n_0\in\mathbb{N}/\forall n\ge n_0$ $|f_n(x)-f(x)|\le\varepsilon$
+Cours_Magistral_Ch2_p4_L16.png	ainsi $\lim_{n\rightarrow+\infty}|f_n(x_0)-f(x_0)|=0\Rightarrow\lim_{n\rightarrow+\infty}f_n(x_0)=f(x_0)$
+Cours_Magistral_Ch2_p4_L17.png	$(f_n)$ cvs sur $X$ vers $f$.
+Cours_Magistral_Ch2_p5_L1.png	Corollaire : (
+Cours_Magistral_Ch2_p5_L2.png	Une suite $(f_n)$ ne cvu pas sur $X$ vers $f$ si
+Cours_Magistral_Ch2_p5_L3.png	$\exists\varepsilon>0,\forall n\in\mathbb{N}$ il existe $x\in X$ pour lequel $|f_n(x)-f(x)|>\varepsilon$
+Cours_Magistral_Ch2_p5_L4.png	Exemple : (cvs $\not\Rightarrow$ cvu)
+Cours_Magistral_Ch2_p5_L5.png	On considère la suite $f_n:[0,1]\rightarrow\mathbb{R}$
+Cours_Magistral_Ch2_p5_L6.png	$x\mapsto x^n$
+Cours_Magistral_Ch2_p5_L7.png	étude de la cvs :
+Cours_Magistral_Ch2_p5_L8.png	* $\forall x\in[0,1[$
+Cours_Magistral_Ch2_p5_L13.png	Prop : La cvu est stable par combinaison linéaires :
+Cours_Magistral_Ch2_p5_L14.png	si $(f_n)_{n\in\mathbb{N}}$ et $(g_n)_{n\in\mathbb{N}}$ sont deux suites de fonctions, qui cvu
+Cours_Magistral_Ch2_p5_L15.png	sur $X$ vers $f$ et $g$, et $\lambda,\mu\in\mathbb{K}$.
+Cours_Magistral_Ch2_p6_L1.png	Alors la suite $(\lambda f_n+\mu g_n)_{n\in\mathbb{N}}$ CVU sur $X$ vers $\lambda f+\mu g$.
+Cours_Magistral_Ch2_p6_L3.png	$\sup|\lambda f(x)+\mu g(x)|\le|\lambda|\sup|f(x)|+|\mu|\sup|g(x)|$
+Cours_Magistral_Ch2_p6_L9.png	Néanmoins : Pour $n\in\mathbb{N}$
+Cours_Magistral_Ch2_p6_L10.png	$\forall x\in\mathbb{R}$, $f_n(x)g_n(x)=(x+\frac{1}{n})(x+\frac{1}{n})=x^2+2\frac{x}{n}+\frac{1}{n^2}$
+Cours_Magistral_Ch2_p6_L11.png	donc $|f_n(x)g_n(x)-f(x)g(x)|=|2\frac{x}{n}+\frac{1}{n^2}|$
+Cours_Magistral_Ch2_p6_L14.png	donc $(f_ng_n)$ ne cvu pas sur $\mathbb{R}$.
+Cours_Magistral_Ch2_p7_L8.png	Def : (CVLU)
+Cours_Magistral_Ch2_p7_L9.png	Soient $(f_n)$ une suite de fonction de $I$ dans $\mathbb{K}$ et $f:I\rightarrow\mathbb{K}$
+Cours_Magistral_Ch2_p7_L10.png	On dit que $(f_n)$ converge localement uniformément sur $I$
+Cours_Magistral_Ch2_p7_L11.png	vers $f$ si elle converge uniformément sur tout segment
+Cours_Magistral_Ch2_p7_L12.png	(intervalle fermé et borné) de $I$.
+Cours_Magistral_Ch2_p7_L13.png	Exemple : $f_n:\mathbb{R}\rightarrow\mathbb{R}$ $x\rightarrow e^{x-\frac{1}{n}}$
+Cours_Magistral_Ch2_p7_L14.png	*) cvs sur $\mathbb{R}$ : $\forall x\in\mathbb{R}$, $\lim f_n(x)=\lim_{n\rightarrow+\infty}e^{x-\frac{1}{n}}=e^x$
+Cours_Magistral_Ch2_p7_L15.png	donc $(f_n)$ cvs sur $\mathbb{R}$ vers $f:x\rightarrow e^x$
+Cours_Magistral_Ch2_p7_L16.png	*) cvu sur $\mathbb{R}$ : Pour $n\in\mathbb{N}$, $\forall x\in\mathbb{R}$, $|f_n(x)-f(x)|=|e^{x-\frac{1}{n}}-e^x|$
+Cours_Magistral_Ch2_p7_L17.png	$=e^x|e^{-\frac{1}{n}}-1|$
+Cours_Magistral_Ch2_p7_L19.png	et donc $(f_n)$ ne cvu pas sur $\mathbb{R}$ vers $f$
+Cours_Magistral_Ch2_p7_L20.png	*) CVLU sur $\mathbb{R}$ : Pour tout segment $[a,b]\subset\mathbb{R}$ ($a<b\in\mathbb{R}$)
+Cours_Magistral_Ch2_p7_L21.png	On fixe $n\in\mathbb{N}$ et on a :
+Cours_Magistral_Ch2_p8_L1.png	donc $\sup|f_n(x)-f(x)|\le e^b|e^{-\frac{1}{n}}-1|$
+Cours_Magistral_Ch2_p8_L2.png	et on déduit que $\lim\sup|f_n(x)-f(x)|\le\lim e^b|e^{-\frac{1}{n}}-1|$
+Cours_Magistral_Ch2_p8_L3.png	$e^b|e^0-1|=0$
+Cours_Magistral_Ch2_p8_L4.png	ainsi $(f_n)$ cvu sur sur $[a,b]$ vers $f$.
+Cours_Magistral_Ch2_p8_L5.png	et comme c'est le cas sur tout segment $[a,b]\subset\mathbb{R}$,
+Cours_Magistral_Ch2_p8_L6.png	$(f_n)$ CVLU sur $\mathbb{R}$ vers $f$.
+Cours_Magistral_Ch2_p8_L7.png	Prop :
+Cours_Magistral_Ch2_p8_L8.png	* Si $(f_n)$ cvu sur $I$ vers $f$ alors $(f_n)$ cvlu sur $I$ vers
+Cours_Magistral_Ch2_p8_L11.png	Prop : Si $(f_n)$ cvu sur $X$ vers $f$ alors $\forall X'\subset X$ $(f_n)$ cvu sur $X'$
+Cours_Magistral_Ch2_p8_L12.png	vers $f$.
+Cours_Magistral_Ch2_p8_L14.png	car $X'\subset X$.
+Cours_Magistral_Ch2_p8_L15.png	Preuve :
+Cours_Magistral_Ch2_p8_L16.png	* Si $(f)$ cvu sur $I$ vers $f$ elle cvu aussi sur tout
+Cours_Magistral_Ch2_p8_L17.png	sousensemble (et donc sur tout segment) $[a,b]\subset I$.
+Cours_Magistral_Ch2_p8_L18.png	* $I$ est un segment inclus dans $I$.
+Cours_Magistral_Ch2_p8_L19.png	Prop : Si $(f_n)$ CVLU sur $I$ vers $f$ alors $(f_n)$ cvs sur $I$ vers $f$
+Cours_Magistral_Ch2_p9_L1.png	Preuve : Pour tout $x\in I$ on peut trouver un segment $[a,b]\subset\mathbb{R}$
+Cours_Magistral_Ch2_p9_L2.png	tel que $x\in[a,b]$ CVLU sur $I\Rightarrow$ cvu sur $[a,b]\Rightarrow$ cvs
+Cours_Magistral_Ch2_p9_L3.png	sur $[a,b]$ et donc en $x$ donc on a bien $\lim_{n\rightarrow+\infty}f_n(x)=f(x)$.
+Cours_Magistral_Ch2_p9_L16.png	Notation : $\sup|f_n(x)-f(x)|=\sup|f_n-f|=\|f_n-f\|_\infty$
+Cours_Magistral_Ch2_p9_L17.png	CVU sur $I\Rightarrow$ CVLU sur $I\Rightarrow$ CVS sur $I$.
+Cours_Magistral_Ch2_p10_L1.png	III Théorème d'interversions des suites de fonctions
+Cours_Magistral_Ch2_p10_L2.png	$(f_n)$ une suite de $X\rightarrow\mathbb{K}$ et $f$ sa limite simple :
+Cours_Magistral_Ch2_p10_L3.png	* Pour $a\in X$ : $\lim_{x\rightarrow a}\lim_{n\rightarrow+\infty}f_n(x)\stackrel{?}{=}\lim_{n\rightarrow+\infty}\lim_{x\rightarrow a}f_n(x)=\lim_{x\rightarrow a}f(x)$
