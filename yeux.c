@@ -85,6 +85,67 @@ static int lire_ligne(FILE *f, Ligne *l) {
     return 1;
 }
 
+// ---------------------------------------------------------
+// Déformations de tes lignes pendant l'apprentissage : chaque fois qu'une de tes lignes
+// revient, elle est un peu différente (penchée, plus large ou plus serrée, trait plus gras
+// ou plus fin, décalée, plus pâle). Le texte ne change pas : Cain apprend ton écriture,
+// pas les images exactes qu'il a déjà vues.
+// ---------------------------------------------------------
+static float hasard(float a, float b) { return a + (b - a) * (float)rand() / (float)RAND_MAX; }
+
+static void deformer(Ligne *l) {
+    static _Thread_local uint8_t src[HAUT * LARG];
+    int w = l->w;
+    if (w < 4) return;
+    memcpy(src, l->img, sizeof src);
+    float penche = hasard(-0.35f, 0.35f);                 // inclinaison (décalage horizontal par pixel de hauteur)
+    float sx = hasard(0.82f, 1.18f);                      // plus large / plus serrée
+    float sy = hasard(0.85f, 1.08f);                      // un peu plus petite ou plus grande
+    float ty = hasard(-2.5f, 2.5f);                       // décalage vertical
+    float contraste = hasard(0.65f, 1.0f);
+    float marge = fabsf(penche) * HAUT / 2;
+    int nw = (int)(w * sx + 2 * marge + 0.5f);
+    if (nw > LARG) nw = LARG;
+    if (nw < 1) nw = 1;
+    float cy = HAUT / 2.0f;
+    for (int y = 0; y < HAUT; y++)
+        for (int x = 0; x < nw; x++) {
+            float ys = (y - cy - ty) / sy + cy;
+            float xs = (x - marge + penche * (y - cy)) / sx;
+            int x0 = (int)floorf(xs), y0 = (int)floorf(ys);
+            float fx = xs - x0, fy = ys - y0, v = 0;
+            for (int q = 0; q < 4; q++) {
+                int xx = x0 + (q & 1), yy = y0 + (q >> 1);
+                if (xx < 0 || xx >= w || yy < 0 || yy >= HAUT) continue;
+                v += src[yy * LARG + xx] * ((q & 1) ? fx : 1 - fx) * ((q >> 1) ? fy : 1 - fy);
+            }
+            l->img[y * LARG + x] = (uint8_t)(v * contraste + 0.5f);
+        }
+    int trait = rand() % 4;                               // 0 : gras, 1 : fin, 2-3 : tel quel
+    if (trait == 0) {
+        memcpy(src, l->img, sizeof src);
+        for (int y = 0; y < HAUT; y++)
+            for (int x = 0; x < nw; x++) {
+                int m = src[y * LARG + x];
+                for (int dy = -1; dy <= 1; dy++)
+                    for (int dx = -1; dx <= 1; dx++) {
+                        int yy = y + dy, xx = x + dx;
+                        if (yy < 0 || yy >= HAUT || xx < 0 || xx >= nw || (dy && dx)) continue;
+                        int v = src[yy * LARG + xx] * 3 / 4;
+                        if (v > m) m = v;
+                    }
+                l->img[y * LARG + x] = (uint8_t)m;
+            }
+    } else if (trait == 1) {
+        for (int y = 0; y < HAUT; y++)
+            for (int x = 0; x < nw; x++) {
+                float v = l->img[y * LARG + x] / 255.0f;
+                l->img[y * LARG + x] = (uint8_t)(255.0f * v * v + 0.5f);
+            }
+    }
+    l->w = nw;
+}
+
 // colonnes de carreaux utiles : le papier vide à droite d'une ligne courte est sauté
 static int colonnes(const Ligne *l) { return l->w < CAR ? 1 : (l->w + CAR - 1) / CAR; }
 
@@ -520,6 +581,27 @@ int entrainer_ecriture(double heures, const char *taille, int lot) {
     if (lot < 1) lot = 16;
     // on lit 8 lots d'avance et on les range par largeur : moins de papier vide calculé
     int reserve = 8 * lot, pris = reserve;
+    char *vient_de_toi = alloue((size_t)reserve);
+    if (getenv("CAIN_APERCU") && nb_transcrites) {        // aperçu des déformations : apercu_deformations.pgm
+        FILE *f = fopen("ecriture/apercu_deformations.pgm", "wb");
+        Ligne *d = alloue(sizeof(Ligne));
+        if (f) {
+            fprintf(f, "P5 %d %d 255\n", LARG, HAUT * 12);
+            for (int i = 0; i < 12; i++) {
+                *d = transcrites[(i / 4) * 97 % nb_transcrites];
+                if (i % 4) deformer(d);
+                for (int y = 0; y < HAUT; y++) {
+                    uint8_t rangee[LARG];
+                    for (int x = 0; x < LARG; x++) rangee[x] = x < d->w ? 255 - d->img[y * LARG + x] : 200;
+                    fwrite(rangee, 1, LARG, f);
+                }
+            }
+            fclose(f);
+        }
+        free(d);
+        printf("Aperçu écrit dans ecriture/apercu_deformations.pgm\n");
+        return 0;
+    }
     Ligne *l = alloue(sizeof(Ligne) * reserve);
     Ligne **ordre = alloue(sizeof(Ligne *) * reserve);
     float *img = alloue(sizeof(float) * (size_t)lot * NB_CAR * TAILLE_CAR);
@@ -548,13 +630,18 @@ int entrainer_ecriture(double heures, const char *taille, int lot) {
                 break;
             }
             // ton écriture avec le bon texte : 15 % des lignes
+            memset(vient_de_toi, 0, (size_t)reserve);
             if (nb_transcrites)
                 for (int b = 0; b < reserve; b++)
-                    if (rand() % 100 < (nb_transcrites > 1000 ? 40 : nb_transcrites > 300 ? 25 : 15)) l[b] = transcrites[rand() % nb_transcrites];
+                    if (rand() % 100 < (nb_transcrites > 1000 ? 40 : nb_transcrites > 300 ? 25 : 15))
+                        l[b] = transcrites[rand() % nb_transcrites], vient_de_toi[b] = 1;
             // tes lettres et tes mots seuls : 35 % des exemples
             if (nb_morceaux)
                 for (int b = 0; b < reserve; b++)
-                    if (rand() % 100 < 35) l[b] = morceaux[rand() % nb_morceaux];
+                    if (rand() % 100 < 35) l[b] = morceaux[rand() % nb_morceaux], vient_de_toi[b] = 1;
+            // tes lignes et tes morceaux : déformés 8 fois sur 10 (les lignes fabriquées le sont déjà)
+            for (int b = 0; b < reserve; b++)
+                if (vient_de_toi[b] && rand() % 10 < 8) deformer(&l[b]);
             // auto-apprentissage : jusqu'à 30 % de vraies lignes, lues avec assurance
             if (nb_sures >= 20)
                 for (int b = 0; b < reserve; b++) {
@@ -634,6 +721,7 @@ int entrainer_ecriture(double heures, const char *taille, int lot) {
         if (system("python3 ecriture/envoyer.py") != 0) printf("(l'envoi a raté : ./cain envoyer pour réessayer)\n");
     }
     free(fabriquees);
+    free(vient_de_toi);
     free(l);
     free(ordre);
     free(cib_ctc);
