@@ -681,3 +681,89 @@ Cours_Magistral_Ch2_p19_L9.png	$f$ n'est pas $\mathcal{C}^1$ sur $[-1,1]$.
 Cours_Magistral_Ch2_p19_L10.png	*) Contre-exemple :
 Cours_Magistral_Ch2_p19_L11.png	$f_n:[0,1]\rightarrow\mathbb{R}$ $x\rightarrow n$
 Cours_Magistral_Ch2_p19_L12.png	toutes les $f_n$
+Cours_Magistral_Ch2_p20_L1.png	Corollaire : Soit $I\subset\mathbb{R}$ intervalle quelconque
+Cours_Magistral_Ch2_p20_L2.png	$f_n:I\rightarrow\mathbb{R}$, $g_n:I\rightarrow\mathbb{R}$
+Cours_Magistral_Ch2_p20_L3.png	Si *) Toutes les $f_n$ sont $\mathcal{C}^1$ sur $I$
+Cours_Magistral_Ch2_p20_L4.png	*) la suite $(f_n')$ CVLU sur $I$ vers $g$
+Cours_Magistral_Ch2_p20_L5.png	*) $\exists x_0\in I$ tel que $(f_n(x_0))$ converge
+Cours_Magistral_Ch2_p20_L6.png	Alors : *) $(f_n)$ CVLU sur $I$ vers une fonction $f$
+Cours_Magistral_Ch2_p20_L7.png	*) $f$ est $\mathcal{C}^1$ sur $I$
+Cours_Magistral_Ch2_p20_L8.png	*) $\forall x\in I$ $f'(x)=g(x)$
+Cours_Magistral_Ch3_p1_L1.png	Chapitre 3 : Séries de fonction
+Cours_Magistral_Ch3_p1_L14.png	$\sum_{n\ge0}f_n$
+Cours_Magistral_Ch3_p1_L16.png	CVS
+Cours_Magistral_Ch3_p1_L18.png	CVA
+Cours_Magistral_Ch3_p2_L1.png	Structure algébrique :
+Cours_Magistral_Ch3_p2_L2.png	On muni l'ensemble des séries de fonct° de 3 opérations :
+Cours_Magistral_Ch3_p2_L3.png	* addition : $\sum_{n\ge0}f_n+\sum_{n\ge0}g_n=\sum_{n\ge0}(f_n+g_n)$
+Cours_Magistral_Ch3_p2_L4.png	* multiplication ouverte : $\forall\lambda\in\mathbb{K}$ $\lambda\sum_{n\ge0}f_n=\sum_{n\ge0}\lambda f_n$
+Cours_Magistral_Ch3_p2_L5.png	* multiplicat° interne : (produit de Cauchy)
+Cours_Magistral_Ch3_p2_L6.png	$(\sum_{n\ge0}f_n)\times(\sum_{n\ge0}g_n)=\sum_{n\ge0}(\sum_{k=0}^{n}f_ng_{n-k})$
+Cours_Magistral_Ch3_p2_L7.png	I. Convergence de séries de fonctions
+Cours_Magistral_Ch3_p2_L8.png	$\sum_{n\ge0}f_n$ est une série de fonctions de $X$ dans $\mathbb{K}$
+Cours_Magistral_Ch3_p2_L9.png	1) Convergence simple
+Cours_Magistral_Ch3_p2_L10.png	Def : On dit $\sum_{n\ge0}f_n$ converge simplement sur $X$ si la suite $(S_n)$
+Cours_Magistral_Ch3_p2_L11.png	des sommes partielles converge simplement sur $X$.
+Cours_Magistral_Ch3_p2_L12.png	C'est à dire, si $\forall x\in X$ fixé la série numérique $\sum_{n\ge0}f_n(x)$ cv.
+Cours_Magistral_Ch3_p2_L13.png	On appelle somme de la série et on a $\sum_{n=0}^{+\infty}f_n$ la limite simple de
+Cours_Magistral_Ch3_p2_L14.png	$(S_n)_{n\ge0}$.
+Cours_Magistral_Ch3_p2_L15.png	Exemple : On considère $\sum_{n\ge0}f_n$ définie sur $\mathbb{R}$ par $f_n(x)=\frac{x^n}{n!}$
+Cours_Magistral_Ch3_p2_L16.png	Etude de cvs de la série $\sum_{n\ge0}\frac{x^n}{n!}$ :
+Cours_Magistral_Ch3_p2_L17.png	Soit $x\in\mathbb{R}^*$ fixé, on étudie la convergence de la série
+Cours_Magistral_Ch3_p2_L18.png	numérique $\sum_{n\ge0}u_n$ où $u_n=\frac{x^n}{n!}$.
+Cours_Magistral_Ch3_p2_L19.png	Règle de d'Alembert : $u_n\neq0$ $\forall n\in\mathbb{N}$ et
+Cours_Magistral_Ch3_p2_L20.png	$\lim_{n\rightarrow+\infty}|\frac{u_{n+1}}{u_n}|=\lim_{n\rightarrow+\infty}|\frac{x^{n+1}}{(n+1)!}\times\frac{n!}{x^n}|=\lim_{n\rightarrow+\infty}|\frac{x}{n+1}|=0<1$
+Cours_Magistral_Ch3_p3_L1.png	donc $\sum u_n$ converge.
+Cours_Magistral_Ch3_p3_L2.png	Pour $x=0$, $\sum_{n\ge0}\frac{x^n}{n!}=\sum_{n\ge0}0$ qui converge car la série nulle
+Cours_Magistral_Ch3_p3_L4.png	Def : On appelle domaine de convergence de $\sum_{n\ge0}f_n$ l'ensemble
+Cours_Magistral_Ch3_p3_L5.png	de $x\in X$ pour lesquels la série numérique $\sum_{n\ge0}f_n(x)$ cv.
+Cours_Magistral_Ch3_p3_L6.png	Remarque : le domaine de cv de $\sum_{n\ge0}f_n$ est le domaine de
+Cours_Magistral_Ch3_p3_L7.png	définition de $\sum_{n=0}^{+\infty}f_n$.
+Cours_Magistral_Ch3_p3_L8.png	Def : Si $\sum_{n\ge0}f_n$ converge simplement sur $X$, on peut définir le
+Cours_Magistral_Ch3_p3_L10.png	en d'autres termes : $R_n=\sum_{n=0}^{+\infty}f_n-S_n=\sum_{n=0}^{+\infty}f_n-\sum_{k=0}^{n}f_k$
+Cours_Magistral_Ch3_p3_L11.png	Prop : Si $\sum_{n\ge0}f_n$ cvs sur $X$ alors la suite des restes $(R_n)_{n\ge0}$
+Cours_Magistral_Ch3_p3_L12.png	converge simplement vers la fonction nulle sur $X$.
+Cours_Magistral_Ch3_p3_L13.png	Prop : Condition nécessaire de convergence simple des séries
+Cours_Magistral_Ch3_p3_L14.png	de fonctions :
+Cours_Magistral_Ch3_p3_L16.png	Preuve : $\forall n\ge1$, $f_n=S_n-S_{n-1}=\sum_{k=0}^{n}f_k-\sum_{k=0}^{n-1}f_k$
+Cours_Magistral_Ch3_p3_L17.png	Si $\sum_{n\ge0}f_n$ cvs sur $X$ alors $(S_n)$ cvs sur $X$ vers une fonction
+Cours_Magistral_Ch3_p3_L18.png	$S$.
+Cours_Magistral_Ch3_p3_L19.png	Ainsi $\forall x\in X$, $\lim_{n\rightarrow+\infty}f_n(x)=\lim_{n\rightarrow+\infty}(S_n(x)-S_{n-1}(x))$
+Cours_Magistral_Ch3_p4_L1.png	$=S(x)-S(x)=0$
+Cours_Magistral_Ch3_p4_L2.png	donc $(f_n)$ cvs sur $X$ vers la fonction nulle.
+Cours_Magistral_Ch3_p4_L3.png	Théorème : La cvs des séries de fonctions est stable
+Cours_Magistral_Ch3_p4_L4.png	par combinaison linéaire $\forall\lambda\in\mathbb{K}$, $\sum_{n\ge0}f_n$, et $\sum_{n\ge0}g_n$ deux
+Cours_Magistral_Ch3_p4_L6.png	fonctions qui cvs sur $X$ alors la série $\sum_{n\ge0}(\lambda f_n+g_n)$
+Cours_Magistral_Ch3_p4_L7.png	cvs sur $X$ et $\sum_{n=0}^{+\infty}(\lambda f_n+g_n)=\lambda\sum_{n=0}^{+\infty}f_n+\sum_{n=0}^{+\infty}g_n$
+Cours_Magistral_Ch3_p4_L8.png	En d'autres termes : l'ensemble des séries de fonctions
+Cours_Magistral_Ch3_p4_L9.png	qui cvs sur $X$ est un sous-espace vectoriel de l'ensemble
+Cours_Magistral_Ch3_p4_L10.png	des séries de fonctions définies sur $X$.
+Cours_Magistral_Ch3_p4_L11.png	2) Convergence absolue des séries de fonction
+Cours_Magistral_Ch3_p4_L12.png	Def : On dit qu'une série de fonctions $\sum f_n$ cva sur $X$
+Cours_Magistral_Ch3_p4_L13.png	si $\forall x\in X$, la série numérique $\sum_{n\ge0}|f_n(x)|$ cv.
+Cours_Magistral_Ch3_p4_L15.png	linéaire.
+Cours_Magistral_Ch3_p4_L16.png	3) Convergence uniforme des séries de fonctions
+Cours_Magistral_Ch3_p4_L17.png	Def : On dit qu'une série de fonction $\sum_{n\ge0}f_n$ converge unif
+Cours_Magistral_Ch3_p5_L1.png	$\sum_{n\ge0}f_n$ cvu sur $X$ vers $S$ :
+Cours_Magistral_Ch3_p5_L2.png	$\Leftrightarrow\forall\varepsilon>0,\exists n_0\in\mathbb{N}/\forall n\ge n_0$ $\forall x\in X$ $|S_n(x)-S(x)|<\varepsilon$
+Cours_Magistral_Ch3_p5_L3.png	$\Leftrightarrow\forall\varepsilon>0,\exists n_0\in\mathbb{N}/\forall n\ge n_0$ $\sup_{x\in X}|S_n(x)-S(x)|<\varepsilon$
+Cours_Magistral_Ch3_p5_L4.png	$\Leftrightarrow\forall\varepsilon>0,\exists n_0\in\mathbb{N}/\forall n\ge n_0$ $\sup_{x\in X}|R_n(x)|<\varepsilon$
+Cours_Magistral_Ch3_p5_L5.png	$\Leftrightarrow\lim_{n\rightarrow+\infty}\sup_{x\in X}|R_n(x)-0|=0$
+Cours_Magistral_Ch3_p5_L6.png	$\Leftrightarrow$ la suite $(R_n)_{n\ge0}$ cvu sur $X$ vers la fonction nulle
+Cours_Magistral_Ch3_p5_L7.png	Prop : Condition nécessaire de convergence uniforme des
+Cours_Magistral_Ch3_p5_L8.png	séries de fonction
+Cours_Magistral_Ch3_p5_L9.png	Si $\sum_{n\ge0}f_n$ cvu sur $X$ alors $(f_n)$ cvu sur $X$ vers la fonction
+Cours_Magistral_Ch3_p5_L10.png	nulle.
+Cours_Magistral_Ch3_p5_L11.png	Cette condition n'est pas suffisante $(f_n)$ cvu sur $X$
+Cours_Magistral_Ch3_p5_L12.png	vers $f$ et nulle $\not\Rightarrow\sum f_n$ cvu sur $X$
+Cours_Magistral_Ch3_p5_L13.png	Théorème : La cvu des séries de fonction est stable
+Cours_Magistral_Ch3_p5_L14.png	par combinaison linéaire.
+Cours_Magistral_Ch3_p5_L15.png	Def : On dit que $\sum_{n\ge0}f_n$ converge localement uniformément
+Cours_Magistral_Ch3_p5_L16.png	sur un intervalle $I$ si elle converge uniformément sur
+Cours_Magistral_Ch3_p5_L17.png	tout segment inclus dans $I$ ($[a,b]\subset I$)
+Cours_Magistral_Ch3_p5_L18.png	Prop : Soit $I$ un intervalle de $\mathbb{R}$.
+Cours_Magistral_Ch3_p5_L19.png	* Si $\sum f_n$ cvu sur $I$ alors $\sum f$ cvlu sur $I$
+Cours_Magistral_Ch3_p5_L20.png	* Si $\sum f_n$ cvlu sur $I$ alors $\sum f$ cvs sur $I$
+Cours_Magistral_Ch3_p6_L1.png	4) Convergence normale pour les séries de fonction
+Cours_Magistral_Ch3_p6_L2.png	Def : On dit qu'une série de fonction $\sum_{n\ge0}f_n$ cvn sur $X$ si
+Cours_Magistral_Ch3_p6_L3.png	* $\exists n_0\in\mathbb{N}/\forall n\ge n_0$ $f_n$ est bornée sur $X$
