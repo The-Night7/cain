@@ -33,20 +33,30 @@ for _i, _c in enumerate(ALPHABET):
     if _c in _LIBRES:
         ALPHABET[_i] = next(_m, _c)
 ALPHABET += list(_m)
+# Position des signes : « ↑ » ouvre ce qui est écrit plus haut (exposant, numérateur), « ↓ » ce qui est
+# écrit plus bas (indice, dénominateur), « ⌋ » referme (retour à la hauteur d'avant). Ils prennent les
+# cases de ä, ö et ü, jamais écrits dans tes copies.
+MONTE, DESCEND, FERME = "↑", "↓", "⌋"
+for _a, _b in (("ä", MONTE), ("ö", DESCEND), ("ü", FERME)): ALPHABET[ALPHABET.index(_a)] = _b
 assert len(ALPHABET) + 3 <= VOCAB and len(set(ALPHABET)) == len(ALPHABET)
 CODE = {c: i + 3 for i, c in enumerate(ALPHABET)}
-REMPLACE = {"‘": "'", "“": '"', "”": '"', "–": "-", "—": "-", "\u00a0": " ", "\t": " ",
+REMPLACE = {"ä": "a", "ö": "o", "ü": "u", "‘": "'", "“": '"', "”": '"', "–": "-", "—": "-", "\u00a0": " ", "\t": " ",
             "−": "-", "×": "\\times ", "≤": "\\le ", "≥": "\\ge ", "→": "\\rightarrow "}
 
 
 def encoder(texte):
     """Texte (avec LaTeX) -> jetons de ce qui est dessiné (voir visible)."""
-    t = visible("".join(REMPLACE.get(c, c) for c in texte))
+    t = visible("".join(REMPLACE.get(c, c) for c in texte), niveaux=True)
     return [CODE.get(c, CODE["?"]) for c in t][:MAX_TEXTE]
 
 
-def decoder(jetons):
-    return "".join(ALPHABET[j - 3] for j in jetons if 3 <= j < 3 + len(ALPHABET))
+def decoder(jetons, niveaux=False):
+    t = "".join(ALPHABET[j - 3] for j in jetons if 3 <= j < 3 + len(ALPHABET))
+    return t if niveaux else sans_niveaux(t)
+
+
+def sans_niveaux(t):
+    return t.replace(MONTE, "").replace(DESCEND, "").replace(FERME, "")
 
 
 # --------------------------------------------------------------------------
@@ -118,7 +128,10 @@ def _groupe(s, i):
     return s[i], i + 1
 
 
-def _formule(s):
+def _formule(s, niveaux=False):
+    """niveaux : marque les hauteurs (↑ … ⌋ pour un exposant, ↓ … ⌋ pour un indice)."""
+    def f(x): return _formule(x, niveaux)
+    M, D, F = (MONTE, DESCEND, FERME) if niveaux else ("", "", "")
     sortie, i = [], 0
     while i < len(s):
         c = s[i]
@@ -131,11 +144,11 @@ def _formule(s):
             elif nom == "frac" or nom == "dfrac" or nom == "tfrac":
                 a, i = _groupe(s, i)
                 b, i = _groupe(s, i)
-                sortie.append(_formule(a) + "/" + _formule(b))
+                sortie.append(M + f(a) + F + "/" + D + f(b) + F)
             elif nom in ("underset", "overset", "stackrel"):
                 a, i = _groupe(s, i)
                 b, i = _groupe(s, i)
-                sortie.append(_formule(b) + _formule(a))
+                sortie.append(f(b) + (D if nom == "underset" else M) + f(a) + F)
             elif nom in ("xrightarrow", "xRightarrow"):
                 dessous = ""
                 if s[i:i + 1] == "[":                # \xrightarrow[dessous]{dessus}
@@ -147,19 +160,22 @@ def _formule(s):
                 sortie.append(_formule(a) + ("→" if nom == "xrightarrow" else "⇒"))
             elif nom == "mathbb":
                 a, i = _groupe(s, i)
-                sortie.append("".join(_DOUBLES.get(x, x) for x in _formule(a)))
+                sortie.append("".join(_DOUBLES.get(x, x) for x in f(a)))
             elif nom == "mathcal":
                 a, i = _groupe(s, i)
-                sortie.append("".join("𝒞" if x == "C" else x for x in _formule(a)))
+                sortie.append("".join("𝒞" if x == "C" else x for x in f(a)))
             elif nom in _CONTENU:
                 a, i = _groupe(s, i)
-                sortie.append(_CONTENU[nom] + _formule(a))
+                sortie.append(_CONTENU[nom] + f(a))
             elif nom in SIGNES:
                 sortie.append(SIGNES[nom])
             elif nom in _RIEN:
                 pass
             else:                                    # \ln, \sin, \lim, \max… : les lettres écrites
                 sortie.append(nom)
+        elif c in "^_" and niveaux:
+            a, i = _groupe(s, i + 1)
+            sortie.append((M if c == "^" else D) + f(a) + F)
         elif c in "{}^_$~& ":                     # dans une formule, les espaces ne se voient pas
             i += 1
         else:
@@ -168,9 +184,10 @@ def _formule(s):
     return "".join(sortie)
 
 
-def visible(texte):
-    """Texte tel qu'il est dessiné : '$\\partial_x f \\le 2$' -> '∂xf≤2'. Déjà visible : inchangé."""
-    t = re.sub(r"\$([^$]*)\$", lambda m: _formule(m.group(1)), texte)
+def visible(texte, niveaux=False):
+    """Texte tel qu'il est dessiné : '$\\partial_x f \\le 2$' -> '∂xf≤2'. Déjà visible : inchangé.
+    niveaux : avec les marques de hauteur, '$e^{-x}$' -> 'e↑-x⌋' (ce que Cain apprend à lire)."""
+    t = re.sub(r"\$([^$]*)\$", lambda m: _formule(m.group(1), niveaux), texte)
     t = t.replace("$", "").replace("\\{", "{").replace("\\}", "}")
     return re.sub(r"\s+", " ", t).strip()
 

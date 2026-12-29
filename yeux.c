@@ -167,6 +167,7 @@ static void carreaux(const Ligne *l, float *out, int ncol) {
 static char alphabet[VOCAB][8];
 static int nb_symboles = 0;
 static char visible[VOCAB];          // le symbole laisse-t-il de l'encre ?
+static char marque[VOCAB];           // « ↑ » / « ↓ » / « ⌋ » : exposant, indice, retour à la ligne
 
 static int charger_alphabet(void) {
     FILE *f = fopen(FICHIER_ALPHABET, "r");
@@ -182,7 +183,10 @@ static int charger_alphabet(void) {
         snprintf(alphabet[nb_symboles++], sizeof alphabet[0], "%.7s", tampon);
     }
     fclose(f);
-    for (int k = 0; k < VOCAB; k++) visible[k] = k >= 3 && k - 3 < nb_symboles;
+    for (int k = 0; k < VOCAB; k++) {
+        visible[k] = k >= 3 && k - 3 < nb_symboles;
+        marque[k] = visible[k] && (!strcmp(alphabet[k - 3], "↑") || !strcmp(alphabet[k - 3], "↓") || !strcmp(alphabet[k - 3], "⌋"));
+    }
     return 0;
 }
 
@@ -348,16 +352,25 @@ static double mesurer_jeu(Reseau *r, const Ligne *jeu, int nb_jeu, const char *n
     (void)nom;
     float *img = alloue(sizeof(float) * NB_CAR * TAILLE_CAR);
     uint16_t lu[MAX_TEXTE], lc[MAX_TEXTE];
-    long erreurs = 0, total = 0, erreurs_ctc = 0;
+    long erreurs = 0, total = 0, erreurs_ctc = 0, erreurs_pos = 0, total_pos = 0;
     int parfaites = 0, parfaites_ctc = 0, nc = 0;
+    uint16_t sa[MAX_TEXTE], sb[MAX_TEXTE];
     char a[1024], b[1024];
     for (int i = 0; i < combien; i++) {
         int n = lire_une_ctc(r, &jeu[i], img, lu, lc, &nc);
-        int d = distance(jeu[i].jetons, jeu[i].n, lu, n), dc = distance(jeu[i].jetons, jeu[i].n, lc, nc);
-        erreurs_ctc += dc > jeu[i].n ? jeu[i].n : dc;
+        // le score compte les signes dessinés (sans les marques de hauteur, comme avant) ;
+        // les marques sont comptées à part : « avec les positions »
+        int na = 0, nb = 0, nl = 0;
+        for (int k = 0; k < jeu[i].n; k++) if (!marque[jeu[i].jetons[k]]) sa[na++] = jeu[i].jetons[k];
+        for (int k = 0; k < nc; k++) if (!marque[lc[k]]) sb[nb++] = lc[k];
+        for (int k = 0; k < n; k++) if (!marque[lu[k]]) lu[nl++] = lu[k];
+        int d = distance(sa, na, lu, nl), dc = distance(sa, na, sb, nb), dp = distance(jeu[i].jetons, jeu[i].n, lc, nc);
+        erreurs_ctc += dc > na ? na : dc;
         parfaites_ctc += dc == 0;
-        erreurs += d > jeu[i].n ? jeu[i].n : d;
-        total += jeu[i].n;
+        erreurs += d > na ? na : d;
+        total += na;
+        erreurs_pos += dp > jeu[i].n ? jeu[i].n : dp;
+        total_pos += jeu[i].n;
         parfaites += d == 0;
         if (i < exemples) {
             texte(jeu[i].jetons, jeu[i].n, a, sizeof a);
@@ -369,8 +382,9 @@ static double mesurer_jeu(Reseau *r, const Ligne *jeu, int nb_jeu, const char *n
     double taux = total ? (double)erreurs / total : 1.0;
     double tc = total ? (double)erreurs_ctc / total : 1.0;
     (void)parfaites;
-    printf("   %s : %d lignes, %.1f %% de caractères justes, %d lignes parfaites\n",
-           nom, combien, 100.0 * (1.0 - (tc > 1 ? 1 : tc)), parfaites_ctc);
+    double tp = total_pos ? (double)erreurs_pos / total_pos : 1.0;
+    printf("   %s : %d lignes, %.1f %% de caractères justes, %d lignes parfaites (avec exposants et indices : %.1f %%)\n",
+           nom, combien, 100.0 * (1.0 - (tc > 1 ? 1 : tc)), parfaites_ctc, 100.0 * (1.0 - (tp > 1 ? 1 : tp)));
     fflush(stdout);
     return taux;
 }
@@ -675,9 +689,16 @@ int entrainer_ecriture(double heures, const char *taille, int lot) {
             carreaux(lt[b], img + (size_t)b * P * TAILLE_CAR, nc);
             uint16_t *e = in + (size_t)b * T, *c = cib + (size_t)b * T;
             for (int t = 0; t < T; t++) e[t] = RIEN, c[t] = MASQUE;
-            int m = 0;
+            uint16_t *y = cib_ctc + (size_t)b * MAX_TEXTE;
+            int m = 0, rep = 0, place = colonnes(lt[b]) * RANGS;
             for (int k = 0; k < lt[b]->n; k++)
-                if (visible[lt[b]->jetons[k]]) cib_ctc[(size_t)b * MAX_TEXTE + m++] = lt[b]->jetons[k];
+                if (visible[lt[b]->jetons[k]]) y[m++] = lt[b]->jetons[k];
+            for (int k = 1; k < m; k++) rep += y[k] == y[k - 1];
+            if (m + rep > place) {           // trop serré avec les marques de hauteur : cette ligne s'apprend sans
+                int m2 = 0;
+                for (int k = 0; k < m; k++) if (!marque[y[k]]) y[m2++] = y[k];
+                m = m2;
+            }
             long_ctc[b] = m;
         }
         // taux : montée douce sur 500 étapes, puis descente en cosinus sur la durée prévue
