@@ -2741,3 +2741,53 @@ train6_p3_L5.png	FISA $\leftarrow$ GI ALT
 train6_p3_L6.png	Difficile de trouver une entreprise
 train6_p3_L10.png	assiduité $\longleftarrow$ aménagements
 train6_p3_L14.png	Y'a un gars qui veut redoubler
+S-SER-05_p1_L5.png	2. Execice 1 CC3
+S-SER-05_p1_L6.png	1. $\Sigma u_n$ est de la forme $\Sigma(-1)^n a_n$ avec $a_n=(\sqrt{n^2+1}-n)$
+S-SER-05_p1_L7.png	$\sqrt{n^2+1}=n\sqrt{1+\frac{1}{n^2}}$ et $\sqrt{1+\frac{1}{n^2}}\geq 1$ et $n\geq 0$
+S-SER-05_p1_L9.png	donc $n\sqrt{1+\frac{1}{n^2}}\geq 0$ avec $n\geq 0$
+S-SER-05_p1_L10.png	donc $n\sqrt{1+\frac{1}{n^2}}-n\geq 0$ puisque $n\sqrt{1+\frac{1}{n^2}}\geq n$
+S-SER-05_p1_L11.png	$\lim_{n\to+\infty}\sqrt{1+\frac{1}{n^2}}=1$ donc $n\sqrt{1+\frac{1}{n^2}}-n$ décroît.
+S-SER-05_p1_L12.png	Ainsi par le CSSA, $\Sigma u_n$ est convergente.
+S-SER-05_p1_L13.png	2. un équivalent de $u_n$ en $n\to+\infty$ serait $n-n=0$
+S-SER-05_p1_L15.png	3. Par équivalence entre $u_n$ et $w_n$, $\Sigma u_n$ est équivalent
+S-SER-05_p1_L16.png	avec $\Sigma w_n$ donc de même nature.
+S-SER-05_p1_L17.png	4. $|u_n|=(-1)^n(\sqrt{n^2+1}-n)=\sqrt{n^2+1}-n=n(\sqrt{1+\frac{1}{n^2}}-1)$
+S-SER-05_p1_L18.png	or $n(\sqrt{1+\frac{1}{n^2}}-1)$ converge donc $|u_n|$ converge vers
+S-SER-05_p1_L19.png	$0$ donc $\Sigma|u_n|$ converge absolument.
+S-SER-05_p1_L20.png	Exercice 2 CC3
+S-SER-05_p1_L21.png	1. J'ai ouvert l'indice (enfin essayé, ça a pas fonctionné XD)
+S-SER-05_p1_L22.png	$u_n=\frac{n^2+1}{n!}x^n$ dans $\Sigma u_n$ la série entière de la
+S-SER-05_p1_L23.png	forme $\Sigma a_n x^n$ avec $a_n=\frac{n^2+1}{n!}$
+S-SER-05_p1_L24.png	par la règle d'Alembert :
+S-SER-05_p2_L3.png	$\lim_{n\to+\infty}\left|\frac{\frac{2}{n}+\frac{1}{n^2}}{n+1+\frac{1}{n}+\frac{1}{n^2}}\right|=0$ donc $R=+\infty$
+S-SER-05_p2_L4.png	2. (a) bloqué
+S-SER-05_p2_L7.png	$=\frac{n^2+2n+2}{2(n+1)(n^2+1)}$
+S-SER-05_p2_L8.png	$=\frac{n^2+2n+2}{(2n+2)(n^2+1)}$
+S-SER-05_p2_L9.png	$=\frac{n^2+2n+2}{2n^3+2n+2n^2+2}$
+S-SER-05_p2_L10.png	$=\frac{n^2+2n+2}{2n^3+2n^2+2n+2}$
+S-SER-05_p2_L12.png	3. $f(x)=(x^2+3x+2)e^x$
+S-SER-05_p2_L13.png	(a) $g(x)=(x^2+x+1)e^x$
+S-SER-05_p2_L14.png	$g'(x)=(2x+1+0)e^x+(x^2+x+1)\cdot e^x$
+S-SER-05_p2_L15.png	$=(2x+1+x^2+x+1)e^x=(x^2+3x+2)e^x=f(x)$
+S-SER-05_p3_L1.png	(b) bloqué
+AN-J08-A_p1_L2.png	Définition. Continuité $\to$ $f$ est continue en $a$ si $\lim_{x\to a}f(x)=f(a)$
+AN-J08-A_p1_L3.png	Théorème. Caractérisation séquentielle
+AN-J08-A_p1_L4.png	$f(x)\to l$ en $a$ $\Leftrightarrow$ pour toute suite $x_n\to a$, $f(x_n)\to l$
+AN-J08-A_p1_L5.png	1) Calculer $f(a)$
+AN-J08-A_p1_L6.png	Si on n'obtient pas une forme indéterminée, la limite vaut
+AN-J08-A_p1_L7.png	$f(x_0,y_0)$
+AN-J08-A_p1_L8.png	2) Lever l'indétermination
+AN-J08-A_p1_L9.png	Polaire : $x=x_0+\rho\cos\theta$, $y=y_0+\rho\sin\theta$, $\rho\to 0$. Si le résultat
+AN-J08-A_p1_L10.png	dépend de $\theta$ : pas de limite.
+AN-J08-A_p1_L11.png	Chemin : suites $u_n\to(x_0,y_0)$ ou courbes $y=\alpha(x)$. Deux
+AN-J08-A_p1_L12.png	chemins, deux valeurs : pas de limite.
+AN-J08-A_p1_L13.png	3) Conclure
+AN-J08-A_p1_L14.png	Tous les chemins donnent $l_0$ : montrer $|f(x,y)-l_0|\leq g(x,y)\to 0$
+AN-J08-A_p1_L15.png	Ex : $\left|\frac{x^3}{x^2+y^2}\right|\leq|x|\to 0$
+AN-J08-A_p1_L19.png	$\tilde{f}(\rho,\theta)=\frac{\rho^2(\cos\theta+\sin\theta)^2}{\rho^2}=(\cos\theta+\sin\theta)^2$
+AN-J08-A_p2_L3.png	$\tilde{f}(\rho,\theta)=\frac{\rho^3(\cos^3\theta+\sin^3\theta)}{\rho^2}=\rho(\cos\theta+\sin\theta)$
+AN-J08-A_p2_L4.png	or en $(0,0)$, $\rho(\cos\theta+\sin\theta)=0$ $\longrightarrow$ $\mathcal{C}^0$
+AN-J08-A_p2_L5.png	Exercice 6 TD5
+AN-J08-A_p2_L6.png	4. $D=\mathbb{R}^2\setminus\{(0,0)\}$, $f(x,y)=\frac{xy^2}{x^2+y^4}$
+AN-J08-A_p2_L7.png	$f(x,x)=\frac{x^3}{x^2+x^4}=\frac{x}{1+x^2}\xrightarrow[x\to 0]{}0$
+AN-J08-A_p2_L8.png	$f(y^2,y)=\frac{y^4}{y^4+y^4}=\frac{1}{2}\xrightarrow[y\to 0]{}\frac{1}{2}$
