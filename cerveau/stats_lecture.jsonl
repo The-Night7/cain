@@ -1,3 +1,9 @@
+{"t": "2026-12-30T12:21:49Z", "etape": 70279, "lignes": 30, "car": 84.1, "parfaites": 5, "car_exp": 81.5, "src": "session"}
+{"t": "2026-12-30T13:34:02Z", "etape": 76999, "lignes": 30, "car": 82.8, "parfaites": 5, "car_exp": 80.3, "src": "session"}
+{"t": "2026-12-30T14:46:16Z", "etape": 84239, "lignes": 30, "car": 85.1, "parfaites": 6, "car_exp": 82.6, "src": "session"}
+{"t": "2026-12-30T15:49:29Z", "etape": 89819, "lignes": 30, "car": 83.1, "parfaites": 6, "car_exp": 80.6, "src": "session"}
+{"t": "2026-12-30T16:52:40Z", "etape": 95339, "lignes": 30, "car": 83.3, "parfaites": 5, "car_exp": 81.1, "src": "session"}
+{"t": "2026-12-30T18:32:01Z", "etape": 104879, "lignes": 30, "car": 84.2, "parfaites": 6, "car_exp": 82.0, "src": "session"}
 {"t": "2026-12-28T10:44:57Z", "etape": 791, "src": "envoi"}
 {"t": "2026-12-28T11:37:43Z", "etape": 1017, "src": "envoi"}
 {"t": "2026-12-28T18:00:30Z", "etape": 4414, "src": "envoi"}
