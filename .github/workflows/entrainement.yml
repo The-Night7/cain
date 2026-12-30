@@ -6,8 +6,6 @@
 #   CLE_BOT        : la clé donnée par /cle_cain (pour apprendre sur les copies envoyées au bot)
 name: Entraînement de Cain
 on:
-  schedule:
-    - cron: "17 10 * * *"       # chaque matin (10:17 UTC), jamais pendant la tâche de nuit (même cerveau de lecture)
   workflow_dispatch:
     inputs:
       heures:
