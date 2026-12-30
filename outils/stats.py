@@ -81,6 +81,9 @@ def copier_dans_bot():
 def miroir():
     try:
         git(BOT, "pull", "--rebase", "--autostash", "-q", "origin", "main")
+        # derniers points des deux entraînements (l'autre tourne sur une autre machine), sans toucher aux cerveaux
+        git(ICI, "fetch", "-q", "origin", "main")
+        git(ICI, "checkout", "origin/main", "--", "cerveau/stats_parole.jsonl", "cerveau/stats_lecture.jsonl")
         f = copier_dans_bot()
         if f and pousser(BOT, f, "Stats de Cain"): print("Stats recopiées dans le bot.")
     except Exception as e:

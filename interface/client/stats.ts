@@ -145,6 +145,7 @@ function lancer(): void {
   const maintenant = Date.now(), actif = (pts: Point[]) => pts.length > 0 && maintenant - temps(pts[pts.length - 1]) < 2.5 * 3600e3;
   document.getElementById("maj")!.textContent = `Dernière mesure : ${dateCourte(Math.max(...[...L, ...P].map(temps)))} (heure du Maroc)`;
   const pc = (v: number) => `${fr.format(+v.toFixed(1))} %`, n = (v: number) => fr.format(Math.round(v)), d3 = (v: number) => fr.format(+v.toFixed(2));
+  for (const id of ["tuiles", "g-lecture", "g-parole", "tableau"]) document.getElementById(id)!.replaceChildren();   // redessin complet
   const T = document.getElementById("tuiles")!;
   const c = dernier(L, "car"), j = dernier(P, "jamais"), le = dernier(L, "etape"), pe = dernier(P, "etape");
   tuile(T, "Lecture · caractères justes sur ton écriture", c ? pc(c.car!) : "—", c ? `${c.parfaites} lignes parfaites sur ${c.lignes}` : "mesuré toutes les 15 min d'entraînement");
@@ -162,5 +163,17 @@ function lancer(): void {
     series: [{ nom: "étape", couleur: "--serie-1", cle: "etape", format: n }] });
   tableau(document.getElementById("tableau")!);
 }
-fetch("/api/stats").then(r => r.json()).then((d: typeof DONNEES) => { DONNEES = d; lancer(); })
-  .catch(() => { document.getElementById("maj")!.textContent = "Stats injoignables pour l'instant : réessaie dans une minute."; });
+// Page vivante : relit les mesures chaque minute (et dès que tu reviens sur l'onglet), sans recharger la page.
+let signature = "";
+async function actualiser(): Promise<void> {
+  try {
+    const r = await fetch("/api/stats", { cache: "no-store" });
+    const d = await r.json() as typeof DONNEES, sig = JSON.stringify(d);
+    if (sig !== signature) { signature = sig; DONNEES = d; lancer(); }
+  } catch {
+    if (!signature) document.getElementById("maj")!.textContent = "Stats injoignables pour l'instant : nouvel essai dans une minute.";
+  }
+}
+actualiser();
+setInterval(actualiser, 60_000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) actualiser(); });
