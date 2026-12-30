@@ -19,6 +19,7 @@
 #include "calcul.h"
 #include "web_apprendre.h"
 #include "yeux.h"
+#include "corrections.h"
 
 #include <math.h>
 #include <signal.h>
@@ -773,6 +774,164 @@ static void repondre(Reseau *r, Jetons *j, Historique *h, const char *question,
     free(meilleure); free(prompt);
 }
 
+// ---------------------------------------------------------
+// ./cain serveur : le même réseau, piloté par l'interface
+// ---------------------------------------------------------
+// Une requête par ligne, une réponse par ligne. Les champs sont séparés par des
+// tabulations ; dans un champ, \\ \t \n \r sont échappés. L'historique est envoyé
+// à chaque question : l'interface garde la conversation, le réseau reste sans état.
+//   INFO                                   -> OK chemin paramètres étape contexte
+//   RECHARGER                              -> (prend le cerveau le plus récent) OK ...
+//   REPONDRE temp k q1 r1 ... qn rn question -> CANDIDAT score texte (k fois au plus), FIN retirés
+//   CALCUL expression                      -> OK 0|1 résultat
+// En cas de problème : ERREUR message.
+static void ecrire_echappe(const char *s) {
+    for (; *s; s++) {
+        if (*s == '\\') fputs("\\\\", stdout);
+        else if (*s == '\t') fputs("\\t", stdout);
+        else if (*s == '\n') fputs("\\n", stdout);
+        else if (*s == '\r') fputs("\\r", stdout);
+        else putchar(*s);
+    }
+}
+
+static void desechapper(char *s) {
+    char *o = s;
+    for (; *s; s++) {
+        if (*s != '\\' || !s[1]) { *o++ = *s; continue; }
+        s++;
+        *o++ = *s == 't' ? '\t' : *s == 'n' ? '\n' : *s == 'r' ? '\r' : *s;
+    }
+    *o = 0;
+}
+
+static void serveur_info(Reseau *r, const char *chemin) {
+    printf("OK\t%s\t%zu\t%ld\t%d\n", chemin, reseau_nb_parametres(r), reseau_etape(r), reseau_config(r).contexte);
+}
+
+static Reseau *serveur_charger(Jetons *j, const char **chemin) {
+    const char *c = cerveau_le_plus_recent();
+    Reseau *r = c ? reseau_charger(c) : NULL;
+    if (r && reseau_config(r).vocab != jetons_taille(j)) { reseau_liberer(r); r = NULL; }
+    if (r) *chemin = c;
+    return r;
+}
+
+typedef struct { char *texte; float score; } Candidat;
+static int par_score(const void *a, const void *b) {
+    float x = ((const Candidat *)a)->score, y = ((const Candidat *)b)->score;
+    return (x < y) - (x > y);
+}
+
+static void serveur_repondre(Reseau *r, Jetons *j, char **champs, int nb) {
+    if (nb < 4 || nb % 2) { printf("ERREUR\tRequête REPONDRE mal formée.\n"); return; }
+    float temperature = (float)atof(champs[1]);
+    int k = atoi(champs[2]);
+    if (!(temperature > 0.05f && temperature < 3.0f)) temperature = 0.6f;
+    if (k < 1 || k > 4) k = 2;
+    Historique h = {0};
+    for (int i = 3; i + 1 < nb - 1; i += 2) historique_ajouter(&h, j, champs[i], champs[i + 1]);
+    const char *question = champs[nb - 1];
+    Config c = reseau_config(r);
+    int reserve = conversation_reserve(c.contexte);
+    size_t np, retires;
+    uint16_t *prompt = conversation_prompt(&h, j, question, c.contexte, reserve, &np, &retires);
+    if (!prompt) { historique_vider(&h); printf("ERREUR\tTa question dépasse mon contexte disponible. Raccourcis-la.\n"); return; }
+    Candidat cand[4];
+    int n = 0;
+    for (int t = 0; t < k; t++) {
+        char *rep = generer_reponse(r, j, prompt, np, reserve, temperature);
+        float score = *rep ? score_reponse(r, j, prompt, np, rep) : -INFINITY;
+        for (size_t u = 0; u < h.n; u++) if (!strcmp(rep, h.tours[u].reponse)) score -= 2;
+        int double_ = 0;
+        for (int u = 0; u < n; u++) if (!strcmp(rep, cand[u].texte)) double_ = 1;
+        if (!isfinite(score) || double_) { free(rep); continue; }
+        cand[n++] = (Candidat){rep, score};
+    }
+    qsort(cand, (size_t)n, sizeof(*cand), par_score);
+    for (int u = 0; u < n; u++) {
+        printf("CANDIDAT\t%.4f\t", cand[u].score);
+        ecrire_echappe(cand[u].texte);
+        putchar('\n');
+        free(cand[u].texte);
+    }
+    printf("FIN\t%zu\n", retires);
+    free(prompt); historique_vider(&h);
+}
+
+static int serveur(void) {
+    Jetons *j = jetons_charger(FICHIER_JETONS);
+    const char *chemin = NULL;
+    Reseau *r = j ? serveur_charger(j, &chemin) : NULL;
+    if (!j || !r) {
+        printf("ERREUR\tCerveau de parole absent ou incompatible avec cerveau/jetons.bin.\n");
+        jetons_liberer(j); return 1;
+    }
+    srand((unsigned)time(NULL));
+    printf("PRET\n");
+    serveur_info(r, chemin);
+    fflush(stdout);
+    char *ligne = NULL;
+    size_t cap = 0;
+    while (getline(&ligne, &cap, stdin) >= 0) {
+        ligne[strcspn(ligne, "\r\n")] = 0;
+        char **champs = NULL;
+        int nb = 0;
+        for (char *debut = ligne;;) {
+            char *tab = strchr(debut, '\t');
+            if (tab) *tab = 0;
+            champs = alloc_ok(realloc(champs, (size_t)(nb + 1) * sizeof(*champs)));
+            desechapper(debut);
+            champs[nb++] = debut;
+            if (!tab) break;
+            debut = tab + 1;
+        }
+        if (!strcmp(champs[0], "INFO")) serveur_info(r, chemin);
+        else if (!strcmp(champs[0], "RECHARGER")) {
+            const char *nouveau_chemin = NULL;
+            Reseau *nouveau = serveur_charger(j, &nouveau_chemin);
+            if (nouveau) { reseau_liberer(r); r = nouveau; chemin = nouveau_chemin; serveur_info(r, chemin); }
+            else printf("ERREUR\tNouveau cerveau illisible : l'ancien reste chargé.\n");
+        } else if (!strcmp(champs[0], "REPONDRE")) serveur_repondre(r, j, champs, nb);
+        else if (!strcmp(champs[0], "CALCUL") && nb == 2) {
+            char resultat[3072];
+            bool ok = calculer(champs[1], resultat, sizeof(resultat));
+            printf("OK\t%d\t", ok);
+            ecrire_echappe(resultat);
+            putchar('\n');
+        } else printf("ERREUR\tCommande inconnue.\n");
+        fflush(stdout);
+        free(champs);
+    }
+    free(ligne);
+    reseau_liberer(r); jetons_liberer(j);
+    return 0;
+}
+
+// ./cain interface : lance le serveur de l'interface (interface/, en TypeScript).
+static int lancer_interface(int argc, char **argv) {
+    char executable[4096], script[8192];
+    ssize_t n = readlink("/proc/self/exe", executable, sizeof(executable) - 1);
+    if (n < 0) return 1;
+    executable[n] = 0;
+    char *slash = strrchr(executable, '/');
+    if (!slash) return 1;
+    *slash = 0;
+    snprintf(script, sizeof(script), "%s/interface/dist/serveur/serveur.js", executable);
+    if (access(script, R_OK)) {
+        fprintf(stderr, "L'interface n'est pas encore construite : lance make interface.\n");
+        return 1;
+    }
+    char **args = alloc_ok(calloc((size_t)argc + 3, sizeof(*args)));
+    args[0] = "node"; args[1] = script;
+    for (int i = 0; i < argc; i++) args[i + 2] = argv[i];
+    if (chdir(executable)) { perror(executable); return 1; }
+    execvp("node", args);
+    perror("node (installe Node.js 20 ou plus)");
+    free(args);
+    return 1;
+}
+
 static int outil_web(int argc, char **argv) {
     char executable[4096], script[8192], python[8192];
     ssize_t n = readlink("/proc/self/exe", executable, sizeof(executable) - 1);
@@ -917,6 +1076,9 @@ static void aide(void) {
            "  ./cain                                              lui parler\n"
            "  ./cain continuer                                    compléter un texte\n"
            "  ./cain verifier                                     vérifie les calculs du réseau\n"
+           "  ./cain interface [--port 4747]                      interface de discussion (navigateur)\n"
+           "  ./cain apprendre-corrections [--etapes 30]          apprend tout de suite parole/apprises.tsv\n"
+           "  ./cain serveur                                      réseau piloté ligne par ligne (pour l'interface)\n"
            "  ./cain entrainer-ecriture [--heures 8] [--taille petit] [--lot 16]\n"
            "                                                      apprend à lire ton écriture (mini, petit, moyen)\n"
            "  ./cain lire copie.pdf ligne.png ...                 lit ton écriture et l'écrit en LaTeX\n"
@@ -937,6 +1099,14 @@ int main(int argc, char **argv) {
         if (argc == 4 && !strcmp(argv[2], "--etapes")) etapes = atoi(argv[3]);
         else if (argc != 2) { fprintf(stderr, "./cain entrainer-web [--etapes 20]\n"); return 1; }
         return apprendre_web(etapes);
+    }
+    if (!strcmp(argv[1], "serveur")) return serveur();
+    if (!strcmp(argv[1], "interface")) return lancer_interface(argc - 2, argv + 2);
+    if (!strcmp(argv[1], "apprendre-corrections")) {
+        int etapes = 30;
+        if (argc == 4 && !strcmp(argv[2], "--etapes")) etapes = atoi(argv[3]);
+        else if (argc != 2) { fprintf(stderr, "./cain apprendre-corrections [--etapes 30]\n"); return 1; }
+        return apprendre_corrections(etapes);
     }
     if (!strcmp(argv[1], "labo")) return parler(false);
     if (!strcmp(argv[1], "lire")) {

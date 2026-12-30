@@ -4,16 +4,17 @@
 #    ./cain preparer     -> il lit tes livres (dossier livres/)
 #    ./cain entrainer    -> il apprend (des heures : laisse tourner)
 #    ./cain              -> ton réseau C avec outils documentaires
+#    make interface      -> construit l'interface ; puis ./cain interface
 #    ./cain labo         -> réseau expérimental C
 #    make ocr            -> rend lisibles les PDF scannés de livres/
 # =========================================================
 
 CC      ?= gcc
 CFLAGS  := -std=c11 -D_DEFAULT_SOURCE -O3 -march=native -fopenmp -Wall -Wextra
-SOURCES := cain.c reseau.c jetons.c bibliotheque.c conversation.c calcul.c web_apprendre.c yeux.c
-ENTETES := reseau.h jetons.h bibliotheque.h conversation.h calcul.h web_apprendre.h yeux.h
+SOURCES := cain.c reseau.c jetons.c bibliotheque.c conversation.c calcul.c web_apprendre.c yeux.c corrections.c
+ENTETES := reseau.h jetons.h bibliotheque.h conversation.h calcul.h web_apprendre.h yeux.h corrections.h
 
-.PHONY: all installer-web installer-assistant test ocr ocr-estimer anciens nettoyer
+.PHONY: all interface installer-web installer-assistant test ocr ocr-estimer anciens nettoyer
 
 all: cain
 
@@ -45,7 +46,12 @@ test: cain
 	/tmp/cain-conversation-test
 	python3 tests/dialogue_test.py
 	python3 tests/web_native_test.py
+	python3 tests/corrections_test.py
 	python3 -m unittest discover -s tests -p 'test_*.py'
+
+# Interface de discussion (TypeScript, il faut Node.js 20 ou plus) : ./cain interface
+interface: cain
+	cd interface && npm install --no-fund --no-audit && npm run build
 
 installer-assistant: installer-web
 

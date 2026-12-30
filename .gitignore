@@ -26,3 +26,8 @@ ecriture/.cle_bot
 /parole/dialogues.txt
 /cerveau/corpus.bin
 /cerveau/*.tmp
+
+# Interface : cerveau corrigé tout de suite (local), copie de secours pendant un envoi
+/cerveau/cain-corrige.bin
+/parole/*.avant-envoi
+/parole/*.tmp

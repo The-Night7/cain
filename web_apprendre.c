@@ -1,6 +1,7 @@
 #include "web_apprendre.h"
 #include "reseau.h"
 #include "jetons.h"
+#include "corrections.h"
 #include <ctype.h>
 #include <math.h>
 #include <signal.h>
@@ -36,12 +37,10 @@ int apprendre_web(int etapes) {
     if (etapes < 1 || etapes > 10000) { fprintf(stderr, "--etapes : de 1 à 10000.\n"); return 1; }
     Jetons *j = jetons_charger("cerveau/jetons.bin");
     Reseau *r = NULL;
-    const char *chemins[] = {SORTIE, "cerveau/dialogue.bin", "cerveau/cain.bin"};
-    const char *source = NULL;
-    for (size_t i = 0; i < 3; i++) {
-        if (access(chemins[i], F_OK)) continue;
-        r = reseau_charger(chemins[i]); source = chemins[i]; break;
-    }
+    // Le cerveau de parole le plus récent (cain.bin de la nuit, corrections ou web), sinon dialogue.bin.
+    const char *source = cerveau_le_plus_recent();
+    if (!source && !access("cerveau/dialogue.bin", F_OK)) source = "cerveau/dialogue.bin";
+    if (source) r = reseau_charger(source);
     if (!j || !r || reseau_config(r).vocab != jetons_taille(j)) {
         fprintf(stderr, "Cerveau absent, illisible ou incompatible : prépare et entraîne d'abord Cain.\n");
         jetons_liberer(j); reseau_liberer(r); return 1;

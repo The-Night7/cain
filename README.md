@@ -17,6 +17,42 @@ Il faut un compilateur C avec OpenMP et Python 3. La recherche utilise DDGS,
 sans clé API. La lecture PDF utilise `pdftotext` (paquet `poppler`). Les
 cerveaux et les livres existants sont conservés.
 
+## L'interface de discussion
+
+Une page dans ton navigateur pour parler à Cain et lui apprendre ce qu'il doit
+répondre. Tout tourne sur ton PC : le serveur n'écoute que sur `127.0.0.1`.
+Il faut Node.js 20 ou plus.
+
+```bash
+make interface
+./cain interface
+```
+
+Puis ouvre http://127.0.0.1:4747 (autre port : `./cain interface --port 4848`).
+
+- **Discussion** : Cain écrit 1 à 4 propositions et affiche celle qu'il juge la
+  meilleure. Sous chaque réponse : *Bonne réponse* la retient, *Corriger* te
+  laisse écrire la bonne, *Autres propositions* te laisse en choisir une autre.
+  Les conversations restent dans le navigateur. `/calcul (12 + 3) * 4` marche aussi.
+- **Corrections** : tout ce que tu as retenu, dans `parole/apprises.tsv`, le
+  fichier que l'entraînement de nuit apprend déjà (répété 50 fois).
+  *Envoyer mes corrections* le réunit avec celui de GitHub, puis le commit et le pousse.
+- **Apprendre** : `./cain apprendre-corrections --etapes 30`, sans attendre la
+  nuit. Cain part de son cerveau le plus récent, révise tes corrections avec une
+  moitié de `conversations.tsv`, et se contrôle sur l'autre moitié. Le résultat
+  va dans `cerveau/cain-corrige.bin` (ignoré par Git) seulement si l'erreur sur tes
+  corrections baisse et si le contrôle ne se dégrade pas de plus de 0,05.
+  `cain.bin` ne change pas : la nuit reprend comme avant, et le nouveau `cain.bin`
+  redevient le plus récent.
+- **Web** : chercher un sujet ou lire une page, puis apprendre les textes
+  collectés (voir plus bas).
+
+L'interface et `apprendre-web` utilisent le cerveau de parole **le plus récent**
+parmi `cain.bin`, `cain-corrige.bin` et `cain-web.bin`. Une correction apprise
+tout de suite fait mieux prédire ta réponse, mais un petit réseau ne la redira
+pas forcément mot pour mot, ni ne généralisera à une question différente : la
+répétition de la nuit reste ce qui l'ancre le mieux.
+
 ## Lire et apprendre depuis Internet
 
 Pour rechercher un sujet, lire des pages puis entraîner Cain sur les textes :

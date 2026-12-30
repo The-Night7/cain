@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Cain</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Ctext x='16' y='22' font-family='system-ui' font-size='17' font-weight='700' fill='white' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="barre">
+        <div class="marque">
+          <span class="logo">C</span>
+          <div>
+            <strong>Cain</strong>
+            <small>ton réseau, sur ton PC</small>
+          </div>
+        </div>
+
+        <nav class="onglets" aria-label="Sections">
+          <button class="onglet actif" data-vue="discussion">
+            <svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z" /></svg>Discussion
+          </button>
+          <button class="onglet" data-vue="corrections">
+            <svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4" /></svg>Corrections
+            <span class="pastille" id="nb-corrections">0</span>
+          </button>
+          <button class="onglet" data-vue="apprendre">
+            <svg viewBox="0 0 24 24"><path d="M12 4 2 9l10 5 10-5zM6 11v5c3 2.5 9 2.5 12 0v-5" /></svg>Apprendre
+          </button>
+          <button class="onglet" data-vue="web">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" /></svg>Web
+            <span class="pastille discrete" id="nb-sources">0</span>
+          </button>
+        </nav>
+
+        <div class="conversations" id="zone-conversations">
+          <div class="titre-section">
+            <span>Conversations</span>
+            <button class="bouton-icone" id="nouvelle" title="Nouvelle conversation" aria-label="Nouvelle conversation">
+              <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+            </button>
+          </div>
+          <ul id="liste-conversations"></ul>
+        </div>
+
+        <div class="cerveau" id="cerveau">
+          <div class="cerveau-ligne"><span class="point" id="point-etat"></span><span id="cerveau-titre">Connexion…</span></div>
+          <div class="cerveau-detail" id="cerveau-detail"></div>
+        </div>
+      </aside>
+
+      <main class="contenu">
+        <!-- Discussion -->
+        <section class="vue active" id="vue-discussion">
+          <header class="entete">
+            <h1 id="titre-conversation">Nouvelle conversation</h1>
+            <div class="reglages">
+              <label title="Plus bas : réponses plus sûres. Plus haut : plus variées.">
+                Température <output id="valeur-temperature">0,6</output>
+                <input type="range" id="temperature" min="0.3" max="1.2" step="0.05" value="0.6" />
+              </label>
+              <label title="Nombre de réponses que Cain écrit avant de choisir la meilleure.">
+                Propositions
+                <select id="candidats">
+                  <option value="1">1</option><option value="2">2</option>
+                  <option value="3" selected>3</option><option value="4">4</option>
+                </select>
+              </label>
+            </div>
+          </header>
+
+          <div class="fil" id="fil">
+            <div class="accueil" id="accueil">
+              <span class="logo grand">C</span>
+              <h2>Parle avec Cain</h2>
+              <p>
+                Chaque réponse peut être <b>validée</b>, <b>corrigée</b> ou remplacée par une
+                <b>autre proposition</b>. Ce que tu retiens va dans tes corrections : Cain les apprend
+                la nuit, ou tout de suite depuis l'onglet Apprendre.
+              </p>
+              <div class="suggestions">
+                <button class="suggestion">Bonjour, qui es-tu ?</button>
+                <button class="suggestion">Qu'est-ce qu'une dérivée ?</button>
+                <button class="suggestion">/calcul (12 + 3) * 4</button>
+              </div>
+            </div>
+          </div>
+
+          <form class="saisie" id="saisie">
+            <div class="champ">
+              <textarea id="message" rows="1" placeholder="Écris à Cain…" autocomplete="off"></textarea>
+              <button type="submit" class="envoyer" id="bouton-envoyer" aria-label="Envoyer">
+                <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+              </button>
+            </div>
+            <p class="aide">Entrée pour envoyer · Maj+Entrée pour aller à la ligne · <code>/calcul (12 + 3) * 4</code> pour un calcul vérifié</p>
+          </form>
+        </section>
+
+        <!-- Corrections -->
+        <section class="vue" id="vue-corrections">
+          <header class="entete">
+            <h1>Corrections</h1>
+            <p class="sous-titre">Ce que Cain doit apprendre à répondre. Fichier : <code>parole/apprises.tsv</code></p>
+          </header>
+          <div class="defile">
+            <div class="cartes-grille">
+              <div class="carte">
+                <h3>Envoyer sur GitHub</h3>
+                <p id="etat-envoi">…</p>
+                <p class="note">L'entraînement de nuit les répète beaucoup : c'est là qu'il les retient le mieux.</p>
+                <button class="bouton principal" id="bouton-envoyer-github">Envoyer mes corrections</button>
+              </div>
+              <form class="carte" id="ajout-correction">
+                <h3>Ajouter à la main</h3>
+                <input id="ajout-question" placeholder="Question" maxlength="4000" />
+                <textarea id="ajout-reponse" rows="3" placeholder="La réponse que Cain devrait donner" maxlength="4000"></textarea>
+                <button class="bouton" type="submit">Ajouter</button>
+              </form>
+            </div>
+            <pre class="journal cache" id="journal-envoi"></pre>
+            <div class="barre-liste">
+              <input type="search" id="filtre" placeholder="Rechercher dans les corrections…" />
+              <span id="compte-corrections"></span>
+            </div>
+            <ul class="liste-corrections" id="liste-corrections"></ul>
+          </div>
+        </section>
+
+        <!-- Apprendre -->
+        <section class="vue" id="vue-apprendre">
+          <header class="entete">
+            <h1>Apprendre maintenant</h1>
+            <p class="sous-titre">Quelques étapes d'entraînement sur tes corrections, sans attendre la nuit.</p>
+          </header>
+          <div class="defile">
+            <div class="carte">
+              <h3>Comment ça marche</h3>
+              <ul class="explications">
+                <li>Cain part de son cerveau le plus récent et révise tes corrections (seules les réponses comptent).</li>
+                <li>Une partie des conversations de base est révisée en même temps, une autre sert de contrôle.</li>
+                <li>Le résultat n'est gardé que si l'erreur sur tes corrections baisse et que le contrôle ne se dégrade pas.</li>
+                <li>Il va dans <code>cerveau/cain-corrige.bin</code> : <code>cain.bin</code> ne change pas, la nuit reprend comme avant.</li>
+              </ul>
+              <p class="note">
+                Une erreur plus basse veut dire qu'il prédit mieux tes réponses. Ça ne garantit pas qu'il les redira
+                mot pour mot, ni qu'il répondra juste à une question différente : un petit réseau a besoin de répétition.
+              </p>
+              <div class="ligne-action">
+                <label>Étapes <input type="number" id="etapes-corrections" min="1" max="2000" value="30" /></label>
+                <button class="bouton principal" id="bouton-apprendre">Apprendre mes corrections</button>
+                <button class="bouton danger cache" id="bouton-arreter">Arrêter</button>
+              </div>
+            </div>
+            <div class="resultat cache" id="resultat-apprendre"></div>
+            <pre class="journal cache" id="journal-apprendre"></pre>
+          </div>
+        </section>
+
+        <!-- Web -->
+        <section class="vue" id="vue-web">
+          <header class="entete">
+            <h1>Apprendre sur le web</h1>
+            <p class="sous-titre">Cain lit des pages publiques, les garde sur ton PC, puis s'entraîne dessus.</p>
+          </header>
+          <div class="defile">
+            <div class="cartes-grille">
+              <form class="carte" id="form-chercher">
+                <h3>1. Chercher un sujet</h3>
+                <input id="sujet" placeholder="ex. la photosynthèse" maxlength="300" />
+                <div class="ligne-action">
+                  <label>Pages <input type="number" id="pages" min="1" max="10" value="3" /></label>
+                  <button class="bouton" type="submit">Chercher et lire</button>
+                </div>
+              </form>
+              <form class="carte" id="form-lire">
+                <h3>…ou lire une page précise</h3>
+                <input id="url" type="url" placeholder="https://…" maxlength="2048" />
+                <button class="bouton" type="submit">Lire la page</button>
+              </form>
+              <div class="carte">
+                <h3>2. Apprendre les textes collectés</h3>
+                <p class="note">Gardé seulement si les mesures ne se dégradent pas (pages réservées et extraits des livres).</p>
+                <div class="ligne-action">
+                  <label>Étapes <input type="number" id="etapes-web" min="1" max="2000" value="20" /></label>
+                  <button class="bouton principal" id="bouton-apprendre-web">Apprendre</button>
+                </div>
+              </div>
+            </div>
+            <pre class="journal cache" id="journal-web"></pre>
+            <h3 class="titre-liste">Sources enregistrées</h3>
+            <ul class="liste-sources" id="liste-sources"></ul>
+          </div>
+        </section>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
