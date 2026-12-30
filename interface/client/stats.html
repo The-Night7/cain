@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Cain · entraînement</title>
+<style>
+  :root {
+    color-scheme: light;
+    --fond: #f6f5f2; --carte: #ffffff; --texte: #191919; --doux: #666666; --bord: #e4e1da; --grille: #ecebe7;
+    --serie-1: #257de0; --serie-2: #f47230; --ok: #008a17;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --fond: #151514; --carte: #1e1e1c; --texte: #efefef; --doux: #9c9c9c; --bord: #2f2e2b; --grille: #2a2927;
+      --serie-1: #338ced; --serie-2: #e76624; --ok: #0aac23;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fond); color: var(--texte); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .page { max-width: 1040px; margin: 0 auto; padding: 24px 18px 48px; }
+  header { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+  .logo { width: 44px; height: 44px; border-radius: 12px; background: var(--serie-1); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 22px; flex: none; }
+  h1 { margin: 0; font-size: 22px; line-height: 1.2; }
+  header p { margin: 2px 0 0; color: var(--doux); font-size: 13px; }
+  h2 { font-size: 17px; margin: 30px 0 12px; }
+  .tuiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+  .tuile { background: var(--carte); border: 1px solid var(--bord); border-radius: 14px; padding: 14px 16px; }
+  .tuile .lib { color: var(--doux); font-size: 13px; }
+  .tuile .val { font-size: 30px; font-weight: 700; line-height: 1.2; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .tuile .sous { color: var(--doux); font-size: 13px; margin-top: 2px; }
+  .etat { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--doux); }
+  .etat i { width: 8px; height: 8px; border-radius: 50%; background: var(--doux); display: inline-block; }
+  .etat.on i { background: var(--ok); }
+  .graphes { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 14px; }
+  @media (max-width: 520px) { .graphes { grid-template-columns: 1fr; } }
+  .graphe { background: var(--carte); border: 1px solid var(--bord); border-radius: 14px; padding: 14px 16px 10px; position: relative; }
+  .graphe h3 { margin: 0; font-size: 15px; }
+  .graphe .aide { margin: 2px 0 8px; color: var(--doux); font-size: 13px; }
+  .legende { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--doux); margin-bottom: 4px; }
+  .legende span::before { content: ""; display: inline-block; width: 14px; height: 3px; border-radius: 2px; background: var(--c); vertical-align: middle; margin-right: 6px; }
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  svg text { fill: var(--doux); font-size: 13px; font-family: inherit; }
+  .vide { color: var(--doux); font-size: 14px; padding: 40px 0; text-align: center; }
+  .bulle { position: absolute; pointer-events: none; background: var(--carte); border: 1px solid var(--bord); border-radius: 10px;
+           padding: 8px 10px; font-size: 13px; box-shadow: 0 4px 16px rgba(0,0,0,.12); white-space: nowrap; display: none; z-index: 2; }
+  .bulle b { font-variant-numeric: tabular-nums; }
+  details { margin-top: 28px; background: var(--carte); border: 1px solid var(--bord); border-radius: 14px; padding: 12px 16px; }
+  summary { cursor: pointer; font-weight: 600; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; margin-top: 10px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--bord); }
+  th { color: var(--doux); font-weight: 600; }
+  .note { color: var(--doux); font-size: 13px; margin-top: 22px; }
+  .retour { color: var(--texte); text-decoration: none; border: 1px solid var(--bord); border-radius: 10px; padding: 7px 12px; font-size: 14px; background: var(--carte); }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="logo">C</div>
+    <div style="flex:1"><h1>Entraînement de Cain</h1><p id="maj">Chargement…</p></div>
+    <a class="retour" href="/">Discussion</a>
+  </header>
+  <div class="tuiles" id="tuiles"></div>
+  <h2>Lecture de ton écriture</h2>
+  <div class="graphes" id="g-lecture"></div>
+  <h2>Parole</h2>
+  <div class="graphes" id="g-parole"></div>
+  <details><summary>Toutes les mesures (tableau)</summary><div id="tableau"></div></details>
+  <p class="note">Un point par heure d'entraînement (et un à chaque envoi de cerveau dans le bot). Les points arrivent ici toutes les 3 heures environ pendant l'entraînement, et à chaque fin d'entraînement.</p>
+</div>
+<script type="module" src="./stats.ts"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "buildCommand": "cd interface && npm ci && npx vite build",
+  "outputDirectory": "interface/dist/client",
+  "installCommand": "true",
+  "framework": null,
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/api/cain",
+      "destination": "https://revisions-bot.vercel.app/api/cain"
+    },
+    {
+      "source": "/api/stats",
+      "destination": "https://revisions-bot.vercel.app/api/stats"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mesures de l'entraînement de Cain, pour la page de stats du bot (revisions-bot.vercel.app/stats).
+"""Mesures de l'entraînement de Cain, pour la page de stats du bot (interface.myriota.fr/stats).
 
     python3 outils/stats.py mesurer parole /tmp/parole.log    ajoute un point à cerveau/stats_parole.jsonl (dépôt cain)
     python3 outils/stats.py mesurer lecture /tmp/lecture.log  ajoute un point à cerveau/stats_lecture.jsonl

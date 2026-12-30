@@ -71,7 +71,44 @@ function toast(message: string, erreur = false): void {
   minuteurToast = window.setTimeout(() => (t.className = "toast"), erreur ? 5000 : 2600);
 }
 
+// ---------- En ligne (interface.myriota.fr) ----------
+// Sans serveur local, Cain répond avec le cerveau de parole du bot (même réseau, mis à jour chaque nuit) :
+// les appels passent par /api/cain (redirigé vers le bot par vercel.json), avec ta clé (lien /web du bot).
+const EN_LIGNE = !["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+const CLE_STOCKAGE = "cain_cle";
+if (EN_LIGNE && location.hash.length > 20) { localStorage.setItem(CLE_STOCKAGE, location.hash.slice(1)); history.replaceState(null, "", location.pathname); }
+const ids = new Map<string, string>();                     // réponse donnée -> identifiant de l'échange chez le bot (pour corriger)
+
+async function bot<T>(corps: Record<string, unknown>): Promise<T> {
+  const cle = localStorage.getItem(CLE_STOCKAGE) ?? "";
+  if (!cle) throw new Error("Clé absente : envoie /web au bot sur Telegram et ouvre le lien qu'il te donne.");
+  const r = await fetch("/api/cain", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cle, ...corps }) });
+  const d = await r.json().catch(() => ({ erreur: `Réponse illisible du bot (${r.status}).` }));
+  if (!r.ok) throw new Error((d as { erreur?: string }).erreur ?? `Erreur ${r.status}`);
+  return d as T;
+}
+
+async function appelEnLigne(url: string, methode: string, corps?: Record<string, unknown>): Promise<unknown> {
+  if (url === "/api/etat") {
+    const e = await bot<{ etape: number; corrections: number }>({ action: "etat" });
+    return { cerveau: { chemin: "cerveau de parole en ligne", parametres: 0, etape: e.etape, contexte: 0 }, erreur: "", tache: null, sources: 0, corrections: e.corrections, nonEnvoyees: 0 };
+  }
+  if (url === "/api/repondre") {
+    const h = (corps?.historique as { q: string; r: string }[] | undefined) ?? [];
+    const r = await bot<{ reponse: string; id: string }>({ action: "parle", question: corps?.question, echanges: h.slice(-3).map((t) => [t.q, t.r]) });
+    ids.set(r.reponse, r.id);
+    return { candidats: [{ texte: r.reponse, score: 0 }], retires: 0 };
+  }
+  if (url === "/api/corrections" && methode === "GET") return (await bot<{ corrections: { q: string; r: string }[] }>({ action: "corrections" })).corrections;
+  if (url === "/api/corrections" && methode === "POST") return bot({ action: "ajoute", question: corps?.question, reponse: corps?.reponse });
+  if (url === "/api/corrections" && methode === "DELETE") return bot({ action: "retire", question: corps?.question, reponse: corps?.reponse });
+  if (url === "/api/sources") return [];
+  if (url === "/api/calcul") throw new Error("Le calcul est sur ton PC (./cain interface) ou dans le bot : /calcul.");
+  throw new Error("Disponible seulement sur ton PC : ./cain interface.");
+}
+
 async function appel<T>(url: string, methode = "GET", corps?: unknown): Promise<T> {
+  if (EN_LIGNE) return appelEnLigne(url, methode, corps as Record<string, unknown> | undefined) as Promise<T>;
   const r = await fetch(url, {
     method: methode,
     headers: corps === undefined ? {} : { "Content-Type": "application/json" },
@@ -365,7 +402,7 @@ majTemperature();
 
 // ---------- Navigation ----------
 function allerA(vue: string): void {
-  for (const b of document.querySelectorAll<HTMLElement>(".onglet")) b.classList.toggle("actif", b.dataset.vue === vue);
+  for (const b of document.querySelectorAll<HTMLElement>(".onglet[data-vue]")) b.classList.toggle("actif", b.dataset.vue === vue);
   for (const s of document.querySelectorAll<HTMLElement>(".vue")) s.classList.toggle("active", s.id === `vue-${vue}`);
   $("zone-conversations").classList.toggle("cache", vue !== "discussion");
   if (vue === "corrections") chargerCorrections();
@@ -373,7 +410,7 @@ function allerA(vue: string): void {
   if (vue === "discussion") zoneMessage.focus();
   history.replaceState(null, "", `#${vue}`);
 }
-for (const b of document.querySelectorAll<HTMLElement>(".onglet")) b.addEventListener("click", () => allerA(b.dataset.vue!));
+for (const b of document.querySelectorAll<HTMLElement>(".onglet[data-vue]")) b.addEventListener("click", () => allerA(b.dataset.vue!));
 
 // ---------- Corrections ----------
 let corrections: { q: string; r: string }[] = [];
@@ -480,7 +517,7 @@ async function rafraichirEtat(): Promise<void> {
     if (e.cerveau) {
       const nom = e.cerveau.chemin.replace(/^cerveau\//, "");
       $("cerveau-titre").textContent = e.tache ? `Occupé : ${e.tache}` : "Cain est prêt";
-      $("cerveau-detail").textContent =
+      $("cerveau-detail").textContent = EN_LIGNE ? `En ligne · cerveau de parole à l'étape ${e.cerveau.etape.toLocaleString("fr-FR")}` :
         `${nom} · étape ${e.cerveau.etape.toLocaleString("fr-FR")} · ${(e.cerveau.parametres / 1e6).toFixed(1).replace(".", ",")} M de paramètres`;
       point.className = "point " + (e.tache ? "occupe" : "ok");
     } else {
@@ -488,21 +525,26 @@ async function rafraichirEtat(): Promise<void> {
       $("cerveau-detail").textContent = e.erreur;
       point.className = "point ko";
     }
-    $("etat-envoi").textContent =
+    $("etat-envoi").textContent = EN_LIGNE ? `${e.corrections} correction(s), enregistrées dans le bot : l'entraînement de nuit les reprend tout seul.` :
       e.nonEnvoyees < 0 ? `${e.corrections} correction(s) sur ton PC. Impossible de comparer avec GitHub (fais un git fetch).`
       : e.nonEnvoyees === 0 ? `Tout est à jour : ${e.corrections} correction(s), toutes déjà sur GitHub.`
       : `${e.nonEnvoyees} correction(s) sur ${e.corrections} pas encore envoyée(s) sur GitHub.`;
-  } catch {
-    $("cerveau-titre").textContent = "Serveur injoignable";
-    $("cerveau-detail").textContent = "Relance ./cain interface";
+  } catch (err) {
+    $("cerveau-titre").textContent = EN_LIGNE ? "Cain injoignable" : "Serveur injoignable";
+    $("cerveau-detail").textContent = EN_LIGNE ? (err as Error).message : "Relance ./cain interface";
     point.className = "point ko";
   }
 }
 
 // ---------- Démarrage ----------
+if (EN_LIGNE) {                                            // en ligne : pas d'apprentissage ni de web (ils tournent sur ton PC ou la nuit)
+  for (const v of ["apprendre", "web"]) document.querySelector<HTMLElement>(`.onglet[data-vue="${v}"]`)?.classList.add("cache");
+  $("bouton-envoyer-github").classList.add("cache");
+  const sous = document.querySelector<HTMLElement>(".marque small"); if (sous) sous.textContent = "en ligne, son propre réseau";
+}
 nouvelleConversation();
 const derniere = [...conversations].sort((a, b) => b.date - a.date)[0];
 if (derniere) ouvrir(derniere);
-allerA(["discussion", "corrections", "apprendre", "web"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "discussion");
+allerA((EN_LIGNE ? ["discussion", "corrections"] : ["discussion", "corrections", "apprendre", "web"]).includes(location.hash.slice(1)) ? location.hash.slice(1) : "discussion");
 rafraichirEtat();
 setInterval(rafraichirEtat, 15000);

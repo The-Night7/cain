@@ -3,7 +3,7 @@
 #   bash outils/surveiller.sh parole     (journal /tmp/parole.log)
 #   bash outils/surveiller.sh lecture    (journal /tmp/lecture.log)
 # Attend 9 min, affiche la progression ; toutes les heures, enregistre un point de stats (dépôt cain) ;
-# toutes les 3 heures, recopie les stats dans le bot (page revisions-bot.vercel.app/stats).
+# toutes les 3 heures, recopie les stats dans le bot (page interface.myriota.fr/stats).
 cd "$(dirname "$0")/.." || exit 1
 g="$1"; log="/tmp/$g.log"
 [ "$g" = parole ] && motif="cain entrainer --heures" || motif="cain entrainer-ecriture"

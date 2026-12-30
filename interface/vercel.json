@@ -1,0 +1,16 @@
+{
+  "buildCommand": "npm ci && npx vite build",
+  "outputDirectory": "dist/client",
+  "framework": null,
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/api/cain",
+      "destination": "https://revisions-bot.vercel.app/api/cain"
+    },
+    {
+      "source": "/api/stats",
+      "destination": "https://revisions-bot.vercel.app/api/stats"
+    }
+  ]
+}
