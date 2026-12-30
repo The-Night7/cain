@@ -1,5 +1,5 @@
 // Page de stats de l'entraînement de Cain (interface.myriota.fr/stats).
-// Un point par heure d'entraînement : /api/stats, redirigé vers le bot (cain/stats_*.jsonl), voir vercel.json.
+// Toutes les mesures des journaux d'entraînement : /api/stats, redirigé vers le bot (cain/stats_*.jsonl), voir vercel.json.
 export {};
 
 interface Point {
@@ -47,7 +47,7 @@ function graphe(parent: HTMLElement, points: Point[], o: Options): void {
   parent.append(carte);
   const ser = o.series.map(s => ({ ...s, pts: points.filter(p => typeof p[s.cle] === "number").map(p => ({ x: temps(p), y: p[s.cle] as number, p })) }));
   const tous = ser.flatMap(s => s.pts);
-  if (!tous.length) { carte.append(el("div", { class: "vide" }, "Pas encore de mesure : le premier point arrive dans l'heure qui suit le début de l'entraînement.")); return; }
+  if (!tous.length) { carte.append(el("div", { class: "vide" }, "Pas encore de mesure : elles arrivent dans l'heure qui suit le début de l'entraînement.")); return; }
   if (ser.length > 1) {
     const lg = el("div", { class: "legende" });
     for (const s of ser) { const sp = el("span", {}, s.nom); sp.style.setProperty("--c", couleur(s.couleur)); lg.append(sp); }
@@ -75,7 +75,7 @@ function graphe(parent: HTMLElement, points: Point[], o: Options): void {
     const c = couleur(s.couleur);
     if (s.pts.length > 1) svg.append(svgEl("polyline", { points: s.pts.map(p => `${X(p.x)},${Y(p.y)}`).join(" "), fill: "none", stroke: c, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
     const der = s.pts[s.pts.length - 1];
-    for (const p of s.pts) svg.append(svgEl("circle", { cx: X(p.x), cy: Y(p.y), r: p === der ? 5 : 3, fill: c, stroke: couleur("--carte"), "stroke-width": 2 }));
+    for (const p of s.pts) if (s.pts.length <= 60 || p === der) svg.append(svgEl("circle", { cx: X(p.x), cy: Y(p.y), r: p === der ? 5 : 3, fill: c, stroke: couleur("--carte"), "stroke-width": 2 }));
     const t = svgEl("text", { x: Math.min(X(der.x), LARG - M.d) - 6, y: Y(der.y) - 10, "text-anchor": "end" });   // dernière valeur, seule étiquette
     t.textContent = s.format(der.y); t.setAttribute("style", `fill:${couleur("--texte")};font-weight:600`); svg.append(t);
   }
@@ -144,7 +144,7 @@ function lancer(): void {
   const L = [...DONNEES.lecture].sort((a, b) => temps(a) - temps(b)), P = [...DONNEES.parole].sort((a, b) => temps(a) - temps(b));
   const maintenant = Date.now(), actif = (pts: Point[]) => pts.length > 0 && maintenant - temps(pts[pts.length - 1]) < 2.5 * 3600e3;
   document.getElementById("maj")!.textContent = `Dernière mesure : ${dateCourte(Math.max(...[...L, ...P].map(temps)))} (heure du Maroc)`;
-  const pc = (v: number) => `${fr.format(+v.toFixed(1))} %`, n = (v: number) => fr.format(Math.round(v)), d3 = (v: number) => fr.format(+v.toFixed(2));
+  const pc = (v: number) => `${fr.format(+v.toFixed(1))} %`, n = (v: number) => fr.format(Math.round(v)), d3 = (v: number) => fr.format(+v.toFixed(3));
   for (const id of ["tuiles", "g-lecture", "g-parole", "tableau"]) document.getElementById(id)!.replaceChildren();   // redessin complet
   const T = document.getElementById("tuiles")!;
   const c = dernier(L, "car"), j = dernier(P, "jamais"), le = dernier(L, "etape"), pe = dernier(P, "etape");
@@ -155,10 +155,14 @@ function lancer(): void {
   const GL = document.getElementById("g-lecture")!, GP = document.getElementById("g-parole")!;
   graphe(GL, L, { titre: "Caractères justes sur ton écriture", aide: "Sur 30 de tes lignes manuscrites de contrôle, jamais apprises. Plus haut = mieux.",
     series: [{ nom: "caractères", couleur: "--serie-1", cle: "car", format: pc }, { nom: "avec exposants et indices", couleur: "--serie-2", cle: "car_exp", format: pc }] });
+  graphe(GL, L, { titre: "Perte d'entraînement (lecture)", aide: "Sur les lignes qu'il apprend, moyenne par tranche de 5 minutes. Plus bas = mieux.",
+    series: [{ nom: "perte", couleur: "--serie-1", cle: "perte", format: d3 }] });
   graphe(GL, L, { titre: "Étapes d'apprentissage (lecture)", aide: "Chaque étape = un lot de lignes lues et corrigées.", min: 0,
     series: [{ nom: "étape", couleur: "--serie-1", cle: "etape", format: n }] });
   graphe(GP, P, { titre: "Erreur sur des pages jamais lues", aide: "Mesurée toutes les 15 min sur des textes qu'il n'a jamais vus. Plus bas = mieux.",
     series: [{ nom: "erreur", couleur: "--serie-1", cle: "jamais", format: d3 }] });
+  graphe(GP, P, { titre: "Erreur d'entraînement (parole)", aide: "Sur les textes qu'il apprend, moyenne par tranche de 5 minutes. Plus bas = mieux.",
+    series: [{ nom: "erreur", couleur: "--serie-1", cle: "erreur", format: d3 }] });
   graphe(GP, P, { titre: "Étapes d'apprentissage (parole)", aide: "Chaque étape = un lot de textes lus.", min: 0,
     series: [{ nom: "étape", couleur: "--serie-1", cle: "etape", format: n }] });
   tableau(document.getElementById("tableau")!);
