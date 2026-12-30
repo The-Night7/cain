@@ -1,3 +1,42 @@
+{"t": "2026-12-30T12:39:30Z", "etape": 11974, "erreur": 2.389, "src": "session"}
+{"t": "2026-12-30T12:48:31Z", "etape": 12164, "erreur": 2.389, "src": "session"}
+{"t": "2026-12-30T12:57:33Z", "etape": 12339, "erreur": 2.389, "src": "session"}
+{"t": "2026-12-30T13:06:34Z", "etape": 12544, "erreur": 2.413, "src": "session"}
+{"t": "2026-12-30T13:15:36Z", "etape": 12769, "erreur": 2.386, "src": "session"}
+{"t": "2026-12-30T13:24:38Z", "etape": 12959, "erreur": 2.393, "src": "session"}
+{"t": "2026-12-30T13:33:39Z", "etape": 13144, "erreur": 2.4, "src": "session"}
+{"t": "2026-12-30T13:42:40Z", "etape": 13364, "erreur": 2.353, "src": "session"}
+{"t": "2026-12-30T13:51:42Z", "etape": 13564, "erreur": 2.36, "src": "session"}
+{"t": "2026-12-30T14:00:45Z", "etape": 13779, "erreur": 2.343, "src": "session"}
+{"t": "2026-12-30T14:09:47Z", "etape": 13974, "erreur": 2.361, "src": "session"}
+{"t": "2026-12-30T14:18:48Z", "etape": 14154, "erreur": 2.35, "src": "session"}
+{"t": "2026-12-30T14:27:50Z", "etape": 14334, "erreur": 2.336, "src": "session"}
+{"t": "2026-12-30T14:36:51Z", "etape": 14514, "erreur": 2.331, "src": "session"}
+{"t": "2026-12-30T14:45:52Z", "etape": 14689, "erreur": 2.365, "src": "session"}
+{"t": "2026-12-30T14:54:54Z", "etape": 14854, "erreur": 2.334, "src": "session"}
+{"t": "2026-12-30T15:03:56Z", "etape": 15009, "erreur": 2.331, "src": "session"}
+{"t": "2026-12-30T15:12:57Z", "etape": 15194, "erreur": 2.34, "src": "session"}
+{"t": "2026-12-30T15:21:58Z", "etape": 15399, "erreur": 2.329, "src": "session"}
+{"t": "2026-12-30T15:31:00Z", "etape": 15579, "erreur": 2.306, "src": "session"}
+{"t": "2026-12-30T15:40:01Z", "etape": 15794, "erreur": 2.314, "src": "session"}
+{"t": "2026-12-30T15:49:03Z", "etape": 15999, "erreur": 2.28, "src": "session"}
+{"t": "2026-12-30T15:58:04Z", "etape": 16159, "erreur": 2.294, "src": "session"}
+{"t": "2026-12-30T16:07:06Z", "etape": 16349, "erreur": 2.299, "src": "session"}
+{"t": "2026-12-30T16:16:07Z", "etape": 16529, "erreur": 2.292, "src": "session"}
+{"t": "2026-12-30T16:25:08Z", "etape": 16699, "erreur": 2.303, "src": "session"}
+{"t": "2026-12-30T16:34:10Z", "etape": 16874, "erreur": 2.313, "src": "session"}
+{"t": "2026-12-30T16:43:11Z", "etape": 17039, "erreur": 2.283, "src": "session"}
+{"t": "2026-12-30T16:52:13Z", "etape": 17209, "erreur": 2.315, "src": "session"}
+{"t": "2026-12-30T17:10:16Z", "etape": 17539, "erreur": 2.278, "src": "session"}
+{"t": "2026-12-30T17:19:17Z", "etape": 17704, "erreur": 2.261, "src": "session"}
+{"t": "2026-12-30T17:37:20Z", "etape": 18104, "erreur": 2.278, "src": "session"}
+{"t": "2026-12-30T17:46:21Z", "etape": 18274, "erreur": 2.28, "src": "session"}
+{"t": "2026-12-30T18:04:24Z", "etape": 18644, "erreur": 2.264, "src": "session"}
+{"t": "2026-12-30T18:13:25Z", "etape": 18814, "erreur": 2.253, "src": "session"}
+{"t": "2026-12-30T18:22:29Z", "etape": 19009, "erreur": 2.247, "src": "session"}
+{"t": "2026-12-30T18:40:32Z", "etape": 19434, "erreur": 2.246, "src": "session"}
+{"t": "2026-12-30T18:49:33Z", "etape": 19619, "erreur": 2.221, "src": "session"}
+{"t": "2026-12-30T18:58:34Z", "etape": 19809, "erreur": 2.244, "src": "session"}
 {"t": "2026-12-28T19:11:56Z", "etape": 186, "src": "envoi"}
 {"t": "2026-12-28T21:29:22Z", "etape": 3052, "src": "envoi"}
 {"t": "2026-12-28T23:52:27Z", "etape": 5191, "src": "envoi"}
