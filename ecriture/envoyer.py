@@ -59,6 +59,14 @@ def recuperer():
     return 0
 
 
+def stats_dans_bot():
+    try:
+        sys.path.insert(0, os.path.join(ICI, "outils")); import stats
+        return stats.copier_dans_bot()
+    except Exception:
+        return []
+
+
 def main():
     if os.environ.get("CAIN_SANS_ENVOI"): return 0           # essais : rien n'est envoyé ni récupéré
     if "--recuperer" in sys.argv: return recuperer()
@@ -95,8 +103,9 @@ def main():
         with open(dest, "wb") as f:
             f.write(d[:44 + 4 * n])
         shutil.copyfile(os.path.join(ICI, "ecriture", "alphabet.txt"), os.path.join(BOT, "cain", "alphabet.txt"))
-        git(BOT, "add", "cain/yeux.bin", "cain/alphabet.txt")
-        git(BOT, "commit", "-q", "-m", f"Cerveau de Cain : étape {etape}", "--", "cain/yeux.bin", "cain/alphabet.txt")
+        fichiers = ["cain/yeux.bin", "cain/alphabet.txt"] + stats_dans_bot()      # + les points de la page de stats
+        git(BOT, "add", *fichiers)
+        git(BOT, "commit", "-q", "-m", f"Cerveau de Cain : étape {etape}", "--", *fichiers)
         git(BOT, "push", "-q")
         print(f"Envoi : cerveau (étape {etape}) mis dans le bot ; Vercel le met en ligne dans 1 à 2 minutes.")
     except Exception as e:

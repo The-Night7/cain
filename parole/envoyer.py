@@ -37,6 +37,14 @@ def etape_distante():
         return None
 
 
+def stats_dans_bot():
+    try:
+        sys.path.insert(0, os.path.join(ICI, "outils")); import stats
+        return stats.copier_dans_bot()
+    except Exception:
+        return []
+
+
 def main():
     if os.environ.get("CAIN_SANS_ENVOI"): return 0
     loc = etape(open(CERVEAU, "rb").read(TETE)) if os.path.exists(CERVEAU) else None
@@ -68,9 +76,10 @@ def main():
         os.makedirs(os.path.dirname(dest), exist_ok=True)
         with open(dest, "wb") as f: f.write(d[:TETE + 4 * n])
         shutil.copyfile(JETONS, os.path.join(BOT, "cain", "jetons.bin"))
-        git(BOT, "add", "cain/parole.bin", "cain/jetons.bin")
+        fichiers = ["cain/parole.bin", "cain/jetons.bin"] + stats_dans_bot()      # + les points de la page de stats
+        git(BOT, "add", *fichiers)
         if subprocess.run(["git", "-C", BOT, "diff", "--cached", "--quiet"]).returncode:
-            git(BOT, "commit", "-q", "-m", f"Cain parle : étape {loc}", "--", "cain/parole.bin", "cain/jetons.bin")
+            git(BOT, "commit", "-q", "-m", f"Cain parle : étape {loc}", "--", *fichiers)
             git(BOT, "push", "-q")
         print(f"Envoi : cerveau de parole (étape {loc}) mis dans le bot.")
     except Exception as e:
