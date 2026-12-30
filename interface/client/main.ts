@@ -541,6 +541,11 @@ if (EN_LIGNE) {                                            // en ligne : pas d'a
   for (const v of ["apprendre", "web"]) document.querySelector<HTMLElement>(`.onglet[data-vue="${v}"]`)?.classList.add("cache");
   $("bouton-envoyer-github").classList.add("cache");
   const sous = document.querySelector<HTMLElement>(".marque small"); if (sous) sous.textContent = "en ligne, son propre réseau";
+  document.querySelector<HTMLElement>(".reglages")?.classList.add("cache");      // le bot choisit lui-même sa réponse
+  for (const e of document.querySelectorAll<HTMLElement>(".hors-ligne")) e.classList.add("cache");
+  for (const e of document.querySelectorAll<HTMLElement>("button, p, small, div")) {   // le calcul vérifié est sur ton PC ou dans le bot
+    if (!e.children.length && /^\/calcul/.test(e.textContent?.trim() ?? "")) e.classList.add("cache");
+  }
 }
 nouvelleConversation();
 const derniere = [...conversations].sort((a, b) => b.date - a.date)[0];
