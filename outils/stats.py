@@ -121,9 +121,22 @@ def miroir():
     return 0
 
 
+def direct(genre, journal):
+    """Envoie au bot les points du journal (à chaque tour de surveillance) : la page de stats est à jour sans redéploiement."""
+    import json, urllib.request
+    try:
+        pts = points(genre, journal)[-400:]
+        req = urllib.request.Request("https://revisions-bot.vercel.app/api/index.py?r=stats_point", data=json.dumps({"g": genre, "points": pts}).encode(),
+                                     headers={"Content-Type": "application/json"}, method="POST")
+        print("Stats en direct :", urllib.request.urlopen(req, timeout=30).read().decode())
+    except Exception as e: print(f"Stats en direct : envoi raté ({e}).")
+    return 0
+
+
 if __name__ == "__main__":
     if os.environ.get("CAIN_SANS_ENVOI"): sys.exit(0)
     a = sys.argv[1:]
     if a[:1] == ["mesurer"] and len(a) == 3 and a[1] in ("parole", "lecture"): sys.exit(mesurer(a[1], a[2]))
     if a[:1] == ["miroir"]: sys.exit(miroir())
+    if a[:1] == ["direct"] and len(a) == 3 and a[1] in ("parole", "lecture"): sys.exit(direct(a[1], a[2]))
     print(__doc__); sys.exit(1)
