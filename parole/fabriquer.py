@@ -121,7 +121,7 @@ def apprises():
     for l in open(f, encoding="utf-8"):
         if "\t" in l:
             q, r = l.rstrip("\n").split("\t", 1)
-            yield f"Utilisateur : {q}\nCain : {r}\n\n"
+            yield f"Utilisateur : {q}\n{'Action' if r.startswith('⟦') else 'Cain'} : {r}\n\n"     # une action comprise dans le bot : format « Action : »
 
 
 def main():

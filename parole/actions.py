@@ -118,7 +118,7 @@ def exemples(n=6000, graine=7):
 
 
 def dialogues():
-    for q, a in exemples(): yield f"Utilisateur : {q}\nCain : {a}\n\n"
+    for q, a in exemples(): yield f"Utilisateur : {q}\nAction : {a}\n\n"     # « Action : », pas « Cain : » : sa façon de parler reste intacte
 
 
 ACTIONS = sorted({a for _, a in exemples(800)})
