@@ -402,3 +402,5 @@
 {"t": "2026-12-31T18:44:55Z", "etape": 282842, "lignes": 30, "car": 87.9, "parfaites": 6, "car_exp": 85.9, "src": "journal"}
 {"t": "2026-12-31T18:59:55Z", "etape": 284882, "lignes": 30, "car": 87.7, "parfaites": 4, "car_exp": 85.6, "src": "journal"}
 {"t": "2026-12-31T19:15:55Z", "etape": 286462, "lignes": 30, "car": 87.9, "parfaites": 7, "car_exp": 85.5, "src": "journal"}
+{"t": "2026-12-31T19:47:37Z", "etape": 288232, "perte": 0.2354, "src": "journal"}
+{"t": "2026-12-31T19:43:37Z", "etape": 287712, "lignes": 30, "car": 87.9, "parfaites": 7, "car_exp": 85.5, "src": "journal"}
