@@ -128,6 +128,8 @@ def main():
     telecharger()
     random.seed(1)
     tout = list(french_instruct()) + list(oasst()) * 3 + list(identite()) * 30 + list(wikipedia()) + list(apprises()) * 50
+    sys.path.insert(0, ICI); import actions                    # tes demandes sur le programme -> l'action à faire
+    tout += list(actions.dialogues()) * 15
     random.shuffle(tout)
     with open(os.path.join(ICI, "dialogues.txt"), "w", encoding="utf-8") as f: f.write("".join(tout))
     print(f"parole/dialogues.txt : {len(tout)} conversations, {sum(map(len, tout)) / 1e6:.0f} Mo.")
