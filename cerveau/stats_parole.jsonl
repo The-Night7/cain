@@ -380,3 +380,6 @@
 {"t": "2026-12-31T18:05:09Z", "etape": 45129, "jamais": 2.125, "src": "journal"}
 {"t": "2026-12-31T18:20:09Z", "etape": 45349, "jamais": 2.171, "src": "journal"}
 {"t": "2026-12-31T18:35:09Z", "etape": 45609, "jamais": 2.085, "src": "journal"}
+{"t": "2026-12-31T19:44:25Z", "etape": 46550, "erreur": 2.2057, "src": "journal"}
+{"t": "2026-12-31T19:49:25Z", "etape": 46625, "erreur": 2.139, "src": "journal"}
+{"t": "2026-12-31T19:47:25Z", "etape": 46590, "jamais": 2.08, "src": "journal"}
