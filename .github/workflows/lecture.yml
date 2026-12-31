@@ -32,6 +32,7 @@ jobs:
           git config --global user.email "The-Night7@users.noreply.github.com"
           if [ -n "$CLE_BOT" ]; then echo "$CLE_BOT" > ecriture/.cle_bot; fi
           git pull -q --rebase --autostash origin main
+          if [ -f cerveau/verrou_lecture.txt ] && [ $(( $(date +%s) - $(date -d "$(cat cerveau/verrou_lecture.txt)" +%s) )) -lt 82800 ]; then echo "Un entraînement lecture tourne ailleurs (verrou du $(cat cerveau/verrou_lecture.txt)) : rien lancé."; exit 0; fi
           python3 parole/conversations_bot.py || true
           python3 ecriture/envoyer.py --recuperer
           nohup ./cain entrainer-ecriture --heures 5.4 --taille petit > /tmp/lecture.log 2>&1 &

@@ -31,6 +31,7 @@ jobs:
           git config --global user.email "The-Night7@users.noreply.github.com"
           :
           git pull -q --rebase --autostash origin main
+          if [ -f cerveau/verrou_parole.txt ] && [ $(( $(date +%s) - $(date -d "$(cat cerveau/verrou_parole.txt)" +%s) )) -lt 82800 ]; then echo "Un entraînement parole tourne ailleurs (verrou du $(cat cerveau/verrou_parole.txt)) : rien lancé."; exit 0; fi
           python3 parole/fabriquer.py
           ./cain preparer --livres parole/dialogues.txt
           python3 parole/envoyer.py --recuperer
