@@ -1,0 +1,42 @@
+# Cain apprend à parler : sur un serveur GitHub (gratuit, dépôt public), 4 fois par jour, 5 h 30 environ chacune, enchaînées.
+# Au début : le cerveau le plus avancé (GitHub). Pendant : toutes les 9 min, points en direct pour interface.myriota.fr/stats,
+# toutes les heures, le cerveau poussé sur le dépôt. À la fin : cerveau -> dépôt cain et -> bot (Vercel).
+# Secret : CAIN_BOT_TOKEN (clé GitHub qui peut écrire dans revisions-bot).
+name: Cain apprend à parler
+on:
+  schedule:
+    - cron: "20 3,9,15,21 * * *"
+  workflow_dispatch:
+concurrency:
+  group: parole
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  entrainer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pyarrow numpy pillow matplotlib pymupdf
+      - run: make
+      - name: Apprentissage
+        env:
+          CAIN_BOT_TOKEN: ${{ secrets.CAIN_BOT_TOKEN }}
+        run: |
+          git config --global user.name "The-Night7"
+          git config --global user.email "The-Night7@users.noreply.github.com"
+          :
+          git pull -q --rebase --autostash origin main
+          python3 parole/fabriquer.py
+          ./cain preparer --livres parole/dialogues.txt
+          python3 parole/envoyer.py --recuperer
+          nohup ./cain entrainer --heures 5.2 --taille petit > /tmp/parole.log 2>&1 &
+          sleep 30
+          until bash outils/surveiller.sh parole | tee /dev/stderr | grep -q FINI; do :; done
+          tail -5 /tmp/parole.log
+          python3 outils/stats.py mesurer parole /tmp/parole.log || true
+          python3 parole/envoyer.py
