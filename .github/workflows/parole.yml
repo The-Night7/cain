@@ -12,6 +12,7 @@ concurrency:
   cancel-in-progress: false
 permissions:
   contents: write
+  actions: write
 jobs:
   entrainer:
     runs-on: ubuntu-latest
@@ -41,3 +42,8 @@ jobs:
           tail -5 /tmp/parole.log
           python3 outils/stats.py mesurer parole /tmp/parole.log || true
           python3 parole/envoyer.py
+      - name: Relancer tout de suite le run suivant (entraînement en continu ; les horaires cron ne servent que de secours)
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run parole.yml --ref main -R "$GITHUB_REPOSITORY" || true

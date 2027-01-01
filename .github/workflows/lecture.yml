@@ -1,4 +1,4 @@
-# Cain apprend à lire : sur un serveur GitHub (gratuit, dépôt public), 4 fois par jour, 5 h 30 environ chacune, enchaînées.
+# Cain apprend à lire : sur un serveur GitHub (gratuit, dépôt public), en continu : chaque run (5 h 30) relance le suivant ; les horaires cron servent de secours.
 # Au début : le cerveau le plus avancé (GitHub). Pendant : toutes les 9 min, points en direct pour interface.myriota.fr/stats,
 # toutes les heures, le cerveau poussé sur le dépôt. À la fin : cerveau -> dépôt cain et -> bot (Vercel).
 # Secret : CAIN_BOT_TOKEN (clé GitHub qui peut écrire dans revisions-bot).
@@ -12,6 +12,7 @@ concurrency:
   cancel-in-progress: false
 permissions:
   contents: write
+  actions: write
 jobs:
   entrainer:
     runs-on: ubuntu-latest
@@ -40,3 +41,8 @@ jobs:
           until bash outils/surveiller.sh lecture | tee /dev/stderr | grep -q FINI; do :; done
           tail -5 /tmp/lecture.log
           python3 outils/stats.py mesurer lecture /tmp/lecture.log || true
+      - name: Relancer tout de suite le run suivant (entraînement en continu ; les horaires cron ne servent que de secours)
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run lecture.yml --ref main -R "$GITHUB_REPOSITORY" || true
