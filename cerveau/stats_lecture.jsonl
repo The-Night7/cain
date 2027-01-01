@@ -750,3 +750,5 @@
 {"t": "2027-01-01T20:21:41Z", "etape": 402292, "lignes": 30, "car": 88.8, "parfaites": 6, "car_exp": 86.3, "src": "journal"}
 {"t": "2027-01-01T20:36:41Z", "etape": 403672, "lignes": 30, "car": 89.1, "parfaites": 6, "car_exp": 86.5, "src": "journal"}
 {"t": "2027-01-01T20:44:41Z", "etape": 404392, "lignes": 115, "car": 84.6, "parfaites": 26, "car_exp": 78.0, "src": "journal"}
+{"t": "2027-01-01T20:50:00Z", "etape": 404792, "perte": 0.1813, "src": "journal"}
+{"t": "2027-01-01T20:46:00Z", "etape": 404412, "lignes": 30, "car": 87.9, "parfaites": 5, "car_exp": 85.8, "src": "journal"}
