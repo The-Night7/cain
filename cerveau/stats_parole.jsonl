@@ -464,3 +464,6 @@
 {"t": "2027-01-01T00:24:47Z", "etape": 50910, "jamais": 1.939, "src": "journal"}
 {"t": "2027-01-01T00:40:47Z", "etape": 51155, "jamais": 2.013, "src": "journal"}
 {"t": "2027-01-01T00:54:47Z", "etape": 51395, "jamais": 2.011, "src": "journal"}
+{"t": "2027-01-01T01:06:18Z", "etape": 51540, "erreur": 2.0727, "src": "journal"}
+{"t": "2027-01-01T01:11:18Z", "etape": 51635, "erreur": 2.0329, "src": "journal"}
+{"t": "2027-01-01T01:08:18Z", "etape": 51580, "jamais": 2.057, "src": "journal"}
