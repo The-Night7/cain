@@ -543,3 +543,19 @@
 {"t": "2027-01-01T03:59:21Z", "etape": 331544, "lignes": 30, "car": 87.5, "parfaites": 5, "car_exp": 85.1, "src": "journal"}
 {"t": "2027-01-01T04:14:21Z", "etape": 332684, "lignes": 30, "car": 86.5, "parfaites": 7, "car_exp": 84.7, "src": "journal"}
 {"t": "2027-01-01T04:29:21Z", "etape": 333824, "lignes": 30, "car": 87.4, "parfaites": 5, "car_exp": 85.3, "src": "journal"}
+{"t": "2027-01-01T04:37:09Z", "etape": 334484, "perte": 0.1815, "src": "journal"}
+{"t": "2027-01-01T04:42:09Z", "etape": 334844, "perte": 0.1879, "src": "journal"}
+{"t": "2027-01-01T04:47:09Z", "etape": 335244, "perte": 0.1738, "src": "journal"}
+{"t": "2027-01-01T04:52:09Z", "etape": 335624, "perte": 0.1822, "src": "journal"}
+{"t": "2027-01-01T04:57:09Z", "etape": 335984, "perte": 0.1893, "src": "journal"}
+{"t": "2027-01-01T05:02:09Z", "etape": 336364, "perte": 0.1841, "src": "journal"}
+{"t": "2027-01-01T05:07:09Z", "etape": 336744, "perte": 0.1795, "src": "journal"}
+{"t": "2027-01-01T05:12:09Z", "etape": 337124, "perte": 0.1745, "src": "journal"}
+{"t": "2027-01-01T05:17:09Z", "etape": 337484, "perte": 0.1762, "src": "journal"}
+{"t": "2027-01-01T05:22:09Z", "etape": 337864, "perte": 0.1643, "src": "journal"}
+{"t": "2027-01-01T05:27:09Z", "etape": 338244, "perte": 0.1665, "src": "journal"}
+{"t": "2027-01-01T05:32:09Z", "etape": 338624, "perte": 0.1693, "src": "journal"}
+{"t": "2027-01-01T04:44:09Z", "etape": 334964, "lignes": 30, "car": 87.3, "parfaites": 5, "car_exp": 85.5, "src": "journal"}
+{"t": "2027-01-01T04:59:09Z", "etape": 336104, "lignes": 30, "car": 88.2, "parfaites": 5, "car_exp": 86.0, "src": "journal"}
+{"t": "2027-01-01T05:14:09Z", "etape": 337244, "lignes": 30, "car": 87.4, "parfaites": 6, "car_exp": 85.0, "src": "journal"}
+{"t": "2027-01-01T05:29:09Z", "etape": 338364, "lignes": 30, "car": 88.7, "parfaites": 7, "car_exp": 86.3, "src": "journal"}
