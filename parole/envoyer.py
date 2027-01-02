@@ -4,9 +4,8 @@
     python3 parole/envoyer.py              envoie cerveau/cain.bin
     python3 parole/envoyer.py --recuperer  avant d'apprendre : prend le cerveau de GitHub s'il est plus avancé
 
-1. cerveau/cain.bin et cerveau/jetons.bin -> dépôt cain (commit + push).
-2. Les poids seuls (sans les mémoires d'Adam) -> revisions-bot/cain/parole.bin, avec cain/jetons.bin :
-   Vercel met le bot à jour, et Cain répond à tes messages avec ce cerveau.
+cerveau/cain.bin -> release « cerveaux » du dépôt cain (le bot le lit là, directement).
+Avant d'apprendre : le cerveau de la release ; s'il n'y en a pas, cerveau/ancien_petit.bin agrandi (outils/agrandir.py).
 """
 import os, shutil, struct, subprocess, sys
 
@@ -28,21 +27,31 @@ def etape(t):
     return struct.unpack("<q", t[28:36])[0] if len(t) >= TETE and t[:8] == b"CAINRES1" else None
 
 
+RELEASE = "cerveaux"                           # le grand cerveau (≈ 330 Mo) dépasse la limite de 100 Mo d'un fichier du dépôt :
+NOM = "cain.bin"                               # il est rangé dans une « release » GitHub du dépôt cain (pas d'historique, pas de limite)
+REPO = os.environ.get("GITHUB_REPOSITORY", "The-Night7/cain")
+ANCIEN = os.path.join(ICI, "cerveau", "ancien_petit.bin")
+
+
+def gh(*args, capture=True):
+    return subprocess.run(["gh", *args, "-R", REPO], capture_output=capture, text=True)
+
+
 def etape_distante():
-    try:
-        git(ICI, "fetch", "-q", "origin", "main")
-        r = subprocess.run(["git", "-C", ICI, "cat-file", "-p", "origin/main:cerveau/cain.bin"], capture_output=True)
-        return etape(r.stdout[:TETE]) if r.returncode == 0 else None
-    except Exception:
-        return None
+    """Étape du cerveau rangé dans la release (fichier cain.etape à côté du cerveau)."""
+    d = "/tmp/cain_etape_release"
+    os.makedirs(d, exist_ok=True)
+    r = gh("release", "download", RELEASE, "-p", "cain.etape", "-D", d, "--clobber")
+    try: return int(open(os.path.join(d, "cain.etape")).read().strip()) if r.returncode == 0 else None
+    except Exception: return None
 
 
-def stats_dans_bot():
-    try:
-        sys.path.insert(0, os.path.join(ICI, "outils")); import stats
-        return stats.copier_dans_bot()
-    except Exception:
-        return []
+def envoyer_release(chemin, e):
+    if gh("release", "view", RELEASE).returncode:
+        gh("release", "create", RELEASE, "--title", "Cerveaux de Cain", "--notes", "Cerveau de parole de Cain (mis à jour par l'entraînement).")
+    open("/tmp/cain.etape", "w").write(str(e))
+    r = gh("release", "upload", RELEASE, f"{chemin}#{NOM}", "/tmp/cain.etape", "--clobber")
+    if r.returncode: raise RuntimeError((r.stderr or r.stdout).strip()[-300:])
 
 
 def main():
@@ -51,24 +60,21 @@ def main():
     dist = etape_distante()
     if "--recuperer" in sys.argv:
         if dist is not None and (loc is None or dist > loc):
-            git(ICI, "checkout", "origin/main", "--", "cerveau/cain.bin", "cerveau/jetons.bin")
-            print(f"Cerveau de parole récupéré sur GitHub (étape {dist}).")
+            r = gh("release", "download", RELEASE, "-p", NOM, "-D", os.path.dirname(CERVEAU), "--clobber")
+            if r.returncode == 0: print(f"Cerveau de parole récupéré (release, étape {dist})."); return 0
+            print("Release illisible :", (r.stderr or r.stdout).strip()[-300:])
+        if not os.path.exists(CERVEAU) and os.path.exists(ANCIEN):     # première fois : le petit cerveau agrandi, rien de perdu
+            subprocess.run([sys.executable, os.path.join(ICI, "outils", "agrandir.py"), ANCIEN, CERVEAU, "512", "8"], check=True)
         return 0
     if loc is None: print("Envoi : pas de cerveau de parole."); return 1
-    ok = True
+    if dist is not None and dist > loc:
+        print(f"Envoi : la release a déjà un cerveau de parole plus avancé (étape {dist})."); return 0
     try:
-        if dist is not None and dist > loc:
-            print(f"Envoi : GitHub a déjà un cerveau de parole plus avancé (étape {dist})."); return 0
-        git(ICI, "add", "cerveau/cain.bin", "cerveau/jetons.bin")
-        if subprocess.run(["git", "-C", ICI, "diff", "--cached", "--quiet"]).returncode:
-            git(ICI, "commit", "-q", "-m", f"Cain parle : étape {loc}", "--", "cerveau/cain.bin", "cerveau/jetons.bin")
-        git(ICI, "pull", "--rebase", "-X", "theirs", "--autostash", "-q", "origin", "main")
-        git(ICI, "push", "-q", "origin", "HEAD:main")
-        print(f"Envoi : cerveau de parole (étape {loc}) poussé sur le dépôt cain.")
+        envoyer_release(CERVEAU, loc)
+        print(f"Envoi : cerveau de parole (étape {loc}) rangé dans la release « {RELEASE} ».")
+        return 0
     except Exception as e:
-        ok = False; print(f"Envoi vers le dépôt cain raté : {e}")
-    # le bot lit ce cerveau directement dans ce dépôt (revisions-bot/cain_source.py) : rien à pousser dans le bot
-    return 0 if ok else 1
+        print(f"Envoi du cerveau de parole raté : {e}"); return 1
 
 
 if __name__ == "__main__":

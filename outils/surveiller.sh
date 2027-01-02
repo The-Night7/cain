@@ -16,7 +16,9 @@ if [ "$(age /tmp/stats_$g)" -ge 3300 ]; then python3 outils/stats.py mesurer "$g
 if [ "$(age /tmp/cerveau_$g)" -ge 3300 ]; then
   [ "$g" = parole ] && f=cerveau/cain.bin || f=cerveau/yeux.bin
   a=$(sha1sum "$f" | cut -c1-40); sleep 5; b=$(sha1sum "$f" | cut -c1-40)   # pas pendant une écriture
-  if [ -n "$a" ] && [ "$a" = "$b" ]; then
+  if [ -n "$a" ] && [ "$a" = "$b" ] && [ "$g" = parole ]; then
+    python3 parole/envoyer.py && touch /tmp/cerveau_$g          # trop gros pour le dépôt : rangé dans la release « cerveaux »
+  elif [ -n "$a" ] && [ "$a" = "$b" ]; then
     e=$(python3 -c "import struct,sys;t=open('$f','rb').read(44);print(struct.unpack('<q',t[28:36] if t[:8]==b'CAINRES1' else t[36:44])[0])")
     if git add "$f" && git commit -qm "Cerveau de Cain ($g) : étape $e (sauvegarde horaire)" -- "$f"; then
       ok=0; for i in 1 2 3 4; do git pull -q --rebase --autostash origin main && git push -q origin main && { ok=1; break; }; sleep $((i*15)); done

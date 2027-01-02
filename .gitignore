@@ -31,3 +31,6 @@ ecriture/.cle_bot
 /cerveau/cain-corrige.bin
 /parole/*.avant-envoi
 /parole/*.tmp
+
+# le cerveau de parole (≈ 330 Mo) est rangé dans la release « cerveaux », pas dans le dépôt
+/cerveau/cain.bin
