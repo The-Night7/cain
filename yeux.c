@@ -704,7 +704,10 @@ int entrainer_ecriture(double heures, const char *taille, int lot) {
         // taux : montée douce sur 500 étapes, puis descente en cosinus sur la durée prévue
         long e = reseau_etape(r);
         double avance = (horloge() - t0) / (heures * 3600);
-        double taux = 6e-4 * (e < 500 ? (e + 1) / 500.0 : 1.0) * (0.1 + 0.9 * 0.5 * (1 + cos(M_PI * (avance > 1 ? 1 : avance))));
+        // décroissance sur les étapes de tout l'entraînement, pas sur la durée du run : avec des runs enchaînés,
+        // repartir à 6e-4 à chaque run faisait remonter la perte (dents de scie) et défaisait une partie du travail
+        double x = e / 800000.0; (void)avance;
+        double taux = 6e-4 * (e < 500 ? (e + 1) / 500.0 : 1.0) * (0.1 + 0.9 * 0.5 * (1 + cos(M_PI * (x > 1 ? 1 : x))));
         reseau_images(r, img, P);
         reseau_ctc(r, cib_ctc, long_ctc, MAX_TEXTE, 1.0f);   // la lecture par alignement est la lecture principale
         somme += reseau_apprendre(r, in, cib, lot, T, (float)taux, 0.01f);
