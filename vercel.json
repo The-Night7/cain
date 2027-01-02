@@ -14,5 +14,7 @@
       "destination": "https://revisions-bot.vercel.app/api/stats"
     }
   ],
-  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- interface vercel.json"
+  "git": {
+    "deploymentEnabled": false
+  }
 }
