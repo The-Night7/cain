@@ -871,3 +871,16 @@
 {"t": "2027-01-02T05:41:07Z", "etape": 77906, "jamais": 1.974, "src": "journal"}
 {"t": "2027-01-02T05:56:07Z", "etape": 78141, "jamais": 1.999, "src": "journal"}
 {"t": "2027-01-02T06:11:07Z", "etape": 78376, "jamais": 2.071, "src": "journal"}
+{"t": "2027-01-02T06:24:43Z", "etape": 78481, "erreur": 1.9757, "src": "journal"}
+{"t": "2027-01-02T06:29:43Z", "etape": 78561, "erreur": 1.9913, "src": "journal"}
+{"t": "2027-01-02T06:34:43Z", "etape": 78636, "erreur": 1.9771, "src": "journal"}
+{"t": "2027-01-02T06:39:43Z", "etape": 78711, "erreur": 1.9863, "src": "journal"}
+{"t": "2027-01-02T06:44:43Z", "etape": 78791, "erreur": 1.9788, "src": "journal"}
+{"t": "2027-01-02T06:49:43Z", "etape": 78866, "erreur": 1.9879, "src": "journal"}
+{"t": "2027-01-02T06:54:43Z", "etape": 78946, "erreur": 1.9911, "src": "journal"}
+{"t": "2027-01-02T06:59:43Z", "etape": 79021, "erreur": 1.9817, "src": "journal"}
+{"t": "2027-01-02T07:04:43Z", "etape": 79101, "erreur": 1.9812, "src": "journal"}
+{"t": "2027-01-02T07:09:43Z", "etape": 79181, "erreur": 1.9931, "src": "journal"}
+{"t": "2027-01-02T06:33:43Z", "etape": 78611, "jamais": 1.993, "src": "journal"}
+{"t": "2027-01-02T06:48:43Z", "etape": 78841, "jamais": 2.074, "src": "journal"}
+{"t": "2027-01-02T07:03:43Z", "etape": 79071, "jamais": 2.071, "src": "journal"}
