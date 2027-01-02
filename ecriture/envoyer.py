@@ -87,29 +87,7 @@ def main():
         print(f"Envoi : cerveau (étape {etape}) poussé sur le dépôt cain.")
     except Exception as e:
         ok = False; print(f"Envoi vers le dépôt cain raté : {e}")
-    try:
-        if not os.path.isdir(os.path.join(BOT, ".git")):
-            subprocess.run(["git", "clone", "-q", BOT_URL, BOT], check=True)
-        git(BOT, "pull", "--rebase", "--autostash", "-q")
-        dest = os.path.join(BOT, "cain", "yeux.bin")
-        with open(CERVEAU, "rb") as f: tete = f.read(36)
-        meme = os.path.exists(dest) and open(dest, "rb").read(36) == tete     # même taille de cerveau
-        if meme and (entete(dest) or -1) >= etape:
-            print(f"Envoi : le bot a déjà ce cerveau (étape {entete(dest)})."); return 0 if ok else 1
-        with open(CERVEAU, "rb") as f:
-            d = f.read()
-        n = (len(d) - 44) // 4 // 3                  # poids, puis les deux mémoires d'Adam (ignorées)
-        os.makedirs(os.path.dirname(dest), exist_ok=True)
-        with open(dest, "wb") as f:
-            f.write(d[:44 + 4 * n])
-        shutil.copyfile(os.path.join(ICI, "ecriture", "alphabet.txt"), os.path.join(BOT, "cain", "alphabet.txt"))
-        fichiers = ["cain/yeux.bin", "cain/alphabet.txt"] + stats_dans_bot()      # + les points de la page de stats
-        git(BOT, "add", *fichiers)
-        git(BOT, "commit", "-q", "-m", f"Cerveau de Cain : étape {etape}", "--", *fichiers)
-        git(BOT, "push", "-q")
-        print(f"Envoi : cerveau (étape {etape}) mis dans le bot ; Vercel le met en ligne dans 1 à 2 minutes.")
-    except Exception as e:
-        ok = False; print(f"Envoi vers le bot raté : {e}")
+    # le bot lit ce cerveau directement dans ce dépôt (revisions-bot/cain_source.py) : rien à pousser dans le bot
     return 0 if ok else 1
 
 

@@ -109,6 +109,7 @@ def copier_dans_bot():
 
 
 def miroir():
+    return 0                  # le bot lit cerveau/stats_*.jsonl directement dans ce dépôt
     try:
         git(BOT, "pull", "--rebase", "--autostash", "-q", "origin", "main")
         # derniers points des deux entraînements (l'autre tourne sur une autre machine), sans toucher aux cerveaux

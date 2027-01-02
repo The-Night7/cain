@@ -67,23 +67,7 @@ def main():
         print(f"Envoi : cerveau de parole (étape {loc}) poussé sur le dépôt cain.")
     except Exception as e:
         ok = False; print(f"Envoi vers le dépôt cain raté : {e}")
-    try:
-        if not os.path.isdir(os.path.join(BOT, ".git")): subprocess.run(["git", "clone", "-q", BOT_URL, BOT], check=True)
-        git(BOT, "pull", "--rebase", "--autostash", "-q")
-        dest = os.path.join(BOT, "cain", "parole.bin")
-        d = open(CERVEAU, "rb").read()
-        n = (len(d) - TETE) // 4 // 3            # poids, puis les deux mémoires d'Adam (laissées de côté)
-        os.makedirs(os.path.dirname(dest), exist_ok=True)
-        with open(dest, "wb") as f: f.write(d[:TETE + 4 * n])
-        shutil.copyfile(JETONS, os.path.join(BOT, "cain", "jetons.bin"))
-        fichiers = ["cain/parole.bin", "cain/jetons.bin"] + stats_dans_bot()      # + les points de la page de stats
-        git(BOT, "add", *fichiers)
-        if subprocess.run(["git", "-C", BOT, "diff", "--cached", "--quiet"]).returncode:
-            git(BOT, "commit", "-q", "-m", f"Cain parle : étape {loc}", "--", *fichiers)
-            git(BOT, "push", "-q")
-        print(f"Envoi : cerveau de parole (étape {loc}) mis dans le bot.")
-    except Exception as e:
-        ok = False; print(f"Envoi vers le bot raté : {e}")
+    # le bot lit ce cerveau directement dans ce dépôt (revisions-bot/cain_source.py) : rien à pousser dans le bot
     return 0 if ok else 1
 
 
