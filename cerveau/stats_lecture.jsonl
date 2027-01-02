@@ -1030,3 +1030,21 @@
 {"t": "2027-01-02T13:41:55Z", "etape": 507452, "lignes": 30, "car": 87.7, "parfaites": 8, "car_exp": 85.6, "src": "journal"}
 {"t": "2027-01-02T13:56:55Z", "etape": 509812, "lignes": 30, "car": 87.7, "parfaites": 8, "car_exp": 85.6, "src": "journal"}
 {"t": "2027-01-02T14:11:55Z", "etape": 512012, "lignes": 30, "car": 87.2, "parfaites": 6, "car_exp": 85.1, "src": "journal"}
+{"t": "2027-01-02T14:25:31Z", "etape": 513972, "perte": 0.1469, "src": "journal"}
+{"t": "2027-01-02T14:30:31Z", "etape": 514672, "perte": 0.1478, "src": "journal"}
+{"t": "2027-01-02T14:35:31Z", "etape": 515352, "perte": 0.1494, "src": "journal"}
+{"t": "2027-01-02T14:40:31Z", "etape": 516052, "perte": 0.1533, "src": "journal"}
+{"t": "2027-01-02T14:45:31Z", "etape": 516752, "perte": 0.1388, "src": "journal"}
+{"t": "2027-01-02T14:50:31Z", "etape": 517452, "perte": 0.1399, "src": "journal"}
+{"t": "2027-01-02T14:55:31Z", "etape": 518152, "perte": 0.1411, "src": "journal"}
+{"t": "2027-01-02T15:00:31Z", "etape": 518852, "perte": 0.1531, "src": "journal"}
+{"t": "2027-01-02T15:05:31Z", "etape": 519552, "perte": 0.1513, "src": "journal"}
+{"t": "2027-01-02T15:10:31Z", "etape": 520252, "perte": 0.1455, "src": "journal"}
+{"t": "2027-01-02T15:15:31Z", "etape": 520932, "perte": 0.1469, "src": "journal"}
+{"t": "2027-01-02T15:20:31Z", "etape": 521652, "perte": 0.143, "src": "journal"}
+{"t": "2027-01-02T15:25:31Z", "etape": 522332, "perte": 0.1383, "src": "journal"}
+{"t": "2027-01-02T14:26:31Z", "etape": 514072, "lignes": 30, "car": 88.4, "parfaites": 6, "car_exp": 85.5, "src": "journal"}
+{"t": "2027-01-02T14:41:31Z", "etape": 516152, "lignes": 30, "car": 88.8, "parfaites": 7, "car_exp": 86.7, "src": "journal"}
+{"t": "2027-01-02T14:56:31Z", "etape": 518252, "lignes": 30, "car": 88.4, "parfaites": 8, "car_exp": 86.3, "src": "journal"}
+{"t": "2027-01-02T15:11:31Z", "etape": 520352, "lignes": 30, "car": 87.3, "parfaites": 5, "car_exp": 85.0, "src": "journal"}
+{"t": "2027-01-02T15:26:31Z", "etape": 522452, "lignes": 30, "car": 88.0, "parfaites": 7, "car_exp": 86.0, "src": "journal"}
